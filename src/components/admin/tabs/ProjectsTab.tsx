@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { ChevronDown, ChevronUp, Pencil, Trash2, X } from "lucide-react";
 import Image from "next/image";
+import { shrinkFileInput } from "@/lib/shrink-image";
 import { AdminSubmitButton } from "@/components/admin/ui/AdminSubmitButton";
 import type { SchoolProject } from "@/types/schoolDetail";
 import { adminInput } from "@/components/admin/ui/styles";
@@ -77,6 +78,7 @@ export function ProjectsTab({
                     type="file"
                     name="image_file"
                     accept="image/png,image/jpeg,image/webp"
+                    onChange={(event) => void shrinkFileInput(event.target)}
                     className="text-sm text-admin-body"
                   />
                   {item.imageUrl && (
@@ -212,6 +214,7 @@ export function ProjectsTab({
               type="file"
               name="image_file"
               accept="image/png,image/jpeg,image/webp"
+                    onChange={(event) => void shrinkFileInput(event.target)}
               className="text-sm text-admin-body"
             />
           </div>

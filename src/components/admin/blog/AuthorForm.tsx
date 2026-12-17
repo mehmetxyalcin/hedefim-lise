@@ -9,6 +9,7 @@ import { AdminButton, adminButton } from "@/components/admin/ui/Button";
 import { adminCard, adminHint, adminInput, adminLabel } from "@/components/admin/ui/styles";
 import { cn } from "@/lib/cn";
 import { slugifyTr } from "@/lib/blog";
+import { shrinkFileInput } from "@/lib/shrink-image";
 import type { AuthorFormState } from "@/app/admin/blog/yazarlar/actions";
 import type { BlogAuthor } from "@/types/blog";
 
@@ -168,10 +169,11 @@ export function AuthorForm({ author, action }: Props) {
                 const file = event.target.files?.[0];
                 setPhotoPreview(file ? URL.createObjectURL(file) : null);
                 if (file) setRemovePhoto(false);
+                void shrinkFileInput(event.target, { maxDimension: 800 });
               }}
               className="block w-full text-sm text-admin-body file:mr-3 file:rounded-lg file:border file:border-admin-line-strong file:bg-white file:px-3 file:py-1.5 file:text-sm file:font-semibold file:text-admin-body hover:file:bg-admin-line-soft"
             />
-            <span className={adminHint}>Kare ve yüzün ortada olduğu bir fotoğraf en iyi sonucu verir. En fazla 5 MB.</span>
+            <span className={adminHint}>Kare ve yüzün ortada olduğu bir fotoğraf en iyi sonucu verir. Büyük fotoğraflar otomatik küçültülür.</span>
           </label>
           {savedPhoto && (
             <label className="inline-flex items-center gap-2 text-sm text-admin-body">

@@ -3,6 +3,7 @@
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import type { ChangeEvent } from "react";
+import { shrinkFileInput } from "@/lib/shrink-image";
 
 type ImageUploadFieldProps = {
   currentImage?: string;
@@ -42,6 +43,7 @@ export function ImageUploadField({
     setPreviewUrl(URL.createObjectURL(file));
     setSelectedFileName(file.name);
     setRemoveImage(false);
+    void shrinkFileInput(event.target);
   }
 
   function clearSelectedFile() {
@@ -149,8 +151,9 @@ export function ImageUploadField({
           className="w-full rounded-xl border border-admin-line bg-white px-4 py-3 text-admin-ink outline-none file:mr-4 file:rounded-lg file:border-0 file:bg-admin-line-soft file:px-3 file:py-2 file:text-sm file:font-semibold file:text-admin-body focus:border-admin-accent focus:ring-4 focus:ring-admin-accent/10"
         />
         <span className="mt-2 block text-xs text-admin-muted">
-          JPG, PNG veya WebP kullanabilirsiniz. En fazla 5 MB. Yeni dosya
-          seçilirse kaldırma seçimi dikkate alınmaz.
+          JPG, PNG veya WebP kullanabilirsiniz. Büyük görseller yüklenmeden
+          önce otomatik küçültülür. Yeni dosya seçilirse kaldırma seçimi
+          dikkate alınmaz.
         </span>
       </label>
     </div>

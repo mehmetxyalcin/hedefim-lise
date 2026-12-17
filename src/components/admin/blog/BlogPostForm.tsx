@@ -9,6 +9,7 @@ import { AdminButton, adminButton } from "@/components/admin/ui/Button";
 import { adminCard, adminFocus, adminHint, adminInput, adminLabel } from "@/components/admin/ui/styles";
 import { cn } from "@/lib/cn";
 import { readingMinutes, slugifyTr, toIstanbulInput } from "@/lib/blog";
+import { shrinkFileInput } from "@/lib/shrink-image";
 import type { BlogFormState } from "@/app/admin/blog/actions";
 import type { BlogAuthor, BlogPost } from "@/types/blog";
 
@@ -342,10 +343,11 @@ export function BlogPostForm({ post, categories, authors, action }: Props) {
                   const file = event.target.files?.[0];
                   setCoverPreview(file ? URL.createObjectURL(file) : null);
                   if (file) setRemoveCover(false);
+                  void shrinkFileInput(event.target);
                 }}
                 className="block w-full text-sm text-admin-body file:mr-3 file:rounded-lg file:border file:border-admin-line-strong file:bg-white file:px-3 file:py-1.5 file:text-sm file:font-semibold file:text-admin-body hover:file:bg-admin-line-soft"
               />
-              <span className={adminHint}>JPG, PNG, WebP veya AVIF; en fazla 5 MB. Yatay ve sade görseller en iyi sonucu verir.</span>
+              <span className={adminHint}>JPG, PNG, WebP veya AVIF; büyük görseller otomatik küçültülür. Yatay ve sade görseller en iyi sonucu verir.</span>
             </label>
             {(savedCover || coverPreview) && (
               <>
