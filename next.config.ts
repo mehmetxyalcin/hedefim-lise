@@ -27,6 +27,11 @@ const nextConfig: NextConfig = {
     // bağlanamadan kapanıyor (Turbopack'in PostCSS süreçleri). Üretim
     // derlemesi webpack ile (package.json) ve ana süreçte yapılır.
     webpackBuildWorker: false,
+    // Server Action gövdesi varsayılan 1 MB; admin formları 5 MB'a kadar
+    // görsel kabul ediyor (admin-form-validation). Multipart payı için 6 MB.
+    serverActions: {
+      bodySizeLimit: "6mb",
+    },
   },
   images: {
     remotePatterns,
