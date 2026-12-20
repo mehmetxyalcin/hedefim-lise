@@ -1,6 +1,7 @@
 import { createServerClient } from "@supabase/ssr";
 import { NextResponse } from "next/server";
 import type { NextRequest } from "next/server";
+import { LOGIN_ERRORS } from "@/lib/admin-login-messages";
 
 function getSafeAdminNext(pathname: string, search = "") {
   if (!pathname.startsWith("/admin") || pathname === "/admin/login") {
@@ -65,7 +66,7 @@ export async function proxy(request: NextRequest) {
     loginUrl.searchParams.set("next", getSafeAdminNext(pathname, search));
     loginUrl.searchParams.set(
       "error",
-      "Bu sayfaya erişmek için giriş yapmanız gerekiyor.",
+      LOGIN_ERRORS.loginRequired,
     );
     return NextResponse.redirect(loginUrl);
   }

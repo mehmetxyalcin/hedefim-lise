@@ -2,20 +2,25 @@
 
 import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
+import { LOGIN_ERRORS } from "@/lib/admin-login-messages";
 
 function getAuthErrorMessage(message: string): string {
   const lower = message.toLowerCase();
 
+  // Hesabın var olup olmadığı ele verilmesin: bilinmeyen e-posta da hatalı
+  // şifre ile aynı mesajı alır.
   if (
     lower.includes("invalid login credentials") ||
     lower.includes("invalid credentials") ||
-    lower.includes("wrong password")
+    lower.includes("wrong password") ||
+    lower.includes("user not found") ||
+    lower.includes("no user")
   ) {
-    return "E-posta adresi veya şifre hatalı.";
+    return LOGIN_ERRORS.invalidCredentials;
   }
 
   if (lower.includes("email not confirmed")) {
-    return "E-posta adresiniz henüz doğrulanmamış.";
+    return LOGIN_ERRORS.emailNotConfirmed;
   }
 
   if (
@@ -23,18 +28,14 @@ function getAuthErrorMessage(message: string): string {
     lower.includes("rate limit") ||
     lower.includes("over_email_send_rate_limit")
   ) {
-    return "Çok fazla başarısız giriş denemesi. Lütfen birkaç dakika bekleyip tekrar deneyin.";
-  }
-
-  if (lower.includes("user not found") || lower.includes("no user")) {
-    return "Bu e-posta adresiyle kayıtlı kullanıcı bulunamadı.";
+    return LOGIN_ERRORS.rateLimited;
   }
 
   if (lower.includes("network") || lower.includes("fetch")) {
-    return "Bağlantı hatası. İnternet bağlantınızı kontrol edip tekrar deneyin.";
+    return LOGIN_ERRORS.network;
   }
 
-  return "Giriş yapılamadı. Lütfen bilgilerinizi kontrol edip tekrar deneyin.";
+  return LOGIN_ERRORS.failed;
 }
 
 function getSafeNext(value: string | null): string {
@@ -58,11 +59,11 @@ export async function signInAdmin(formData: FormData) {
     redirect(`/admin/login?error=${encodeURIComponent(msg)}&next=${encodeURIComponent(next)}`);
 
   if (!email || !password) {
-    loginRedirect("E-posta ve şifre zorunludur.");
+    loginRedirect(LOGIN_ERRORS.required);
   }
 
   if (password.length < 8) {
-    loginRedirect("Şifre en az 8 karakter olmalıdır.");
+    loginRedirect(LOGIN_ERRORS.passwordShort);
   }
 
   const supabase = await createClient();
@@ -74,7 +75,7 @@ export async function signInAdmin(formData: FormData) {
 
   if (error || !data.user) {
     loginRedirect(
-      error ? getAuthErrorMessage(error.message) : "Giriş yapılamadı. Lütfen tekrar deneyin.",
+      error ? getAuthErrorMessage(error.message) : LOGIN_ERRORS.failed,
     );
   }
 
@@ -87,9 +88,7 @@ export async function signInAdmin(formData: FormData) {
 
   if (!profile || profile.role !== "admin") {
     await supabase.auth.signOut();
-    loginRedirect(
-      "Bu hesabın yönetici yetkisi bulunmuyor. Farklı bir hesapla giriş yapın.",
-    );
+    loginRedirect(LOGIN_ERRORS.notAdminSignIn);
   }
 
   redirect(next);

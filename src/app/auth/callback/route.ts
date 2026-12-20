@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { createClient } from "@/lib/supabase/server";
+import { LOGIN_ERRORS } from "@/lib/admin-login-messages";
 
 function getSafeNextPath(next: string | null) {
   if (
@@ -23,19 +24,19 @@ export async function GET(request: Request) {
   const origin = requestUrl.origin;
 
   if (authError) {
-    const message =
-      authErrorDescription ??
-      "Giriş bağlantısı geçersiz veya süresi dolmuş. Lütfen yeniden giriş bağlantısı isteyin.";
-
+    // Adres çubuğundan gelen error_description ekrana taşınmaz: herkes
+    // kendi metnini içeren bir bağlantı üretip giriş sayfasında
+    // gösterebilirdi. Ayrıntı yalnız sunucu günlüğüne yazılır.
+    console.error("Auth callback hatası:", authError, authErrorDescription?.slice(0, 300));
     return NextResponse.redirect(
-      new URL(`/admin/login?error=${encodeURIComponent(message)}`, origin),
+      new URL(`/admin/login?error=${encodeURIComponent(LOGIN_ERRORS.linkInvalid)}`, origin),
     );
   }
 
   if (!code) {
     return NextResponse.redirect(
       new URL(
-        `/admin/login?error=${encodeURIComponent("Giriş bağlantısı eksik veya geçersiz. Lütfen yeniden deneyin.")}`,
+        `/admin/login?error=${encodeURIComponent(LOGIN_ERRORS.linkMissing)}`,
         origin,
       ),
     );
@@ -47,7 +48,7 @@ export async function GET(request: Request) {
   if (error) {
     return NextResponse.redirect(
       new URL(
-        `/admin/login?error=${encodeURIComponent("Giriş oturumu oluşturulamadı. Bağlantının süresi dolmuş olabilir; lütfen yeniden deneyin.")}`,
+        `/admin/login?error=${encodeURIComponent(LOGIN_ERRORS.sessionFailed)}`,
         origin,
       ),
     );

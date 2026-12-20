@@ -3,6 +3,7 @@ import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 import { AdminSubmitButton } from "@/components/admin/ui/AdminSubmitButton";
 import { adminHint, adminInput, adminLabel } from "@/components/admin/ui/styles";
+import { safeLoginError } from "@/lib/admin-login-messages";
 import { signInAdmin } from "./actions";
 
 export const metadata: Metadata = {
@@ -33,6 +34,7 @@ function getSafeNext(value?: string) {
 export default async function AdminLoginPage({ searchParams }: PageProps) {
   const params = searchParams ? await searchParams : undefined;
   const nextPath = getSafeNext(params?.next);
+  const errorMessage = safeLoginError(params?.error);
 
   // Zaten giriş yapmış admin'i direkt panele yönlendir
   const supabase = await createClient();
@@ -70,12 +72,12 @@ export default async function AdminLoginPage({ searchParams }: PageProps) {
             Yönetim paneline e-posta ve şifrenizle girin.
           </p>
 
-          {params?.error && (
+          {errorMessage && (
             <div
               role="alert"
               className="mt-5 rounded-lg border border-rose-200 bg-rose-50 px-4 py-3 text-sm font-medium text-rose-800"
             >
-              {params.error}
+              {errorMessage}
             </div>
           )}
 

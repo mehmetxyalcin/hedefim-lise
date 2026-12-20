@@ -1,6 +1,7 @@
 import { redirect } from "next/navigation";
 import { headers } from "next/headers";
 import { createClient } from "@/lib/supabase/server";
+import { LOGIN_ERRORS } from "@/lib/admin-login-messages";
 
 async function getLoginRedirect() {
   const fallbackPath = "/admin";
@@ -12,7 +13,7 @@ async function getLoginRedirect() {
     : fallbackPath;
 
   return `/admin/login?next=${encodeURIComponent(next)}&error=${encodeURIComponent(
-    "Oturumunuzun süresi dolmuş olabilir. Lütfen yeniden giriş yapın.",
+    LOGIN_ERRORS.sessionExpired,
   )}`;
 }
 
@@ -37,8 +38,8 @@ export async function requireAdmin() {
     // Her çağıran (Server Action ve API route dahil) burada durur.
     // Yalnız oturum sahibi olmak yönetim işlemleri için yeterli değildir.
     const message = profileError
-      ? "Yönetici yetkiniz doğrulanamadı. Lütfen tekrar giriş yapın."
-      : "Bu hesabın yönetici yetkisi bulunmuyor.";
+      ? LOGIN_ERRORS.roleUnverified
+      : LOGIN_ERRORS.notAdmin;
     redirect(`/admin/login?error=${encodeURIComponent(message)}`);
   }
 

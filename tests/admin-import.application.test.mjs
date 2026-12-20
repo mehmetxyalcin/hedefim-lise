@@ -64,6 +64,7 @@ test('ambiguous network outcomes stop without falsely claiming rollback or retry
     assert.equal(scenario.refreshed.length, 2);
   }
 });
+const loginMessages = load('src/lib/admin-login-messages.ts');
 test('admin gate denies missing profiles, members and profile read failures', async () => {
   for (const response of [{ data: null }, { data: { role: 'member' } }, { data: { role: 'admin' }, error: new Error('Read failed') }, { data: { role: 'admin' } }]) {
     const query = { select() { return this; }, eq() { return this; }, maybeSingle: async () => response };
@@ -72,6 +73,7 @@ test('admin gate denies missing profiles, members and profile read failures', as
       'next/navigation': { redirect: url => { throw new Error(`REDIRECT ${url}`); } },
       'next/headers': { headers: async () => new Map() },
       '@/lib/supabase/server': { createClient: async () => client },
+      '@/lib/admin-login-messages': loginMessages,
     });
     if (response.data?.role === 'admin' && !response.error) assert.equal((await requireAdmin()).supabase, client);
     else await assert.rejects(requireAdmin(), /REDIRECT \/admin\/login/);

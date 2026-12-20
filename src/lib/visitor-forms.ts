@@ -14,15 +14,26 @@ export function formRpcSecret(): string | null {
 }
 
 /**
+ * Ziyaretçi IP'si. Hostinger CDN bağlanan adresi X-Forwarded-For'un SONUNA
+ * ekler; önceki girişleri istemci kendisi yazabilir, bu yüzden ilk giriş
+ * kullanılmaz. X-Real-IP'nin CDN'de üzerine yazıldığı belgelenmediği için
+ * yalnız yedek olarak okunur.
+ * https://www.hostinger.com/support/hostinger-cdn-visitor-ip-addresses-in-logs-and-analytics/
+ */
+export function clientIpFrom(list: Pick<Headers, "get">): string {
+  const forwarded = (list.get("x-forwarded-for") ?? "")
+    .split(",")
+    .map((entry) => entry.trim())
+    .filter(Boolean);
+  return forwarded.at(-1) || list.get("x-real-ip")?.trim() || "";
+}
+
+/**
  * İstemci özeti: IP adresi saklanmaz; günlük değişen tuzla özetlenir. Yalnız
  * hız sınırı için kullanılır ve ertesi gün başka bir değere dönüşür.
  */
 export async function visitorClientHash(scope: string): Promise<string | null> {
-  const list = await headers();
-  const ip =
-    list.get("x-forwarded-for")?.split(",")[0]?.trim() ||
-    list.get("x-real-ip")?.trim() ||
-    "";
+  const ip = clientIpFrom(await headers());
   if (!ip) return null;
   const salt = process.env.QA_HASH_SALT ?? "hedefim-lise-soru-cevap";
   const day = new Date().toISOString().slice(0, 10);
