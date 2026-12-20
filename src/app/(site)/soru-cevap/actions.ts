@@ -1,9 +1,8 @@
 "use server";
 
-import { createHash } from "node:crypto";
-import { headers } from "next/headers";
 import { createStaticClient } from "@/lib/supabase/static";
 import { checkSubmission, TOKEN_PATTERN, type SubmissionInput } from "@/lib/qa";
+import { formRpcSecret, looksLikeBot, visitorClientHash } from "@/lib/visitor-forms";
 import { mapQuestionStatus, type QuestionStatus, type QuestionStatusRow } from "@/types/faq";
 
 export type SubmitQuestionPayload = SubmissionInput & {
@@ -19,25 +18,8 @@ export type SubmitQuestionResult =
 
 const GENERIC_ERROR = "Sorun gönderilemedi. Biraz sonra yeniden dene.";
 
-/**
- * İstemci özeti: IP adresi saklanmaz; günlük değişen tuzla özetlenir. Yalnız
- * hız sınırı için kullanılır ve ertesi gün başka bir değere dönüşür.
- */
-async function clientHash(): Promise<string | null> {
-  const list = await headers();
-  const ip =
-    list.get("x-forwarded-for")?.split(",")[0]?.trim() ||
-    list.get("x-real-ip")?.trim() ||
-    "";
-  if (!ip) return null;
-  const salt = process.env.QA_HASH_SALT ?? "hedefim-lise-soru-cevap";
-  const day = new Date().toISOString().slice(0, 10);
-  return createHash("sha256").update(`${salt}:${day}:${ip}`).digest("hex");
-}
-
 export async function submitQuestion(payload: SubmitQuestionPayload): Promise<SubmitQuestionResult> {
-  const elapsed = Date.now() - Number(payload.startedAt);
-  if (payload.website || !Number.isFinite(elapsed) || elapsed < 3000) {
+  if (looksLikeBot(payload.website, payload.startedAt)) {
     // Bota başarı görünümü verme, ama kaydetme de.
     return { ok: false, error: GENERIC_ERROR };
   }
@@ -49,12 +31,19 @@ export async function submitQuestion(payload: SubmitQuestionPayload): Promise<Su
   });
   if (!check.ok) return { ok: false, error: check.error, field: check.field };
 
+  const secret = formRpcSecret();
+  if (!secret) {
+    console.error("Soru formu: FORM_RPC_SECRET tanımlı değil.");
+    return { ok: false, error: GENERIC_ERROR };
+  }
+
   const supabase = createStaticClient();
-  const { data, error } = await supabase.rpc("submit_question", {
+  const { data, error } = await supabase.rpc("submit_visitor_question", {
+    p_secret: secret,
     p_question: check.value.question,
     p_category_id: check.value.categoryId,
     p_nickname: check.value.nickname,
-    p_client_hash: await clientHash(),
+    p_client_hash: await visitorClientHash("soru-cevap"),
   });
 
   if (error) {

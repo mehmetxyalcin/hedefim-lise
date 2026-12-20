@@ -40,6 +40,8 @@ const OPTIONAL = (
 const TEXT_ACTION =
   "inline-flex items-center gap-1.5 rounded-md font-display text-sm font-bold text-[var(--teal)] transition-colors hover:text-[var(--teal-deep)] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[var(--teal-ring)]";
 const MIN_MESSAGE = 20;
+// Sunucu 3 sn altını bot sayar; hızlı ama gerçek ziyaretçi için kısa bekleme.
+const MIN_FILL_MS = 3200;
 
 export default function ContactForm() {
   const [name, setName] = useState("");
@@ -59,6 +61,9 @@ export default function ContactForm() {
   const [success, setSuccess] = useState(false);
   const [serverError, setServerError] = useState("");
 
+  const [website, setWebsite] = useState("");
+  // Formun açıldığı an: sunucudaki alt süre denetimi buna bakar.
+  const startedAt = useRef(0);
   const debounceRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const dropdownRef = useRef<HTMLDivElement>(null);
 
@@ -68,6 +73,10 @@ export default function ContactForm() {
   const schoolListOpen = schoolDropdownOpen && schoolQueryReady;
 
   // Okul arama debounce
+  useEffect(() => {
+    startedAt.current = Date.now();
+  }, []);
+
   useEffect(() => {
     if (!isSchoolSubject || selectedSchool || schoolNotInList) return;
 
@@ -118,6 +127,8 @@ export default function ContactForm() {
     setMessage("");
     setServerError("");
     setSuccess(false);
+    setWebsite("");
+    startedAt.current = Date.now();
     setSchoolResults([]);
     setSchoolDropdownOpen(false);
   }
@@ -132,16 +143,25 @@ export default function ContactForm() {
     e.preventDefault();
     setServerError("");
     setSubmitting(true);
+    const wait = MIN_FILL_MS - (Date.now() - startedAt.current);
+    if (wait > 0) await new Promise((resolve) => window.setTimeout(resolve, wait));
 
-    const result = await sendContactMessage({
-      name,
-      email,
-      phone,
-      subject,
-      schoolId: selectedSchool?.id ?? null,
-      schoolNameText: selectedSchool ? selectedSchool.name : schoolNotInList ? schoolQuery : "",
-      message,
-    });
+    let result: Awaited<ReturnType<typeof sendContactMessage>>;
+    try {
+      result = await sendContactMessage({
+        name,
+        email,
+        phone,
+        subject,
+        schoolId: selectedSchool?.id ?? null,
+        schoolNameText: selectedSchool ? selectedSchool.name : schoolNotInList ? schoolQuery : "",
+        message,
+        website,
+        startedAt: startedAt.current,
+      });
+    } catch {
+      result = { success: false, error: "Bağlantı kurulamadı. İnternet bağlantınızı kontrol edip tekrar deneyin." };
+    }
 
     setSubmitting(false);
 
@@ -188,6 +208,19 @@ export default function ContactForm() {
 
   return (
     <form onSubmit={handleSubmit} noValidate className="flex flex-col gap-5">
+      {/* Bal küpü: ekranda ve ekran okuyucuda yok; yalnız botlar doldurur. */}
+      <div aria-hidden="true" className="pointer-events-none absolute -left-[9999px] h-px w-px overflow-hidden">
+        <label htmlFor="iletisim-website">Web siteniz</label>
+        <input
+          id="iletisim-website"
+          name="website"
+          type="text"
+          tabIndex={-1}
+          autoComplete="off"
+          value={website}
+          onChange={(event) => setWebsite(event.target.value)}
+        />
+      </div>
       {/* Konu — seçim formun geri kalanını belirler, o yüzden en başta. */}
       <fieldset>
         <legend className={LABEL_CLASS}>Konu</legend>
