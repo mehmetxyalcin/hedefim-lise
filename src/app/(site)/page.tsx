@@ -7,6 +7,8 @@ import {
 import { Hero } from "@/components/home/Hero";
 import { createStaticClient } from "@/lib/supabase/static";
 import { valuesBySchool } from "@/lib/school-scores";
+import { buildHomeJsonLd } from "@/lib/agent-docs";
+import { getFooterSettings, getSiteSettings } from "@/lib/site-settings";
 
 export const metadata: Metadata = {
   title: "Hedefim Lise",
@@ -154,9 +156,19 @@ export default async function Home() {
     percentiles,
     obpScores,
   } = await getLandingData();
+  const [siteSettings, footerSettings] = await Promise.all([
+    getSiteSettings(),
+    getFooterSettings(),
+  ]);
+  const jsonLd = buildHomeJsonLd(siteSettings, footerSettings);
 
   return (
     <div className="landing">
+      <script
+        type="application/ld+json"
+        // JSON-LD'de "<" kaçırılır; yönetici metni script bloğunu kapatamaz.
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }}
+      />
       <Hero
         latestYear={latestYear}
         percentiles={percentiles}

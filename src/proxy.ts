@@ -11,8 +11,28 @@ function getSafeAdminNext(pathname: string, search = "") {
   return `${pathname}${search}`;
 }
 
+// Ajan Accept: text/markdown isterse ana sayfanın Markdown hâli sunulur.
+// q=0 ile açıkça reddedilen markdown sayılmaz.
+function wantsMarkdown(accept: string | null) {
+  if (!accept) return false;
+  return accept.split(",").some((part) => {
+    const [type, ...params] = part.trim().toLowerCase().split(";");
+    if (type.trim() !== "text/markdown") return false;
+    const q = params.map((p) => p.trim()).find((p) => p.startsWith("q="));
+    return !q || Number(q.slice(2)) > 0;
+  });
+}
+
 export async function proxy(request: NextRequest) {
   const { pathname, search } = request.nextUrl;
+
+  // Ana sayfa: yalnız içerik pazarlığı; oturum kontrolü gerekmez.
+  if (pathname === "/") {
+    if (wantsMarkdown(request.headers.get("accept"))) {
+      return NextResponse.rewrite(new URL("/index.md", request.url));
+    }
+    return NextResponse.next();
+  }
 
   // x-pathname'i request headers'a ekle — admin-auth.ts bunu okur
   const requestHeaders = new Headers(request.headers);
@@ -75,6 +95,6 @@ export async function proxy(request: NextRequest) {
 }
 
 export const config = {
-  // Yalnızca /admin/* routelarında çalıştır; statik dosyaları atla
-  matcher: ["/admin/:path*"],
+  // /admin/* (oturum) ve / (Markdown içerik pazarlığı); statik dosyaları atla
+  matcher: ["/", "/admin/:path*"],
 };

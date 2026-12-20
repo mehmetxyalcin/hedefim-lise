@@ -49,7 +49,22 @@ const securityHeaders = [
 const nextConfig: NextConfig = {
   poweredByHeader: false,
   async headers() {
-    return [{ source: "/:path*", headers: securityHeaders }];
+    return [
+      { source: "/:path*", headers: securityHeaders },
+      // RFC 8288: ajanlara ana sayfanın makine okunur karşılıklarını duyur.
+      // Vary: aynı adres Accept'e göre HTML ya da Markdown döner.
+      {
+        source: "/",
+        headers: [
+          {
+            key: "Link",
+            value:
+              '</llms.txt>; rel="alternate"; type="text/plain"; title="llms.txt", </index.md>; rel="alternate"; type="text/markdown", </sitemap.xml>; rel="sitemap"; type="application/xml"',
+          },
+          { key: "Vary", value: "Accept" },
+        ],
+      },
+    ];
   },
   // Aynı depoda ikinci bir sunucu (ör. üretim `next start` açıkken `next dev`)
   // çalıştırılabilsin diye derleme dizini env ile ayrılabilir.
