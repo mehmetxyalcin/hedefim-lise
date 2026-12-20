@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { createClient } from "@/lib/supabase/server";
 import { LOGIN_ERRORS } from "@/lib/admin-login-messages";
+import { getSiteUrl } from "@/lib/site";
 
 function getSafeNextPath(next: string | null) {
   if (
@@ -21,7 +22,9 @@ export async function GET(request: Request) {
   const authError = requestUrl.searchParams.get("error");
   const authErrorDescription = requestUrl.searchParams.get("error_description");
   const next = getSafeNextPath(requestUrl.searchParams.get("next"));
-  const origin = requestUrl.origin;
+  // request.url'in kökü Hostinger'da CDN arkasındaki iç adres
+  // (https://0.0.0.0:3000) olur; yönlendirmeler sitenin yayın adresine gider.
+  const origin = getSiteUrl();
 
   if (authError) {
     // Adres çubuğundan gelen error_description ekrana taşınmaz: herkes
