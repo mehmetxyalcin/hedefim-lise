@@ -7,7 +7,6 @@ import {
   Lightbulb,
   Network,
   Scale,
-  Star,
   Target,
   Users,
 } from "lucide-react";
@@ -43,10 +42,6 @@ export function AboutProject() {
         <div className="pointer-events-none absolute right-[-10%] bottom-[-20%] h-[40%] w-[40%] rounded-full bg-emerald-500/10 blur-[100px]" />
 
         <div className="relative z-10 container mx-auto max-w-4xl px-6 text-center">
-          <div className="mb-6 inline-flex items-center justify-center gap-2 rounded-full border border-white/10 bg-white/5 px-4 py-2 text-sm font-medium text-blue-300 backdrop-blur-sm">
-            <Star className="h-4 w-4" />
-            <span>Sosyal Sorumluluk Projesi</span>
-          </div>
           <h1 className="mb-6 text-4xl font-extrabold tracking-tight md:text-5xl lg:text-6xl">
             Hedefim Lise,
             <br />
