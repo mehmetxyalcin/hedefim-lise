@@ -3,6 +3,7 @@
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { validateAdminForm, schoolFormRules } from "@/lib/admin-form-validation";
+import { parseCoordinateInput } from "@/lib/coordinates";
 import { requireAdmin } from "@/lib/admin-auth";
 import { safeAdminReturn, withFlash } from "@/lib/admin-return";
 import { parseImportNumber } from "@/lib/import-validation";
@@ -25,6 +26,19 @@ function toNumberArray(values: FormDataEntryValue[]) {
       .map((value) => Number(value))
       .filter((value) => Number.isInteger(value) && value > 0),
   )];
+}
+
+// Konum alanı formda yoksa hiçbir şey yazılmaz; boşsa konum silinir.
+// Doğrulama önceden geçtiği için burada hata dalı yalnız savunmadır.
+function locationColumns(formData: FormData): { latitude?: number | null; longitude?: number | null } {
+  const raw = formData.get("location");
+  if (typeof raw !== "string") return {};
+  const parsed = parseCoordinateInput(raw);
+  if ("error" in parsed) return {};
+  return {
+    latitude: parsed.coordinates?.latitude ?? null,
+    longitude: parsed.coordinates?.longitude ?? null,
+  };
 }
 
 function toNullableString(value: FormDataEntryValue | null) {
@@ -255,6 +269,7 @@ export async function createSchool(_prevState: unknown, formData: FormData): Pro
     school_hours_note: toNullableString(formData.get("school_hours_note")),
     other_info: toNullableString(formData.get("other_info")),
     institution_code: toNullableString(formData.get("institution_code")),
+    ...locationColumns(formData),
   };
 
   const { data, error } = await supabase
@@ -577,6 +592,7 @@ export async function updateSchoolContact(_prevState: unknown, formData: FormDat
       phone: toNullableString(formData.get("phone")),
       website: toNullableString(formData.get("website")),
       transportation_info: toNullableString(formData.get("transportation_info")),
+      ...locationColumns(formData),
       updated_at: new Date().toISOString(),
     })
     .eq("id", id).select("id").single();

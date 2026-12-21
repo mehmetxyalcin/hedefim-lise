@@ -158,3 +158,28 @@ test('status action errors also return to the ledger view', async () => {
     /^Error: REDIRECT:\/admin\?eksik=puan&error=/);
   assert.equal(calls.length,0);
 });
+
+test('the school location field accepts a coordinate pair in Türkiye or nothing', () => {
+  const base = { school_id: '1' };
+  assert.equal(validate(form({ ...base, location: '36.808095, 34.640089' }), school.updateSchoolContact), null);
+  assert.equal(validate(form({ ...base, location: '' }), school.updateSchoolContact), null);
+  assert.equal(validate(form(base), school.updateSchoolContact), null);
+  assert.match(validate(form({ ...base, location: '34.640089, 36.808095' }), school.updateSchoolContact), /Konum/);
+  assert.match(validate(form({ ...base, location: 'Mersin' }), school.updateSchoolContact), /Konum/);
+});
+test('contact save writes the location pair, clears it when blank and leaves it alone when absent', async () => {
+  const run = async (extra) => {
+    const {calls,api}=actions('src/app/admin/okullar/actions.ts',()=>({data:{id:1,slug:'ornek'},error:null}));
+    assert.equal((await api.updateSchoolContact(null,form({school_id:'1',...extra}))).success,true);
+    return calls.find(c=>c[0]==='update')[1];
+  };
+  const saved = await run({location:'36,9187 34,8925'});
+  assert.equal(saved.latitude,36.9187); assert.equal(saved.longitude,34.8925);
+  const cleared = await run({location:''});
+  assert.equal(cleared.latitude,null); assert.equal(cleared.longitude,null);
+  const untouched = await run({});
+  assert.equal('latitude' in untouched,false); assert.equal('longitude' in untouched,false);
+  const {calls,api}=actions('src/app/admin/okullar/actions.ts');
+  assert.equal((await api.updateSchoolContact(null,form({school_id:'1',location:'34.64, 36.80'}))).success,false);
+  assert.equal(calls.length,0);
+});

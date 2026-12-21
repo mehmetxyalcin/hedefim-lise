@@ -1,12 +1,13 @@
 import { DISTRICTS } from '@/data/districts';
 import { SCHOOL_TYPES } from '@/data/schoolTypes';
 import { SCHOOL_PROGRAMS } from '@/lib/school-programs';
+import { parseCoordinateInput } from '@/lib/coordinates';
 
 export type FieldRule = {
   label: string;
   required?: boolean;
   multiple?: boolean;
-  kind?: 'number' | 'integer' | 'uuid' | 'slug' | 'url' | 'link' | 'email' | 'phone' | 'time' | 'file';
+  kind?: 'number' | 'integer' | 'uuid' | 'slug' | 'url' | 'link' | 'email' | 'phone' | 'time' | 'file' | 'coordinates';
   min?: number;
   max?: number;
   choices?: readonly string[];
@@ -25,6 +26,7 @@ const child = { ...schoolId, id: uuid('Kayıt') };
 const contact: FormRules = {
   address: text('Adres'), phone: { label: 'Telefon', kind: 'phone' },
   website: url('Web sitesi'), transportation_info: text('Ulaşım bilgisi'),
+  location: { label: 'Konum', kind: 'coordinates', max: 100 },
 };
 const basic: FormRules = {
   name: text('Okul adı', true, 300), slug: text('Slug', true, 300),
@@ -113,6 +115,10 @@ export function validateAdminForm(form: FormData, rules: FormRules): string | nu
       if ((rule.kind === 'url' || rule.kind === 'link') && !isSafeLink(value, rule.kind === 'link')) return `${rule.label} geçerli bir ${rule.kind === 'url' ? 'http:// veya https:// adresi' : 'site yolu veya bağlantı'} olmalıdır.`;
       if (rule.kind === 'email' && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value)) return `${rule.label} geçerli bir e-posta adresi olmalıdır.`;
       if (rule.kind === 'phone' && (!/^[+\d\s().-]+$/.test(value) || value.replace(/\D/g, '').length < 7 || value.replace(/\D/g, '').length > 15)) return `${rule.label} 7–15 rakam içeren geçerli bir telefon numarası olmalıdır.`;
+      if (rule.kind === 'coordinates') {
+        const parsed = parseCoordinateInput(value);
+        if ('error' in parsed) return parsed.error;
+      }
       if (rule.kind === 'time' && !/^([01]\d|2[0-3]):[0-5]\d(?::[0-5]\d)?$/.test(value)) return `${rule.label} geçerli bir saat olmalıdır (ör. 08:30).`;
     }
   }

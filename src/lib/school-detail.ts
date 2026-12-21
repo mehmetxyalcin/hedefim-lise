@@ -5,6 +5,7 @@
 import { PROGRAM_ROW_LABELS, type SchoolProgram } from "./school-programs";
 import { isValidScore } from "./school-scores";
 import { baseTitle, foldTurkish, isSinavli } from "./vocational-atlas";
+import type { SchoolCoordinates } from "./coordinates";
 
 /** Cetvel yalnız son üç yılı gösterir; daha eski kayıtlar sayfada yer almaz. */
 export const LEDGER_YEARS = 3;
@@ -227,21 +228,12 @@ export function turkishTitleCase(value: string): string {
     .replace(/(^|[\s-])(\p{L})/gu, (_, sep: string, ch: string) => sep + ch.toLocaleUpperCase("tr-TR"));
 }
 
-export type SchoolCoordinates = { latitude: number; longitude: number };
-
-// Türkiye'nin kaba sınır kutusu: ters yazılmış ya da boş (0,0) koordinatı eler.
-const TR_BOUNDS = { minLat: 35.8, maxLat: 42.2, minLng: 25.6, maxLng: 44.9 };
-
-/** Enlem/boylamı yalnız ikisi birlikte geçerliyse ve Türkiye içindeyse döner. */
-export function schoolCoordinates(lat: unknown, lng: unknown): SchoolCoordinates | null {
-  if (lat == null || lng == null || lat === "" || lng === "") return null;
-  const latitude = Number(lat);
-  const longitude = Number(lng);
-  if (!Number.isFinite(latitude) || !Number.isFinite(longitude)) return null;
-  if (latitude < TR_BOUNDS.minLat || latitude > TR_BOUNDS.maxLat) return null;
-  if (longitude < TR_BOUNDS.minLng || longitude > TR_BOUNDS.maxLng) return null;
-  return { latitude, longitude };
-}
+export {
+  formatCoordinateInput,
+  parseCoordinateInput,
+  schoolCoordinates,
+  type SchoolCoordinates,
+} from "./coordinates";
 
 export type DirectionLinks = { google: string; apple: string; yandex: string; view: string };
 

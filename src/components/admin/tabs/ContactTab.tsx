@@ -1,5 +1,6 @@
 import type { School } from "@/types/school";
 import { adminInput } from "@/components/admin/ui/styles";
+import { LocationField } from "@/components/admin/tabs/LocationField";
 
 const inputCls = adminInput;
 
@@ -26,6 +27,8 @@ export function ContactTab({ school }: Props) {
             className={inputCls}
           />
         </label>
+
+        <LocationField coordinates={school?.coordinates} />
 
         <div className="grid gap-4 md:grid-cols-2">
           <label className="block">

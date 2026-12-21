@@ -52,6 +52,8 @@ type SchoolRow = {
   school_scores?: SchoolScoreRow[] | null;
   institution_code?: string | null;
   programs?: string[] | null;
+  latitude?: number | null;
+  longitude?: number | null;
 };
 
 type VocationalFieldRow = {
@@ -185,6 +187,7 @@ export function mapSchool(row: SchoolRow): School {
     ),
     institutionCode: row.institution_code ?? null,
     programs: (row.programs ?? []).filter(isSchoolProgram),
+    coordinates: schoolCoordinates(row.latitude, row.longitude),
   };
 }
 

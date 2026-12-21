@@ -1,3 +1,4 @@
+import type { SchoolCoordinates } from "@/lib/coordinates";
 import type { SchoolProgram } from "@/lib/school-programs";
 
 export type SchoolScoreRaw = {
@@ -44,4 +45,5 @@ export type School = {
   scores?: SchoolScoreRaw[];
   institutionCode?: string | null;
   programs?: SchoolProgram[];
+  coordinates?: SchoolCoordinates | null;
 };

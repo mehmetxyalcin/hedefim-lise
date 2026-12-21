@@ -14,7 +14,7 @@ function load(file) {
   vm.runInNewContext(code, {exports, require:name=>load(path.join(path.dirname(file), `${name}.ts`))});
   return exports;
 }
-const { buildLedger, groupSchoolFields, turkishTitleCase, formatPercentile, formatLgs, formatPhone, schoolCoordinates, directionLinks } = load('src/lib/school-detail.ts');
+const { buildLedger, groupSchoolFields, turkishTitleCase, formatPercentile, formatLgs, formatPhone, schoolCoordinates, directionLinks, parseCoordinateInput, formatCoordinateInput } = load('src/lib/school-detail.ts');
 const eq = (a, b) => assert.deepEqual(JSON.parse(JSON.stringify(a)), b);
 const score = (year, percentile, obpScore, lgsScore = null, extra = {}) => ({ year, percentile, obpScore, lgsScore, program: null, vocationalFieldId: null, vocationalField: null, ...extra });
 const quota = (year, sinavliCount, sinavsizCount) => ({ year, sinavliCount, sinavsizCount });
@@ -135,4 +135,22 @@ test('direction links send the visitor from where they are to the school pin', (
     yandex: 'https://yandex.com.tr/harita/?rtext=~36.808095%2C34.640089&rtt=auto',
     view: 'https://www.google.com/maps/search/?api=1&query=36.808095%2C34.640089',
   });
+});
+
+test('the admin location field takes what map apps copy and rejects anything ambiguous', () => {
+  const at = { latitude: 36.808095, longitude: 34.640089 };
+  // Google Haritalar sağ tık kopyası
+  eq(parseCoordinateInput('36.808095, 34.640089'), { coordinates: at });
+  eq(parseCoordinateInput('  36.808095,34.640089 '), { coordinates: at });
+  eq(parseCoordinateInput('36.808095 34.640089'), { coordinates: at });
+  // Türkçe ondalık virgül, boşluk ya da noktalı virgülle ayrılmış
+  eq(parseCoordinateInput('36,808095 34,640089'), { coordinates: at });
+  eq(parseCoordinateInput('36,808095; 34,640089'), { coordinates: at });
+  // Boş alan konumu siler
+  eq(parseCoordinateInput('   '), { coordinates: null });
+  for (const bad of ['36.8', '36,8,34,6', 'abc, def', '36.8, 34.6, 1', '34.640089, 36.808095', '0, 0', '48.85, 2.35']) {
+    assert.ok('error' in parseCoordinateInput(bad), bad);
+  }
+  assert.equal(formatCoordinateInput(at), '36.808095, 34.640089');
+  assert.equal(formatCoordinateInput(null), '');
 });
