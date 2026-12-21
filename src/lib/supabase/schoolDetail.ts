@@ -1,5 +1,6 @@
 import { createVisitorClient } from "@/lib/supabase/visitor";
 import { isSchoolProgram } from "@/lib/school-programs";
+import { schoolCoordinates } from "@/lib/school-detail";
 import type {
   SchoolWithDetails,
   Facility,
@@ -177,6 +178,7 @@ function mapRawToSchoolWithDetails(row: any): SchoolWithDetails {
     schoolProjects,
     vocationalFieldsWithBranches,
     institutionCode: (row.institution_code as string | null) ?? null,
+    coordinates: schoolCoordinates(row.latitude, row.longitude),
   };
 }
 

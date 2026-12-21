@@ -1,11 +1,18 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowLeft, ArrowUpRight, ChevronDown } from "lucide-react";
+import { ArrowLeft, ArrowUpRight, ChevronDown, Navigation } from "lucide-react";
 import { cn } from "@/lib/cn";
-import { buildLedger, formatPhone, groupSchoolFields, turkishTitleCase } from "@/lib/school-detail";
+import {
+  buildLedger,
+  directionLinks,
+  formatPhone,
+  groupSchoolFields,
+  turkishTitleCase,
+} from "@/lib/school-detail";
 import type { SchoolWithDetails } from "@/types/schoolDetail";
 import { DT, FOCUS, INLINE_LINK, MICRO, SECTION_TITLE, TEXT_ACTION } from "./doc-styles";
 import { FavoriteButton } from "./FavoriteButton";
+import { SchoolMap } from "./SchoolMap";
 import { SchoolPhoto } from "./SchoolPhoto";
 import { ScoreLedger } from "./ScoreLedger";
 
@@ -67,6 +74,9 @@ export function SchoolDetail({ school }: Props) {
       ? `${school.schoolHoursStart.slice(0, 5)}–${school.schoolHoursEnd.slice(0, 5)}`
       : null;
   const transport = school.transportationInfo?.trim() ?? "";
+  // Konum varsa adres ve ulaşım bilgisi künyeden harita bölümüne taşınır.
+  const location = school.coordinates;
+  const directions = location ? directionLinks(location) : null;
 
   return (
     <div className="landing">
@@ -175,6 +185,57 @@ export function SchoolDetail({ school }: Props) {
                       </p>
                     </div>
                   )}
+                </section>
+              )}
+
+              {location && directions && (
+                <section aria-labelledby="konum-baslik">
+                  <h2 id="konum-baslik" className={`border-t border-[var(--ink)] pt-5 ${SECTION_TITLE}`}>
+                    Okul nerede, nasıl gidilir?
+                  </h2>
+                  <div className="mt-4 rounded-2xl border border-[var(--line)] bg-[var(--doc-panel)] p-1 shadow-sm">
+                    <SchoolMap coordinates={location} name={school.name} />
+                  </div>
+                  <div className="mt-5 grid gap-x-10 gap-y-6 sm:grid-cols-[minmax(0,1fr)_auto]">
+                    <dl className="min-w-0 max-w-[60ch] space-y-4">
+                      {school.address && (
+                        <div>
+                          <dt className={DT}>Adres</dt>
+                          <dd className={PROSE}>{school.address}</dd>
+                        </div>
+                      )}
+                      {transport && (
+                        <div>
+                          <dt className={DT}>Ulaşım</dt>
+                          <dd className={`${PROSE} whitespace-pre-line`}>{transport}</dd>
+                        </div>
+                      )}
+                    </dl>
+                    <div className="sm:w-56">
+                      <a
+                        href={directions.google}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className={`inline-flex h-12 w-full items-center justify-center gap-2 rounded-xl border border-[var(--teal)] bg-[var(--doc-panel)] px-5 font-display text-[15px] font-bold tracking-tight text-[var(--teal)] transition-colors duration-200 hover:bg-[var(--teal-tint)] hover:text-[var(--teal-deep)] ${FOCUS}`}
+                      >
+                        <Navigation className="h-[17px] w-[17px] shrink-0" strokeWidth={2.25} />
+                        Yol tarifi al
+                      </a>
+                      <p className={`mt-3 leading-relaxed ${MICRO}`}>
+                        Konumunuzdan okula, Google Haritalar&apos;da.
+                        <span className="mt-1.5 block">
+                          Ya da{" "}
+                          <a href={directions.apple} target="_blank" rel="noopener noreferrer" className={`text-[var(--ink-soft)] ${INLINE_LINK}`}>
+                            Apple Haritalar
+                          </a>
+                          {" · "}
+                          <a href={directions.yandex} target="_blank" rel="noopener noreferrer" className={`text-[var(--ink-soft)] ${INLINE_LINK}`}>
+                            Yandex
+                          </a>
+                        </span>
+                      </p>
+                    </div>
+                  </div>
                 </section>
               )}
 
@@ -306,13 +367,13 @@ export function SchoolDetail({ school }: Props) {
                     <dd className={FACT}>{languages.join(", ")}</dd>
                   </div>
                 )}
-                {transport && (
+                {transport && !location && (
                   <div className={ROW}>
                     <dt className={DT}>Nasıl gidilir?</dt>
                     <dd className={`${PROSE} whitespace-pre-line`}>{transport}</dd>
                   </div>
                 )}
-                {school.address && (
+                {school.address && !location && (
                   <div className={ROW}>
                     <dt className={DT}>Adres</dt>
                     <dd className={PROSE}>

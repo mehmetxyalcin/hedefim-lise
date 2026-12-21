@@ -285,6 +285,84 @@
   }
 }
 
+/* Okul haritası (SchoolMap). Yüklenene dek pafta gibi ince ızgara; işaret
+   teal nokta + beyaz halka, çevresinde Teal Tint hale. Leaflet denetimleri
+   belge dilinde: Doc Panel kutu, hairline kenar, mono atıf. */
+.landing .school-map {
+  background-color: var(--doc-ground);
+  background-image:
+    linear-gradient(var(--line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--line) 1px, transparent 1px);
+  background-size: 32px 32px;
+  background-position: -1px -1px;
+}
+.landing .school-map .leaflet-container {
+  background: transparent;
+  font-family: var(--font-reading);
+}
+.landing .school-map .leaflet-tile-pane {
+  filter: grayscale(0.85) brightness(1.04) contrast(0.92);
+}
+.landing .school-map .leaflet-container:focus-visible {
+  outline: none;
+  box-shadow: inset 0 0 0 4px var(--teal-ring);
+}
+.landing .school-pin {
+  position: relative;
+}
+.landing .school-pin-halo {
+  position: absolute;
+  inset: 0;
+  border-radius: 9999px;
+  background: color-mix(in srgb, var(--teal) 16%, transparent);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--teal) 30%, transparent);
+}
+.landing .school-pin-dot {
+  position: absolute;
+  inset: 13px;
+  border-radius: 9999px;
+  background: var(--teal);
+  box-shadow:
+    0 0 0 3px #fff,
+    0 2px 6px rgba(22, 33, 28, 0.35);
+}
+.landing .school-map .leaflet-bar {
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  box-shadow: 0 1px 2px rgba(22, 33, 28, 0.08);
+  overflow: hidden;
+}
+.landing .school-map .leaflet-bar a {
+  width: 34px;
+  height: 34px;
+  line-height: 32px;
+  border-bottom-color: var(--line);
+  background: var(--doc-panel);
+  color: var(--ink);
+  font-family: var(--font-archivo), sans-serif;
+  font-weight: 700;
+  transition: color 200ms, background-color 200ms;
+}
+.landing .school-map .leaflet-bar a:hover {
+  background: var(--teal-tint);
+  color: var(--teal);
+}
+.landing .school-map .leaflet-bar a.leaflet-disabled {
+  color: var(--line);
+  background: var(--doc-panel);
+}
+.landing .school-map .leaflet-control-attribution {
+  background: color-mix(in srgb, var(--doc-panel) 85%, transparent);
+  color: var(--ink-faint);
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 10px;
+  padding: 1px 6px;
+  border-top-left-radius: 6px;
+}
+.landing .school-map .leaflet-control-attribution a {
+  color: var(--ink-soft);
+}
+
 /* Meslek atlası: sıralama değişince satırlar yeni yerlerine kayar (tek an).
    Geçiş yalnız atlas başlattığında data-vt="atlas" ile etkin; başlık ayrı
    katmanda kalır ki kayan satırlar onun üstünden geçmesin. */

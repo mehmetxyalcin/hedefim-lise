@@ -14,7 +14,7 @@ function load(file) {
   vm.runInNewContext(code, {exports, require:name=>load(path.join(path.dirname(file), `${name}.ts`))});
   return exports;
 }
-const { buildLedger, groupSchoolFields, turkishTitleCase, formatPercentile, formatLgs, formatPhone } = load('src/lib/school-detail.ts');
+const { buildLedger, groupSchoolFields, turkishTitleCase, formatPercentile, formatLgs, formatPhone, schoolCoordinates, directionLinks } = load('src/lib/school-detail.ts');
 const eq = (a, b) => assert.deepEqual(JSON.parse(JSON.stringify(a)), b);
 const score = (year, percentile, obpScore, lgsScore = null, extra = {}) => ({ year, percentile, obpScore, lgsScore, program: null, vocationalFieldId: null, vocationalField: null, ...extra });
 const quota = (year, sinavliCount, sinavsizCount) => ({ year, sinavliCount, sinavsizCount });
@@ -112,4 +112,27 @@ test('title-cases language names with Turkish rules', () => {
   assert.equal(turkishTitleCase('İNGİLİZCE'), 'İngilizce');
   assert.equal(turkishTitleCase('ıspanyolca'), 'Ispanyolca');
   assert.equal(turkishTitleCase(' ALMANCA '), 'Almanca');
+});
+
+test('school coordinates come through only as a complete pair inside Türkiye', () => {
+  // Akdeniz Borsa İstanbul MTAL, MEB kurum kodu 973365
+  eq(schoolCoordinates(36.808094838000045, 34.64008856300006), { latitude: 36.808094838000045, longitude: 34.64008856300006 });
+  // PostgREST may send numeric columns as strings.
+  eq(schoolCoordinates('36.8081', '34.6401'), { latitude: 36.8081, longitude: 34.6401 });
+  assert.equal(schoolCoordinates(null, null), null);
+  assert.equal(schoolCoordinates(36.8, null), null);
+  assert.equal(schoolCoordinates(0, 0), null);
+  // Swapped lat/lng lands outside Türkiye.
+  assert.equal(schoolCoordinates(34.64, 36.8), null);
+  assert.equal(schoolCoordinates('abc', 34.6), null);
+});
+
+test('direction links send the visitor from where they are to the school pin', () => {
+  const links = directionLinks({ latitude: 36.808095, longitude: 34.640089 });
+  eq(links, {
+    google: 'https://www.google.com/maps/dir/?api=1&destination=36.808095%2C34.640089',
+    apple: 'https://maps.apple.com/?daddr=36.808095%2C34.640089',
+    yandex: 'https://yandex.com.tr/harita/?rtext=~36.808095%2C34.640089&rtt=auto',
+    view: 'https://www.google.com/maps/search/?api=1&query=36.808095%2C34.640089',
+  });
 });

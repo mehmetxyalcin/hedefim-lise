@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { notFound, permanentRedirect } from "next/navigation";
+import "leaflet/dist/leaflet.css";
 import { getSchoolWithDetails } from "@/lib/supabase/schoolDetail";
 import { findSchoolSlugInHistory } from "@/lib/supabase/slugHistory";
 import { createVisitorClient } from "@/lib/supabase/visitor";

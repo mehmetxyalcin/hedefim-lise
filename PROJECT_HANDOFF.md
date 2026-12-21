@@ -367,3 +367,13 @@ Tasarım: `docs/superpowers/specs/2026-10-06-soru-cevap-merkezi-design.md`.
 - Yönetim: `/admin/soru-cevap` sekmeleri Gelen sorular / Sorular / Kategoriler; yan menüde yeni soru sayacı; `/admin/soru-cevap/toplu-yukle` Excel/CSV. Oturumlu panel tarayıcıda denenmedi.
 - Gizlilik sayfası yeni veri işlemeyi anlatıyor (6 Ekim 2026). "1 yıl içinde silinir" taahhüdü elle uygulanır; otomatik silme yok.
 - Doğrulama: 169 test (yeni `qa`, `qa.database`, `qa-admin-actions`, `faq-import`), tsc, `eslint .`, webpack üretim derlemesi.
+
+## 30. Okul koordinatları (MEB) — 21 Aralık 2026
+
+Hedef: okul sayfasına "Haritada göster" ve "Okula nasıl giderim". Referans: MEB Rota Maarif (Leaflet + OSM; adres için Nominatim, rota için `routing.openstreetmap.de` routed-car/routed-foot; denemede rota ~40 sn bekledi, aynı sunucuya doğrudan istek 150–350 ms).
+
+- Koordinatlar Rota Maarif `/api/kurumDetay?kurumKodu=…` (`lat`/`lng`) kaynağından kurum koduyla, istekler arası beklemeyle bir kez çekildi. 184 okuldan 180'inde konum var; 752483 (MEB 404), 767195, 777004, 777032 (MEB'de konum boş) NULL. Her kaydın MEB ilçesi canlı `district` ile tuttu; yinelenen koordinat yok.
+- `024_school_coordinates.sql`: `schools.latitude`/`longitude` (double precision, nullable), `schools_coordinates_pair` (ikisi birlikte) ve `schools_coordinates_in_turkey` kısıtları, 180 satırlık UPDATE. **21 Aralık 2026 canlıya uygulandı** (kullanıcı isteği; `execute_sql`, tek BEGIN/COMMIT, dosyayla aynı). Doğrulama: 180/184 dolu, kısıtlar var, anon okuyabiliyor.
+- Kod: `schoolCoordinates()` (`lib/school-detail.ts`, Türkiye kutusu dışını ve yarım çifti eler) → `SchoolWithDetails.coordinates`. Admin formunda koordinat alanı yok (eksik 4 okul şimdilik SQL ile doldurulur).
+- Arayüz: okul sayfasında "Okul nerede, nasıl gidilir?" bölümü (`SchoolMap.tsx`, `leaflet@1.9.4`, Leaflet CSS `okullar/[slug]/page.tsx` içinde). Harita ekrana yaklaşınca yüklenir; zemin OSM (CSS ile soluk), CARTO artık API anahtarı istediği için kullanılmadı. "Yol tarifi al" Google Haritalar yol tarifine, ayrıca Apple Haritalar ve Yandex'e gider (`directionLinks()`); site konum izni istemez. Konum varsa adres ve ulaşım künyeden bu bölüme taşınır. Tasarım: DESIGN.md › Okul sayfası.
+- Doğrulama: 187 test, tsc, `eslint .`, webpack üretim derlemesi; yerel önizlemede masaüstü/mobil görünüm, konumsuz okulda bölümün gizlendiği, bağlantı adresleri ve Yandex'in hedefi doğru çözdüğü görüldü. Canlıya çıkmadı (commit/push yok).

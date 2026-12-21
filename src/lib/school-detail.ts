@@ -226,3 +226,35 @@ export function turkishTitleCase(value: string): string {
     .toLocaleLowerCase("tr-TR")
     .replace(/(^|[\s-])(\p{L})/gu, (_, sep: string, ch: string) => sep + ch.toLocaleUpperCase("tr-TR"));
 }
+
+export type SchoolCoordinates = { latitude: number; longitude: number };
+
+// Türkiye'nin kaba sınır kutusu: ters yazılmış ya da boş (0,0) koordinatı eler.
+const TR_BOUNDS = { minLat: 35.8, maxLat: 42.2, minLng: 25.6, maxLng: 44.9 };
+
+/** Enlem/boylamı yalnız ikisi birlikte geçerliyse ve Türkiye içindeyse döner. */
+export function schoolCoordinates(lat: unknown, lng: unknown): SchoolCoordinates | null {
+  if (lat == null || lng == null || lat === "" || lng === "") return null;
+  const latitude = Number(lat);
+  const longitude = Number(lng);
+  if (!Number.isFinite(latitude) || !Number.isFinite(longitude)) return null;
+  if (latitude < TR_BOUNDS.minLat || latitude > TR_BOUNDS.maxLat) return null;
+  if (longitude < TR_BOUNDS.minLng || longitude > TR_BOUNDS.maxLng) return null;
+  return { latitude, longitude };
+}
+
+export type DirectionLinks = { google: string; apple: string; yandex: string; view: string };
+
+/**
+ * Okula yol tarifi bağlantıları. Başlangıç verilmez: harita uygulaması
+ * ziyaretçinin konumunu kendisi sorar, site konum izni istemez.
+ */
+export function directionLinks({ latitude, longitude }: SchoolCoordinates): DirectionLinks {
+  const point = encodeURIComponent(`${latitude},${longitude}`);
+  return {
+    google: `https://www.google.com/maps/dir/?api=1&destination=${point}`,
+    apple: `https://maps.apple.com/?daddr=${point}`,
+    yandex: `https://yandex.com.tr/harita/?rtext=~${point}&rtt=auto`,
+    view: `https://www.google.com/maps/search/?api=1&query=${point}`,
+  };
+}

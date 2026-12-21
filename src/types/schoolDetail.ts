@@ -1,3 +1,4 @@
+import type { SchoolCoordinates } from "@/lib/school-detail";
 import type { SchoolProgram } from "@/lib/school-programs";
 
 export type Facility = {
@@ -93,4 +94,6 @@ export type SchoolWithDetails = {
   schoolProjects: SchoolProject[];
   vocationalFieldsWithBranches: VocationalFieldWithBranches[];
   institutionCode?: string | null;
+  /** MEB kurum kaydındaki konum; yoksa null. */
+  coordinates: SchoolCoordinates | null;
 };

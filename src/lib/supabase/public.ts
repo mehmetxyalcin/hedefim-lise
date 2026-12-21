@@ -1,6 +1,7 @@
 import type { School, SchoolScoreRaw } from "@/types/school";
 import type { VocationalField } from "@/types/vocationalField";
 import { isSchoolProgram } from "@/lib/school-programs";
+import { schoolCoordinates } from "@/lib/school-detail";
 import type {
   Facility,
   SchoolProject,
@@ -363,5 +364,6 @@ export function mapSchoolWithDetails(row: any): SchoolWithDetails {
     schoolProjects,
     vocationalFieldsWithBranches,
     institutionCode: (row.institution_code as string | null) ?? null,
+    coordinates: schoolCoordinates(row.latitude, row.longitude),
   };
 }
