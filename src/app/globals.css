@@ -49,6 +49,41 @@
    diğer sayfalar) mevcut Exam Blue sistemini korur. Renk = ayrım aracı:
    teal = otorite/birincil eylem · vermilyon = tek sıcak sinyal (sen/act-here)
    · nötr = geri kalan her şey. Yük nötr + tipografide. */
+/* Özel okul tanıtımları (.ilan): ücretli içeriğin kendi dünyası. Sıcak fildişi
+   kâğıt, tek mürekkep, pirinç tonlu ince çizgi. Devlet okulu yüzeylerinin
+   (Exam Blue, .landing teal) hiçbir rengini kullanmaz; "Reklam" etiketi her
+   kartta ve sayfada görünür. Harita değişkenleri .landing adlarıyla eşlenir. */
+.ilan {
+  --ilan-paper: #f7f3ec;
+  --ilan-panel: #fffdf9;
+  --ilan-ink: #1d1a16;
+  --ilan-ink-soft: #464038;
+  --ilan-muted: #6b6358; /* 5.4:1 fildişi üzerinde */
+  --ilan-line: #e3dccf;
+  --ilan-brass: #8a5f17; /* 5.2:1 fildişi üzerinde; yalnız etiket ve çizgi */
+  --ilan-brass-tint: #f1e6cf;
+  --ilan-ring: rgba(29, 26, 22, 0.18);
+  --doc-ground: var(--ilan-paper);
+  --doc-panel: var(--ilan-panel);
+  --ink: var(--ilan-ink);
+  --ink-faint: var(--ilan-muted);
+  --line: var(--ilan-line);
+  --teal: var(--ilan-ink);
+  --teal-ring: var(--ilan-ring);
+  --font-reading: var(--font-geist-sans);
+  color: var(--ilan-ink);
+}
+.ilan ::selection {
+  background: var(--ilan-ink);
+  color: var(--ilan-panel);
+}
+.ilan .ilan-snap {
+  scrollbar-width: none;
+}
+.ilan .ilan-snap::-webkit-scrollbar {
+  display: none;
+}
+
 .landing {
   --doc-ground: #f3f5f4;
   --doc-panel: #ffffff;
@@ -288,7 +323,7 @@
 /* Okul haritası (SchoolMap). Yüklenene dek pafta gibi ince ızgara; işaret
    teal nokta + beyaz halka, çevresinde Teal Tint hale. Leaflet denetimleri
    belge dilinde: Doc Panel kutu, hairline kenar, mono atıf. */
-.landing .school-map {
+:is(.landing, .ilan) .school-map {
   /* Leaflet katmanlarına z-index 400–1000 verir; kendi yığın bağlamı
      olmadan harita kaydırınca yapışkan üst menünün üstüne çıkar. */
   isolation: isolate;
@@ -299,28 +334,28 @@
   background-size: 32px 32px;
   background-position: -1px -1px;
 }
-.landing .school-map .leaflet-container {
+:is(.landing, .ilan) .school-map .leaflet-container {
   background: transparent;
   font-family: var(--font-reading);
 }
-.landing .school-map .leaflet-tile-pane {
+:is(.landing, .ilan) .school-map .leaflet-tile-pane {
   filter: grayscale(0.85) brightness(1.04) contrast(0.92);
 }
-.landing .school-map .leaflet-container:focus-visible {
+:is(.landing, .ilan) .school-map .leaflet-container:focus-visible {
   outline: none;
   box-shadow: inset 0 0 0 4px var(--teal-ring);
 }
-.landing .school-pin {
+:is(.landing, .ilan) .school-pin {
   position: relative;
 }
-.landing .school-pin-halo {
+:is(.landing, .ilan) .school-pin-halo {
   position: absolute;
   inset: 0;
   border-radius: 9999px;
   background: color-mix(in srgb, var(--teal) 16%, transparent);
   box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--teal) 30%, transparent);
 }
-.landing .school-pin-dot {
+:is(.landing, .ilan) .school-pin-dot {
   position: absolute;
   inset: 13px;
   border-radius: 9999px;
@@ -329,13 +364,13 @@
     0 0 0 3px #fff,
     0 2px 6px rgba(22, 33, 28, 0.35);
 }
-.landing .school-map .leaflet-bar {
+:is(.landing, .ilan) .school-map .leaflet-bar {
   border: 1px solid var(--line);
   border-radius: 10px;
   box-shadow: 0 1px 2px rgba(22, 33, 28, 0.08);
   overflow: hidden;
 }
-.landing .school-map .leaflet-bar a {
+:is(.landing, .ilan) .school-map .leaflet-bar a {
   width: 34px;
   height: 34px;
   line-height: 32px;
@@ -346,15 +381,15 @@
   font-weight: 700;
   transition: color 200ms, background-color 200ms;
 }
-.landing .school-map .leaflet-bar a:hover {
+:is(.landing, .ilan) .school-map .leaflet-bar a:hover {
   background: var(--teal-tint);
   color: var(--teal);
 }
-.landing .school-map .leaflet-bar a.leaflet-disabled {
+:is(.landing, .ilan) .school-map .leaflet-bar a.leaflet-disabled {
   color: var(--line);
   background: var(--doc-panel);
 }
-.landing .school-map .leaflet-control-attribution {
+:is(.landing, .ilan) .school-map .leaflet-control-attribution {
   background: color-mix(in srgb, var(--doc-panel) 85%, transparent);
   color: var(--ink-faint);
   font-family: var(--font-mono), ui-monospace, monospace;
@@ -362,7 +397,7 @@
   padding: 1px 6px;
   border-top-left-radius: 6px;
 }
-.landing .school-map .leaflet-control-attribution a {
+:is(.landing, .ilan) .school-map .leaflet-control-attribution a {
   color: var(--ink-soft);
 }
 
