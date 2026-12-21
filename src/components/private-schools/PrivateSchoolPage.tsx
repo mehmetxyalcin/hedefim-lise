@@ -137,7 +137,7 @@ export function PrivateSchoolPage({ school, preview = false, canonicalUrl }: Pro
         )}
 
         {gallery.length > 0 && (
-          <ul aria-label="Fotoğraflar" className="ilan-snap -mx-6 mt-3 flex snap-x snap-mandatory gap-3 overflow-x-auto px-6 md:mx-0 md:grid md:grid-cols-4 md:overflow-visible md:px-0">
+          <ul aria-label="Fotoğraflar" className="ilan-snap -mx-6 mt-3 flex snap-x snap-mandatory scroll-px-6 gap-3 overflow-x-auto px-6 md:mx-0 md:grid md:grid-cols-4 md:overflow-visible md:px-0">
             {gallery.map((photo) => (
               <li key={photo.id} className="w-[72%] shrink-0 snap-start sm:w-[40%] md:w-auto">
                 <a href={photo.imageUrl} target="_blank" rel="noopener" className={`block overflow-hidden rounded-xl ${ILAN_FOCUS}`}>

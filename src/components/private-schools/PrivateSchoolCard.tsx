@@ -58,9 +58,9 @@ export function PrivateSchoolCard({ school, source, compact = false }: Props) {
             )}
           />
         )}
-        <p className={ILAN_MICRO}>
+        <p className={cn(ILAN_MICRO, "truncate")}>
           {school.district}
-          {school.programs.length > 0 && ` · ${school.programs.slice(0, 2).join(" · ")}`}
+          {school.programs.length > 0 && ` · ${school.programs.slice(0, compact ? 1 : 2).join(" · ")}`}
         </p>
         <h3 className={cn("mt-1.5 font-display leading-tight font-extrabold tracking-tight text-[var(--ilan-ink)]", compact ? "text-lg" : "text-xl")}>
           <Link

@@ -144,7 +144,7 @@ export function IlanBody({ source, className }: { source: string; className?: st
   const blocks = parseMarkdown(source);
   if (blocks.length === 0) return null;
   return (
-    <div className={cn("max-w-[68ch] font-reading text-[1.0625rem] leading-[1.7] text-[var(--ilan-ink-soft)]", className)}>
+    <div className={cn("max-w-[68ch] text-[1.0625rem] leading-[1.7] text-[var(--ilan-ink-soft)]", className)}>
       {blocks.map((block, index) => (
         <BlockNode key={index} block={block} first={index === 0} />
       ))}

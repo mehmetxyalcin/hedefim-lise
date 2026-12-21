@@ -71,6 +71,8 @@
   --teal: var(--ilan-ink);
   --teal-ring: var(--ilan-ring);
   --font-reading: var(--font-geist-sans);
+  /* .landing içine konan şerit, oradaki serif okuma yazısını miras almasın. */
+  font-family: var(--font-reading);
   color: var(--ilan-ink);
 }
 .ilan ::selection {

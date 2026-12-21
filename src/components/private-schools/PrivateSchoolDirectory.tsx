@@ -41,7 +41,7 @@ export function PrivateSchoolDirectory({ schools }: { schools: Card[] }) {
       )}
       <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
         {visible.map((school) => (
-          <li key={school.id}>
+          <li key={school.id} className="min-w-0">
             <PrivateSchoolCard school={school} source="list_impression" />
           </li>
         ))}
