@@ -289,6 +289,9 @@
    teal nokta + beyaz halka, çevresinde Teal Tint hale. Leaflet denetimleri
    belge dilinde: Doc Panel kutu, hairline kenar, mono atıf. */
 .landing .school-map {
+  /* Leaflet katmanlarına z-index 400–1000 verir; kendi yığın bağlamı
+     olmadan harita kaydırınca yapışkan üst menünün üstüne çıkar. */
+  isolation: isolate;
   background-color: var(--doc-ground);
   background-image:
     linear-gradient(var(--line) 1px, transparent 1px),
