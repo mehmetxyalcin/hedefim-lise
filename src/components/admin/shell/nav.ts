@@ -3,6 +3,7 @@ import {
   CircleHelp,
   FileSpreadsheet,
   Mail,
+  Megaphone,
   Newspaper,
   UserPen,
   PanelBottom,
@@ -46,6 +47,12 @@ export const ADMIN_NAV: { group: string; items: AdminNavItem[] }[] = [
         label: "Meslek alanları",
         icon: BriefcaseBusiness,
         isActive: (p) => p.startsWith("/admin/meslek-alanlari"),
+      },
+      {
+        href: "/admin/ozel-okullar",
+        label: "Özel okullar",
+        icon: Megaphone,
+        isActive: (p) => p.startsWith("/admin/ozel-okullar"),
       },
       {
         href: "/admin/blog",
