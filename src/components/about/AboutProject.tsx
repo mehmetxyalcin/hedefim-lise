@@ -1,3 +1,4 @@
+import Link from "next/link";
 import {
   ArrowRight,
   BookOpen,
@@ -5,6 +6,7 @@ import {
   Landmark,
   Lightbulb,
   Network,
+  Scale,
   Star,
   Target,
   Users,
@@ -232,6 +234,28 @@ export function AboutProject() {
                   </div>
                 </div>
               </div>
+            </div>
+
+            <div className="rounded-3xl border border-slate-100 bg-white p-8 shadow-sm">
+              <h3 className="mb-4 flex items-center gap-3 text-xl font-bold tracking-tight text-slate-900">
+                <div className="rounded-xl bg-blue-50 p-2">
+                  <Scale className="h-5 w-5 text-blue-600" />
+                </div>
+                Gelir ve Bağımsızlık
+              </h3>
+              <p className="text-sm leading-relaxed text-slate-600">
+                Hedefim Lise&apos;yi kullanmak ücretsizdir. Site, özel okulların
+                ücretli tanıtımlarından gelir elde eder. Bu tanıtımlar
+                &quot;Reklam&quot; etiketiyle{" "}
+                <Link
+                  href="/ozel-okullar"
+                  className="font-semibold text-blue-600 underline-offset-4 hover:underline"
+                >
+                  Özel okullar
+                </Link>{" "}
+                bölümünde ayrı durur; devlet okulu bilgilerini, sıralamayı ve
+                puanları etkilemez.
+              </p>
             </div>
 
             <div className="rounded-3xl border border-slate-100 bg-white p-8 shadow-sm">

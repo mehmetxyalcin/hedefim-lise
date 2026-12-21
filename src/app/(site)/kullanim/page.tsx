@@ -85,6 +85,34 @@ const sections: LegalSection[] = [
     ),
   },
   {
+    id: "ucretli-tanitimlar",
+    title: "Ücretli özel okul tanıtımları",
+    body: (
+      <>
+        <p>
+          Sitede bazı özel liseler ücret karşılığında tanıtım yapar. Bu tanıtımlar her
+          yerde &quot;Reklam&quot; etiketiyle gösterilir ve{" "}
+          <DocLink href="/ozel-okullar">Özel okullar</DocLink> bölümünde, devlet okulu
+          bilgilerinden ayrı durur.
+        </p>
+        <ul>
+          <li>
+            Tanıtım sayfalarındaki bilgiler (programlar, burs, ücret, olanaklar ve
+            benzeri) okulun kendi beyanıdır. Hedefim Lise bu bilgileri doğrulamaz ve
+            üstlenmez; kayıt öncesinde okulla doğrulayın.
+          </li>
+          <li>
+            Tanıtım ücreti devlet okulu bilgilerini, okul sıralamasını, puanları ve
+            yüzdelik dilimlerini etkilemez.
+          </li>
+          <li>
+            Tanıtımların sırası her ziyarette değişir; ödemeye göre belirlenmez.
+          </li>
+        </ul>
+      </>
+    ),
+  },
+  {
     id: "tercihlerim",
     title: "Tercihlerim listesi",
     body: (
@@ -146,7 +174,7 @@ export default function KullanimPage() {
     <LegalDocument
       title="Kullanım koşulları"
       lead="Hedefim Lise'yi kullanırken geçerli olan kuralları burada kısa ve açık biçimde topladık. Siteyi kullanarak bu koşulları kabul etmiş olursunuz."
-      updated={{ iso: "2026-10-03", label: "3 Ekim 2026" }}
+      updated={{ iso: "2026-12-21", label: "21 Aralık 2026" }}
       sections={sections}
       related={{ href: "/gizlilik", label: "Gizlilik ve kişisel veriler" }}
     />

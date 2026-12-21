@@ -25,6 +25,7 @@ export const metadata: Metadata = {
 // Metindeki her işlem sitenin gerçekte yaptığına dayanır: iletişim formu
 // (contact_messages), Google Analytics (kök düzen), Tercihlerim (localStorage),
 // soru-cevap ziyaretçi soruları (question_submissions, Sorduklarım localStorage),
+// özel okul tanıtım sayaçları (private_school_daily_stats, günlük tuzlu özet),
 // barındırma Hostinger (Litvanya), veritabanı Supabase (Frankfurt).
 // Yeni bir veri işleme eklenirse bu sayfa ve tarih birlikte güncellenmeli.
 const sections: LegalSection[] = [
@@ -60,6 +61,12 @@ const sections: LegalSection[] = [
               what: "Açtığınız sayfalar, ziyaret süresi, cihaz ve tarayıcı türü, yaklaşık konum (şehir düzeyinde). Çerezlerle toplanır; adınız ya da e-postanız toplanmaz.",
               why: "Sitenin hangi bölümlerinin kullanıldığını görmek ve siteyi iyileştirmek.",
               keep: "Google Analytics ayarlarındaki süre boyunca, en fazla 14 ay.",
+            },
+            {
+              label: "Özel okul tanıtımlarını gördüğünüzde ya da tıkladığınızda",
+              what: "Hangi tanıtımın hangi gün kaç kez görüldüğü ve iletişim düğmelerine (ara, WhatsApp, web sitesi, yol tarifi, e-posta, Instagram) kaç kez tıklandığı; yalnızca toplam sayılar. Aynı kişinin aynı gün iki kez sayılmaması için IP adresinizden günlük değişen, geri çevrilemeyen bir özet kullanılır ve ertesi gün silinir; IP adresinizin kendisi kaydedilmez. Çerez kullanılmaz; aynı oturumda iki kez gönderilmemesi için tarayıcınızın oturum belleğinde kısa bir işaret tutulur ve sekmeyi kapatınca silinir.",
+              why: "Tanıtım yapan okula, tanıtımının kaç kez görüldüğünü ve tıklandığını kimliğinizi belirtmeyen toplam sayılarla raporlamak.",
+              keep: "Günlük özet ertesi gün silinir. Toplam sayılar, okulun tanıtımı sürdükçe ve sonrasında raporlama için saklanır; kişiye bağlanamaz.",
             },
             {
               label: "Siteye her bağlandığınızda",
@@ -115,7 +122,9 @@ const sections: LegalSection[] = [
     body: (
       <>
         <p>
-          Bilgilerinizi satmayız ve reklam için kullanmayız. Yalnızca siteyi
+          Bilgilerinizi satmayız ve reklam için kullanmayız. Sitede ücretli özel okul
+          tanıtımları vardır; tanıtım yapan okullarla kişisel bilgi paylaşmayız,
+          onlara yalnızca toplam görüntülenme ve tıklama sayıları verilir. Yalnızca siteyi
           çalıştırmak için hizmet aldığımız şu sağlayıcılar, bu hizmeti verebilmek
           için bilgilere erişebilir:
         </p>
@@ -159,6 +168,12 @@ const sections: LegalSection[] = [
             için; ziyaretçilerde kullanılmaz.
           </li>
         </ul>
+        <p>
+          Bir özel okulun tanıtım videosunu oynattığınızda video YouTube&apos;dan (Google)
+          gizliliği artırılmış modda yüklenir; siz oynatmadan YouTube&apos;a hiçbir şey
+          yüklenmez. Oynattığınızda YouTube kendi kurallarına göre çerez ya da benzeri
+          veri bırakabilir.
+        </p>
         <p>
           Tercihlerim ve Sorduklarım listeleri çerez değildir; tarayıcınızın kendi saklama alanında
           durur. Çerezleri tarayıcınızın ayarlarından silebilir ya da
@@ -224,7 +239,7 @@ export default function GizlilikPage() {
     <LegalDocument
       title="Gizlilik ve kişisel veriler"
       lead="Hedefim Lise'yi kullanırken hangi bilgilerinizin işlendiğini, neden işlendiğini ve ne kadar süre saklandığını bu sayfada anlatıyoruz. Bu metin, 6698 sayılı Kişisel Verilerin Korunması Kanunu kapsamındaki aydınlatma metnidir."
-      updated={{ iso: "2026-10-06", label: "6 Ekim 2026" }}
+      updated={{ iso: "2026-12-21", label: "21 Aralık 2026" }}
       sections={sections}
       related={{ href: "/kullanim", label: "Kullanım koşulları" }}
     />
