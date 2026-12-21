@@ -1,7 +1,7 @@
 import { cn } from "@/lib/cn";
 
 // Ücretli içeriğin imzası: her kartta, şeritte ve okul sayfasında görünür.
-// Ekran okuyucuya da "Reklam" olarak okunur.
+// Ekran okuyucuya da "Tanıtım" olarak okunur.
 export function AdTag({ className, tone = "ink" }: { className?: string; tone?: "ink" | "paper" }) {
   return (
     <span
@@ -13,7 +13,7 @@ export function AdTag({ className, tone = "ink" }: { className?: string; tone?: 
         className,
       )}
     >
-      Reklam
+      Tanıtım
     </span>
   );
 }

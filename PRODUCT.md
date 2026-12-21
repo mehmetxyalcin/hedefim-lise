@@ -50,7 +50,7 @@ Used mostly in the LGS results-to-preference window. Typical flow: filter school
 3. **Serve three literacies at once** — students, parents, and counselors read the same pages; keep language plain enough for an anxious 8th-grader.
 4. **Don't overclaim** — no implied official backing; the honest value is current, reliable local data.
 5. **Preserve domain terminology** exactly as Mersin families and counselors use it.
-6. **Paid content never touches state-school data** — private school listings are labeled "Reklam" everywhere, sit apart from state-school results (never inside detail pages, scores or rankings), rotate in random order, and do not affect any state-school data, ordering or score. Their copy is the school's own claim.
+6. **Paid content never touches state-school data** — private school listings are labeled "Tanıtım" everywhere (the tag is the only on-page disclosure; never remove it), sit apart from state-school results (never inside detail pages, scores or rankings), rotate in random order, and do not affect any state-school data, ordering or score. Their copy is the school's own claim.
 
 ## Accessibility & Inclusion
 

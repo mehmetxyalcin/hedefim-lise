@@ -9,7 +9,7 @@ import { AdTag } from "./AdTag";
 import { PrivateSchoolCard } from "./PrivateSchoolCard";
 import { ILAN_FOCUS } from "./styles";
 
-// "Reklam · Özel okullar" şeridi (ana sayfa ve /okullar). Veri tarayıcıda
+// "Tanıtım · Özel okullar" şeridi (ana sayfa ve /okullar). Veri tarayıcıda
 // alınır: ana sayfa 24 saat önbellekte kalsa da başlangıç günü gelen reklam
 // bir dakika içinde görünür. Yayında okul yoksa ya da veri gelmezse şerit hiç
 // çizilmez. Sıra her ziyarette değişir; ödemeye göre değildir.
@@ -40,9 +40,6 @@ export function PrivateSchoolStrip() {
             <h2 id="ozel-okullar-serit" className="mt-2 font-display text-2xl font-extrabold tracking-tight text-[var(--ilan-ink)]">
               Özel okullar
             </h2>
-            <p className="mt-1 max-w-prose text-sm text-[var(--ilan-ink-soft)]">
-              Hedefim Lise&apos;de tanıtım yapan özel liseler. Bilgiler okulların kendi beyanıdır.
-            </p>
           </div>
           <Link
             href={PRIVATE_SCHOOLS_PATH}

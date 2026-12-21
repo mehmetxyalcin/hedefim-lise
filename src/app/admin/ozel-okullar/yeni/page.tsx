@@ -17,7 +17,7 @@ export default async function AdminNewPrivateSchoolPage() {
       <PageHeader
         trail={[{ label: "Özel okullar", href: "/admin/ozel-okullar" }]}
         title="Yeni özel okul"
-        description="Bilgiler okulun kendi beyanıdır; sitede her yerde “Reklam” etiketiyle görünür."
+        description="Bilgiler okulun kendi beyanıdır; sitede her yerde “Tanıtım” etiketiyle görünür."
       />
       <PrivateSchoolForm school={null} internalNote="" action={savePrivateSchool} />
     </AdminPage>

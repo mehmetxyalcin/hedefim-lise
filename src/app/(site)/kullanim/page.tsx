@@ -91,7 +91,7 @@ const sections: LegalSection[] = [
       <>
         <p>
           Sitede bazı özel liseler ücret karşılığında tanıtım yapar. Bu tanıtımlar her
-          yerde &quot;Reklam&quot; etiketiyle gösterilir ve{" "}
+          yerde &quot;Tanıtım&quot; etiketiyle gösterilir ve{" "}
           <DocLink href="/ozel-okullar">Özel okullar</DocLink> bölümünde, devlet okulu
           bilgilerinden ayrı durur.
         </p>

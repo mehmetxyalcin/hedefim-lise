@@ -89,14 +89,6 @@ export function PrivateSchoolPage({ school, preview = false, canonicalUrl }: Pro
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(school, canonicalUrl) }} />
       )}
 
-      {/* Reklam şeridi: sayfanın en üstünde, kaydırmadan görünür. */}
-      <div className="border-b border-[var(--ilan-line)] bg-[var(--ilan-panel)]">
-        <div className="mx-auto flex max-w-6xl flex-wrap items-center gap-x-3 gap-y-1 px-6 py-2.5 text-[13px] text-[var(--ilan-ink-soft)]">
-          <AdTag />
-          <span>Ücretli tanıtım. Bilgiler okulun kendi beyanıdır; kayıt öncesinde okulla doğrulayın.</span>
-        </div>
-      </div>
-
       <div className="mx-auto max-w-6xl px-6 pt-6 pb-16 md:pt-8">
         <Link href={PRIVATE_SCHOOLS_PATH} className={`inline-flex items-center gap-1.5 rounded-md text-sm font-semibold text-[var(--ilan-ink-soft)] hover:text-[var(--ilan-ink)] ${ILAN_FOCUS}`}>
           <ArrowLeft aria-hidden="true" className="h-4 w-4" />
@@ -114,7 +106,8 @@ export function PrivateSchoolPage({ school, preview = false, canonicalUrl }: Pro
               />
             )}
             <div>
-              <p className={ILAN_MICRO}>
+              <AdTag />
+              <p className={`mt-3 ${ILAN_MICRO}`}>
                 Özel lise · {school.district}
               </p>
               <h1 className="mt-1.5 font-display text-[2rem] leading-[1.05] font-extrabold tracking-tight text-balance text-[var(--ilan-ink)] md:text-[2.75rem]">
@@ -277,15 +270,10 @@ export function PrivateSchoolPage({ school, preview = false, canonicalUrl }: Pro
                 )}
               </dl>
             </div>
-            <p className="mt-4 text-[13px] leading-relaxed text-[var(--ilan-muted)]">
-              Hedefim Lise bu okulun tanıtımı için ücret alır. Devlet okulu bilgileri, sıralamalar ve puanlar bu tanıtımdan etkilenmez.
-            </p>
           </aside>
         </div>
 
         <footer className="mt-16 flex flex-wrap items-center gap-3 border-t border-[var(--ilan-line)] pt-6 text-sm text-[var(--ilan-muted)]">
-          <AdTag />
-          <span>Bu sayfa ücretli tanıtımdır; bilgiler okulun beyanıdır.</span>
           <Link href="/okullar" className={ILAN_LINK}>Mersin&apos;deki tüm devlet liseleri</Link>
         </footer>
       </div>

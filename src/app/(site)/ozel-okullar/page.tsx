@@ -1,15 +1,13 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { connection } from "next/server";
 import { AdTag } from "@/components/private-schools/AdTag";
 import { PrivateSchoolDirectory } from "@/components/private-schools/PrivateSchoolDirectory";
-import { ILAN_LINK } from "@/components/private-schools/styles";
 import { getLivePrivateSchools } from "@/lib/private-schools-data";
 import { PRIVATE_SCHOOLS_PATH, shuffle } from "@/lib/private-schools";
 import { toCard } from "@/types/privateSchool";
 
 const DESCRIPTION =
-  "Hedefim Lise'de tanıtım yapan Mersin özel liseleri. Bu sayfadaki okullar tanıtım için ücret öder; bilgiler okulların kendi beyanıdır.";
+  "Mersin'deki özel liseleri tanıyın: programlar, kayıt ve burs bilgileri, iletişim.";
 
 export async function generateMetadata(): Promise<Metadata> {
   await connection();
@@ -39,17 +37,6 @@ export default async function OzelOkullarPage() {
           <h1 className="mt-3 font-display text-[2.25rem] leading-[1.05] font-extrabold tracking-tight text-[var(--ilan-ink)] md:text-5xl">
             Özel liseler
           </h1>
-          <p className="mt-4 text-[1.0625rem] leading-relaxed text-[var(--ilan-ink-soft)]">
-            Bu sayfadaki okullar Hedefim Lise&apos;de tanıtım için ücret ödüyor. Bilgiler okulların kendi beyanıdır; kayıt
-            öncesinde okulla doğrulayın. Sıra her ziyarette değişir, ödemeye göre değildir.
-          </p>
-          <p className="mt-3 text-sm text-[var(--ilan-muted)]">
-            Devlet liselerinin puanları ve bilgileri ayrı tutulur ve bu tanıtımlardan etkilenmez:{" "}
-            <Link href="/okullar" className={ILAN_LINK}>
-              tüm devlet liseleri
-            </Link>
-            .
-          </p>
         </header>
         <div className="mt-10">
           {cards.length > 0 ? (

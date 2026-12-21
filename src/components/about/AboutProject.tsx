@@ -241,7 +241,7 @@ export function AboutProject() {
               <p className="text-sm leading-relaxed text-slate-600">
                 Hedefim Lise&apos;yi kullanmak ücretsizdir. Site, özel okulların
                 ücretli tanıtımlarından gelir elde eder. Bu tanıtımlar
-                &quot;Reklam&quot; etiketiyle{" "}
+                &quot;Tanıtım&quot; etiketiyle{" "}
                 <Link
                   href="/ozel-okullar"
                   className="font-semibold text-blue-600 underline-offset-4 hover:underline"

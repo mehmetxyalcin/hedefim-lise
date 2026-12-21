@@ -881,7 +881,7 @@ Square-ish corners: **4px** (`blog`) on plates, buttons, tabs, inputs, callouts,
 
 ## Paid Listing World (İlan Panosu, özel okul tanıtımları)
 
-**Scope (critical):** This world exists **only inside the `.ilan` wrapper**: the "Reklam · Özel okullar" strip (`PrivateSchoolStrip`, on the home page inside `.landing` and below the `/okullar` pagination), `/ozel-okullar`, `/ozel-okullar/[slug]` and the admin preview (`/admin/ozel-okullar/[id]/onizleme`, the same `PrivateSchoolPage` with `preview`). Values are `--ilan-*` custom properties on `.ilan` in `globals.css`; `.ilan` also re-points the landing names (`--doc-ground`, `--ink`, `--line`, `--teal`, `--font-reading`) so the shared `SchoolMap` styles (`:is(.landing, .ilan) .school-*`) render in ilan ink. Components live in `src/components/private-schools/`, shared classes in `styles.ts`.
+**Scope (critical):** This world exists **only inside the `.ilan` wrapper**: the "Tanıtım · Özel okullar" strip (`PrivateSchoolStrip`, on the home page inside `.landing` and below the `/okullar` pagination), `/ozel-okullar`, `/ozel-okullar/[slug]` and the admin preview (`/admin/ozel-okullar/[id]/onizleme`, the same `PrivateSchoolPage` with `preview`). Values are `--ilan-*` custom properties on `.ilan` in `globals.css`; `.ilan` also re-points the landing names (`--doc-ground`, `--ink`, `--line`, `--teal`, `--font-reading`) so the shared `SchoolMap` styles (`:is(.landing, .ilan) .school-*`) render in ilan ink. Components live in `src/components/private-schools/`, shared classes in `styles.ts`.
 
 **Creative North Star: "İlan Panosu" (the sponsored notice board).** Paid content must read as paid at a glance and must never borrow the look of state-school data. Warm ivory paper, one near-black ink, a brass hairline. It is calm and well set, not a banner farm: no flashing, no gradients, no "kampanya" badges, no scarcity copy.
 
@@ -889,7 +889,7 @@ Square-ish corners: **4px** (`blog`) on plates, buttons, tabs, inputs, callouts,
 
 - **Paper** `#f7f3ec` (`--ilan-paper`): page and strip ground. Distinct from landing `#f3f5f4` and from the white result list.
 - **Panel** `#fffdf9`: cards, the contact card, the mobile sticky bar.
-- **Ink** `#1d1a16`: headings, the solid "Reklam" tag, primary buttons, focus ring base.
+- **Ink** `#1d1a16`: headings, the solid "Tanıtım" tag, primary buttons, focus ring base.
 - **Ink Soft** `#464038`: reading text. **Muted** `#6b6358` (5.4:1): micro labels, notes.
 - **Line** `#e3dccf`: every hairline and card border.
 - **Brass** `#8a5f17` (5.2:1) and **Brass Tint** `#f1e6cf`: list markers, the address pin, the cover placeholder. Never running text, never a button fill.
@@ -899,15 +899,15 @@ Square-ish corners: **4px** (`blog`) on plates, buttons, tabs, inputs, callouts,
 
 Archivo (`font-display`) extrabold for names and section titles; Inter for reading text (`--font-reading` is re-pointed to sans inside `.ilan`, so school copy never looks like the guide's Source Serif voice); Roboto Mono micro labels (`ILAN_MICRO`, 10.5px, 0.16em tracking, uppercase).
 
-### The "Reklam" Rule (signature)
+### The "Tanıtım" Rule (signature)
 
-`AdTag` (mono, bold, 0.18em tracking, 4px radius) appears on **every** paid surface: the strip heading, each card's cover (paper tone, top-left), the top bar of a school page and its footer note. Every outbound link from paid content carries `rel="sponsored"` (`sponsored nofollow` inside school copy). Copy always says the information is the school's own claim and that order is not by payment.
+`AdTag` (text "Tanıtım"; mono, bold, 0.18em tracking, 4px radius) appears on **every** paid surface: the strip heading, each card's cover (paper tone, top-left), the list page heading and above the school name on a school page. The tag is the only on-page disclosure: by the owner's decision (2026-12-21) there are no disclaimer sentences on paid surfaces; the details live in `/kullanim` and `/gizlilik`. Never remove the tag itself (covert advertising, 6502 md. 61). Every outbound link from paid content carries `rel="sponsored"` (`sponsored nofollow` inside school copy).
 
 ### Components (ilan-scoped)
 
 - **Card** (`PrivateSchoolCard`): 16px radius panel, 16:10 cover (16:9 compact) or initials plate on brass tint, overlapping logo tile, micro district · programs line, stretched link, "Okulu incele →". Hover darkens the border and lifts a soft shadow only.
 - **Strip**: paper band with top/bottom hairlines; horizontal snap scroller under `md`, 2 then 4 columns. Renders nothing when empty (no reserved space).
-- **School page**: top disclosure bar → name block → contact buttons (first solid ink, rest outlined, 44px min height) → cover (21:9 desktop) and photo row → two columns: sections (only when filled; "Belirtilmedi" is never shown) and a sticky contact card with the revenue disclosure. Mobile gets a fixed two-button contact bar (`.ilan-sticky`; body gains bottom padding so the footer is not covered).
+- **School page**: name block (tag, micro line, name, summary) → contact buttons (first solid ink, rest outlined, 44px min height) → cover (21:9 desktop) and photo row → two columns: sections (only when filled; "Belirtilmedi" is never shown) and a sticky contact card. Mobile gets a fixed two-button contact bar (`.ilan-sticky`; body gains bottom padding so the footer is not covered).
 - **Video**: click-to-load poster; `youtube-nocookie` iframe only after the click.
 
 ### Do's and Don'ts (ilan)

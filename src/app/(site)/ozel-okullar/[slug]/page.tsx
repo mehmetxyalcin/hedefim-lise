@@ -16,7 +16,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!school) return { title: "Sayfa bulunamadı", robots: { index: false, follow: false } };
 
   const path = `${PRIVATE_SCHOOLS_PATH}/${school.slug}`;
-  const description = (school.summary || `${school.name}, ${school.district} / Mersin. Ücretli tanıtım.`).slice(0, 160);
+  const description = (school.summary || `${school.name}, ${school.district} / Mersin.`).slice(0, 160);
   const image = school.coverImageUrl ?? school.photos[0]?.imageUrl;
   return {
     title: `${school.name} (tanıtım)`,

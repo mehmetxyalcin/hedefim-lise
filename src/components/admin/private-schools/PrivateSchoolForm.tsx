@@ -407,7 +407,7 @@ export function PrivateSchoolForm({ school, internalNote, action }: Props) {
               <input type="checkbox" name="show_in_strips" defaultChecked={school?.showInStrips ?? true} className="mt-0.5 h-4 w-4" />
               <span>
                 Şeritlerde göster
-                <span className="block text-xs text-admin-muted">Ana sayfa ve okul listesinin altındaki “Reklam · Özel okullar” şeridi.</span>
+                <span className="block text-xs text-admin-muted">Ana sayfa ve okul listesinin altındaki “Tanıtım · Özel okullar” şeridi.</span>
               </span>
             </label>
           </Section>
