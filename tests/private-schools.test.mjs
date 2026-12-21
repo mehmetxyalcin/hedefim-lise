@@ -135,3 +135,25 @@ test('rows map to cards; cover falls back to the first photo', () => {
   assert.equal('internalNote' in card, false);
   assert.ok(!types.PRIVATE_SCHOOL_SELECT.includes('contract'));
 });
+
+test('state school data paths never read private school tables', () => {
+  // Ücretli içerik devlet okulu verisine, sıralamasına ve puanlarına dokunmaz:
+  // bu dosyalar özel okul tablosunu ya da okuma modülünü kullanmamalı.
+  const files = [
+    'src/app/(site)/okullar/[slug]/page.tsx',
+    'src/app/(site)/istatistikler/page.tsx',
+    'src/app/(site)/tercihlerim/page.tsx',
+    'src/lib/supabase/public.ts',
+    'src/lib/supabase/schoolDetail.ts',
+    'src/lib/school-scores.ts',
+    'src/components/schools/SchoolList.tsx',
+  ];
+  for (const file of files) {
+    const source = readFileSync(file, 'utf8');
+    assert.doesNotMatch(source, /private_school|private-schools/, file);
+  }
+  // /okullar listesi yalnız şerit bileşenini içerir; sorgusu özel okul tablosuna gitmez.
+  const list = readFileSync('src/app/(site)/okullar/page.tsx', 'utf8');
+  assert.doesNotMatch(list, /private_school|private-schools-data/);
+  assert.match(list, /<PrivateSchoolStrip \/>[\s\S]*<\/>/);
+});

@@ -4,6 +4,8 @@ import { getBlogAuthors, getPublishedPosts } from "@/lib/blog-data";
 import { getQaContent } from "@/lib/faqs";
 import { groupByCategory } from "@/lib/qa";
 import { createStaticClient } from "@/lib/supabase/static";
+import { getLivePrivateSchools } from "@/lib/private-schools-data";
+import { PRIVATE_SCHOOLS_PATH } from "@/lib/private-schools";
 
 // Sitemap build'e çakılı kalmasın: içerik admin panelinden değişiyor, dosya
 // canlı veriden yeniden üretilebilmeli. Admin eylemleri ayrıca
@@ -86,6 +88,16 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
         changeFrequency: "weekly",
         priority: 0.5,
       });
+    }
+
+    // Özel okul tanıtımları: yalnız yayındakiler (biten reklamın sayfası 404).
+    // getLivePrivateSchools hata vermez; tablo yoksa boş döner.
+    const privateSchools = await getLivePrivateSchools();
+    if (privateSchools.length > 0) {
+      entries.push({ url: absolute(PRIVATE_SCHOOLS_PATH), changeFrequency: "weekly", priority: 0.4 });
+      for (const school of privateSchools) {
+        entries.push({ url: absolute(`${PRIVATE_SCHOOLS_PATH}/${school.slug}`), changeFrequency: "monthly", priority: 0.3 });
+      }
     }
 
     // getPublishedPosts ve getBlogAuthors hata vermez; tablo yoksa boş döner.

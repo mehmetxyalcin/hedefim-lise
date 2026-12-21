@@ -83,6 +83,12 @@
 .ilan .ilan-snap::-webkit-scrollbar {
   display: none;
 }
+/* Telefonda sabit iletişim çubuğu alt bilginin son satırını örtmesin. */
+@media (max-width: 767px) {
+  body:has(.ilan-sticky) {
+    padding-bottom: 76px;
+  }
+}
 
 .landing {
   --doc-ground: #f3f5f4;

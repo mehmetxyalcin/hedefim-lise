@@ -41,6 +41,8 @@ export function buildLlmsTxt() {
 
 Site Türkçedir. Puan ve kontenjan verileri resmi yerleştirme sonuçlarından derlenir; Hedefim Lise resmi bir kurum değildir, kesin bilgi için Milli Eğitim Bakanlığı duyuruları esas alınır.
 
+Bazı özel liseler sitede ücretli tanıtım yapar. Bu tanıtımlar "Reklam" etiketiyle ${abs("/ozel-okullar")} altında ayrı durur; bilgileri okulların kendi beyanıdır ve devlet okulu verilerini, sıralamayı ya da puanları etkilemez.
+
 ## Ana bölümler
 
 ${list(MAIN_PAGES)}

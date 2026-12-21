@@ -15,6 +15,7 @@ import {
   type ScoreSort,
 } from "@/lib/school-scores";
 import { Pagination } from "@/components/schools/Pagination";
+import { PrivateSchoolStrip } from "@/components/private-schools/PrivateSchoolStrip";
 
 export const metadata: Metadata = {
   title: "Okullar",
@@ -348,49 +349,53 @@ export default async function OkullarPage({ searchParams }: Props) {
   const endItem = Math.min(offset + limit, totalCount);
 
   return (
-    <div className="min-h-screen bg-slate-50 pt-8 pb-24 md:pt-12">
-      <div className="container mx-auto max-w-7xl px-6">
-        <header className="mb-8 max-w-2xl">
-          <h1 className="text-3xl font-extrabold tracking-tight text-slate-900 md:text-[2.25rem] md:leading-tight">
-            Sana Uygun Liseleri Keşfet
-          </h1>
-          <p className="mt-2 text-base leading-relaxed text-slate-500">
-            İlçe, okul türü ve meslek alanlarına göre filtrele, en uygun eşleşmeleri hızla bul.
-          </p>
-        </header>
+    <>
+      <div className="min-h-screen bg-slate-50 pt-8 pb-24 md:pt-12">
+        <div className="container mx-auto max-w-7xl px-6">
+          <header className="mb-8 max-w-2xl">
+            <h1 className="text-3xl font-extrabold tracking-tight text-slate-900 md:text-[2.25rem] md:leading-tight">
+              Sana Uygun Liseleri Keşfet
+            </h1>
+            <p className="mt-2 text-base leading-relaxed text-slate-500">
+              İlçe, okul türü ve meslek alanlarına göre filtrele, en uygun eşleşmeleri hızla bul.
+            </p>
+          </header>
 
-        <SchoolList
-          key={`${ara}-${ilce}-${tur}-${alan}-${yerlestirme}-${limit}-${siralama}-${yuzdelikMin}-${yuzdelikMax}-${obpMin}-${obpMax}`}
-          yuzdelikMin={hasYuzdelikRange ? yuzdelikMin : null}
-          yuzdelikMax={hasYuzdelikRange ? yuzdelikMax : null}
-          obpMin={hasObpRange ? obpMin : null}
-          obpMax={hasObpRange ? obpMax : null}
-          schools={schools}
-          vocationalFields={vocationalFields}
-          totalCount={totalCount}
-          startItem={startItem}
-          endItem={endItem}
-          currentPage={currentPage}
-          totalPages={totalPages}
-          initialSearch={ara}
-          initialIlce={ilce}
-          initialTur={tur}
-          initialAlan={alan}
-          initialPlacement={yerlestirme ?? ""}
-          activePlacement={yerlestirme}
-          scoreYear={scoreYear}
-          scoreValues={scoreValues}
-          programValues={programValues}
-          initialLimit={limit}
-          initialSiralama={siralama}
-        />
+          <SchoolList
+            key={`${ara}-${ilce}-${tur}-${alan}-${yerlestirme}-${limit}-${siralama}-${yuzdelikMin}-${yuzdelikMax}-${obpMin}-${obpMax}`}
+            yuzdelikMin={hasYuzdelikRange ? yuzdelikMin : null}
+            yuzdelikMax={hasYuzdelikRange ? yuzdelikMax : null}
+            obpMin={hasObpRange ? obpMin : null}
+            obpMax={hasObpRange ? obpMax : null}
+            schools={schools}
+            vocationalFields={vocationalFields}
+            totalCount={totalCount}
+            startItem={startItem}
+            endItem={endItem}
+            currentPage={currentPage}
+            totalPages={totalPages}
+            initialSearch={ara}
+            initialIlce={ilce}
+            initialTur={tur}
+            initialAlan={alan}
+            initialPlacement={yerlestirme ?? ""}
+            activePlacement={yerlestirme}
+            scoreYear={scoreYear}
+            scoreValues={scoreValues}
+            programValues={programValues}
+            initialLimit={limit}
+            initialSiralama={siralama}
+          />
 
-        <Pagination
-          currentPage={currentPage}
-          totalPages={totalPages}
-          searchParams={paginationSearchParams}
-        />
+          <Pagination
+            currentPage={currentPage}
+            totalPages={totalPages}
+            searchParams={paginationSearchParams}
+          />
+        </div>
       </div>
-    </div>
+      {/* Ücretli tanıtım: sonuçların arasında değil, listenin altında. */}
+      <PrivateSchoolStrip />
+    </>
   );
 }

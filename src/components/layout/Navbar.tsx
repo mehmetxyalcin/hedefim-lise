@@ -3,6 +3,8 @@ import Link from "next/link";
 import Image from "next/image";
 import { BookOpen } from "lucide-react";
 import { getSiteSettings, getNavigationItems } from "@/lib/site-settings";
+import { navItemsForLiveState } from "@/lib/private-schools";
+import { hasLivePrivateSchools } from "@/lib/private-schools-data";
 import { DesktopNav } from "./DesktopNav";
 import { FavoritesNavIcon } from "./FavoritesNavIcon";
 import { MobileMenu } from "./MobileMenu";
@@ -10,10 +12,13 @@ import { NavigationProgress } from "./NavigationProgress";
 import type { HeaderLink } from "./nav-links";
 
 export async function Navbar() {
-  const [settings, navItems] = await Promise.all([
+  const [settings, allNavItems, hasPrivateSchools] = await Promise.all([
     getSiteSettings(),
     getNavigationItems(),
+    hasLivePrivateSchools(),
   ]);
+  // "Özel Okullar" bağlantısı yalnız yayında tanıtım varken görünür.
+  const navItems = navItemsForLiveState(allNavItems, hasPrivateSchools);
 
   const links: HeaderLink[] = [
     ...navItems.map((item) => ({

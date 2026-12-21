@@ -5,6 +5,7 @@ import {
   type FeaturedSchool,
 } from "@/components/home/FeaturedSchoolStrip";
 import { Hero } from "@/components/home/Hero";
+import { PrivateSchoolStrip } from "@/components/private-schools/PrivateSchoolStrip";
 import { createStaticClient } from "@/lib/supabase/static";
 import { valuesBySchool } from "@/lib/school-scores";
 import { buildHomeJsonLd } from "@/lib/agent-docs";
@@ -180,6 +181,8 @@ export default async function Home() {
         districtCount={districtCount}
         latestYear={latestYear}
       />
+      {/* Ücretli tanıtım şeridi; veri tarayıcıda gelir, yayında okul yoksa çizilmez. */}
+      <PrivateSchoolStrip />
     </div>
   );
 }
