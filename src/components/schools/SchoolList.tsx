@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useMemo, useState, useTransition } from "react";
+import { useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
 import {
   ArrowUpDown,
@@ -21,6 +21,8 @@ import type { VocationalField } from "@/types/vocationalField";
 import { BottomSheet } from "@/components/ui/BottomSheet";
 import { scoreRows } from "@/lib/score-display";
 import { cn } from "@/lib/cn";
+import { branchesOfField, type BranchOption } from "@/lib/branch-filter";
+import { foldTurkish } from "@/lib/vocational-atlas";
 import { beginNavigation } from "@/lib/navigation-progress";
 
 const LIMIT_OPTIONS = [10, 20, 50, 100] as const;
@@ -40,6 +42,7 @@ type Props = {
   /** Okul ID → ÇPAL program bazlı OBP'ler (lib/school-scores). */
   programValues?: Record<number, ProgramOBPs>;
   vocationalFields: VocationalField[];
+  branches: BranchOption[];
   totalCount: number;
   startItem: number;
   endItem: number;
@@ -49,6 +52,7 @@ type Props = {
   initialIlce?: string;
   initialTur?: string;
   initialAlan?: string;
+  initialDal?: string;
   initialLimit?: number;
   initialPlacement?: string;
   initialSiralama?: string;
@@ -135,6 +139,67 @@ function SelectField({
   );
 }
 
+/** Mobil filtre sayfasında uzun listeler: arama kutusu + kaydırılan seçenekler. */
+function OptionPicker({
+  label,
+  allLabel,
+  searchPlaceholder,
+  options,
+  value,
+  onChange,
+}: {
+  label: string;
+  allLabel: string;
+  searchPlaceholder: string;
+  options: { value: string; label: string }[];
+  value: string;
+  onChange: (value: string) => void;
+}) {
+  const [query, setQuery] = useState("");
+  const key = foldTurkish(query);
+  const rows = [
+    { value: "", label: allLabel },
+    ...options.filter((o) => foldTurkish(o.label).includes(key)),
+  ];
+
+  return (
+    <div role="group" aria-label={label}>
+      <p className="mb-2.5 text-sm font-semibold text-slate-700">{label}</p>
+      <div className="relative mb-2">
+        <Search className="pointer-events-none absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-slate-400" />
+        <input
+          type="text"
+          aria-label={searchPlaceholder}
+          placeholder={searchPlaceholder}
+          value={query}
+          onChange={(e) => setQuery(e.target.value)}
+          className="h-10 w-full rounded-lg border border-slate-200 pr-4 pl-9 text-sm outline-none focus:border-brand focus:ring-4 focus:ring-brand/15"
+        />
+      </div>
+      <div className="max-h-48 overflow-y-auto rounded-lg border border-slate-200 p-1.5">
+        {rows.map((o) => {
+          const selected = value === o.value;
+          return (
+            <button
+              key={o.value}
+              type="button"
+              aria-pressed={selected}
+              onClick={() => onChange(selected ? "" : o.value)}
+              className={cn(
+                "flex w-full items-center justify-between rounded-md px-3 py-2 text-left text-sm transition-colors",
+                selected ? "bg-brand-tint font-medium text-brand-deep" : "text-slate-700 hover:bg-slate-50",
+              )}
+            >
+              {o.label}
+              {selected && <Check className="h-4 w-4 shrink-0 text-brand" />}
+            </button>
+          );
+        })}
+      </div>
+    </div>
+  );
+}
+
 function FilterChip({ children, onRemove, label }: { children: React.ReactNode; onRemove: () => void; label: string }) {
   return (
     <span className="inline-flex h-7 shrink-0 items-center gap-1 rounded-full border border-brand/20 bg-brand-tint pr-1 pl-3 text-[13px] font-medium text-brand-deep">
@@ -158,6 +223,7 @@ export function SchoolList({
   scoreValues,
   programValues = {},
   vocationalFields,
+  branches,
   totalCount,
   startItem,
   endItem,
@@ -166,6 +232,7 @@ export function SchoolList({
   initialIlce = "",
   initialTur = "",
   initialAlan = "",
+  initialDal = "",
   initialLimit = 20,
   initialPlacement = "",
   initialSiralama = "isim_asc",
@@ -181,16 +248,23 @@ export function SchoolList({
   const [ilce, setIlce] = useState(initialIlce);
   const [tur, setTur] = useState(initialTur);
   const [alan, setAlan] = useState(initialAlan);
+  const [dal, setDal] = useState(initialDal);
   const [limit, setLimit] = useState<number>(initialLimit);
   const [placement, setPlacement] = useState(initialPlacement);
   const [siralama, setSiralama] = useState(initialSiralama);
 
   const [isFilterOpen, setIsFilterOpen] = useState(false);
   const [isSortOpen, setIsSortOpen] = useState(false);
-  const [fieldSearch, setFieldSearch] = useState("");
 
   const hasYuzdelikRange = yuzdelikMin != null && yuzdelikMax != null;
   const hasObpRange = obpMin != null && obpMax != null;
+
+  const visibleBranches = branchesOfField(branches, alan);
+
+  /** Alan değişince seçili dal yeni alanda yoksa düşer; yoksa liste boş kalırdı. */
+  function dalWithin(nextAlan: string): string {
+    return branchesOfField(branches, nextAlan).some((b) => b.name === dal) ? dal : "";
+  }
 
   function go(url: string) {
     beginNavigation(url);
@@ -215,6 +289,7 @@ export function SchoolList({
     const _ilce = overrides.ilce ?? ilce;
     const _tur = overrides.tur ?? tur;
     const _alan = overrides.alan ?? alan;
+    const _dal = overrides.dal ?? dal;
     const _placement = overrides.yerlestirme ?? placement;
     const _limit = overrides.limit ? Number(overrides.limit) : limit;
     const _siralama = overrides.siralama ?? siralama;
@@ -222,6 +297,7 @@ export function SchoolList({
     if (_ilce) params.set("ilce", _ilce);
     if (_tur) params.set("tur", _tur);
     if (_alan) params.set("alan", _alan);
+    if (_dal) params.set("dal", _dal);
     if (_placement) params.set("yerlestirme", _placement);
     if (_limit !== 20) params.set("limit", String(_limit));
     if (_siralama !== "isim_asc") params.set("siralama", _siralama);
@@ -236,12 +312,19 @@ export function SchoolList({
   }
 
   /** Masaüstü panelinde seçimler anında uygulanır (arama kutusu hariç: Enter / Ara). */
-  function applyNow(key: "ilce" | "tur" | "alan" | "yerlestirme", value: string) {
+  function applyNow(key: "ilce" | "tur" | "dal" | "yerlestirme", value: string) {
     if (key === "ilce") setIlce(value);
     if (key === "tur") setTur(value);
-    if (key === "alan") setAlan(value);
+    if (key === "dal") setDal(value);
     if (key === "yerlestirme") setPlacement(value);
     go(buildSearchUrl({ [key]: value }));
+  }
+
+  function applyAlan(value: string) {
+    const nextDal = dalWithin(value);
+    setAlan(value);
+    setDal(nextDal);
+    go(buildSearchUrl({ alan: value, dal: nextDal }));
   }
 
   function handleLimitChange(newLimit: number) {
@@ -250,6 +333,7 @@ export function SchoolList({
     if (initialIlce) params.set("ilce", initialIlce);
     if (initialTur) params.set("tur", initialTur);
     if (initialAlan) params.set("alan", initialAlan);
+    if (initialDal) params.set("dal", initialDal);
     if (initialPlacement) params.set("yerlestirme", initialPlacement);
     if (newLimit !== 20) params.set("limit", String(newLimit));
     if (siralama !== "isim_asc") params.set("siralama", siralama);
@@ -265,6 +349,7 @@ export function SchoolList({
     if (initialIlce) params.set("ilce", initialIlce);
     if (initialTur) params.set("tur", initialTur);
     if (initialAlan) params.set("alan", initialAlan);
+    if (initialDal) params.set("dal", initialDal);
     if (initialPlacement) params.set("yerlestirme", initialPlacement);
     if (limit !== 20) params.set("limit", String(limit));
     if (value !== "isim_asc") params.set("siralama", value);
@@ -281,6 +366,7 @@ export function SchoolList({
     setTur("");
     setLimit(20);
     setAlan("");
+    setDal("");
     setPlacement("");
     go("/okullar");
     setIsFilterOpen(false);
@@ -291,25 +377,18 @@ export function SchoolList({
     Number(Boolean(initialIlce)) +
     Number(Boolean(initialTur)) +
     Number(Boolean(initialAlan)) +
+    Number(Boolean(initialDal)) +
     Number(Boolean(initialPlacement)) +
     Number(hasYuzdelikRange) +
     Number(hasObpRange);
 
   const hasActiveFilters =
-    Boolean(search.trim() || ilce || tur || alan || placement || limit !== 20) ||
+    Boolean(search.trim() || ilce || tur || alan || dal || placement || limit !== 20) ||
     hasYuzdelikRange ||
     hasObpRange;
 
   const activeSortLabel =
     SORT_OPTIONS.find((o) => o.value === siralama)?.label ?? SORT_OPTIONS[0].label;
-
-  const filteredVocFields = useMemo(
-    () =>
-      vocationalFields.filter((f) =>
-        f.title.toLocaleLowerCase("tr-TR").includes(fieldSearch.toLocaleLowerCase("tr-TR")),
-      ),
-    [vocationalFields, fieldSearch],
-  );
 
   const alanTitle = vocationalFields.find((f) => String(f.id) === initialAlan)?.title;
 
@@ -334,6 +413,11 @@ export function SchoolList({
       {initialAlan && (
         <FilterChip label="Meslek alanı" onRemove={() => { setAlan(""); go(buildSearchUrl({ alan: "" })); }}>
           {alanTitle ?? "Meslek alanı"}
+        </FilterChip>
+      )}
+      {initialDal && (
+        <FilterChip label="Dal" onRemove={() => { setDal(""); go(buildSearchUrl({ dal: "" })); }}>
+          {initialDal}
         </FilterChip>
       )}
       {initialPlacement && (
@@ -405,9 +489,14 @@ export function SchoolList({
           {SCHOOL_TYPES.map((t) => <option key={t} value={t}>{t}</option>)}
         </SelectField>
 
-        <SelectField id="filtre-alan" label="Meslek alanı" value={alan} onChange={(v) => applyNow("alan", v)}>
+        <SelectField id="filtre-alan" label="Meslek alanı" value={alan} onChange={applyAlan}>
           <option value="">Tüm meslek alanları</option>
           {vocationalFields.map((f) => <option key={f.id} value={String(f.id)}>{f.title}</option>)}
+        </SelectField>
+
+        <SelectField id="filtre-dal" label="Dal" value={dal} onChange={(v) => applyNow("dal", v)}>
+          <option value="">Tüm dallar</option>
+          {visibleBranches.map((b) => <option key={b.name} value={b.name}>{b.name}</option>)}
         </SelectField>
 
         <fieldset>
@@ -725,47 +814,25 @@ export function SchoolList({
           </div>
         </div>
 
-        {/* Meslek Alanı */}
-        <div>
-          <p className="mb-2.5 text-sm font-semibold text-slate-700">Meslek alanı</p>
-          <div className="relative mb-2">
-            <Search className="pointer-events-none absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-slate-400" />
-            <input
-              type="text"
-              placeholder="Alan ara..."
-              value={fieldSearch}
-              onChange={(e) => setFieldSearch(e.target.value)}
-              className="h-10 w-full rounded-lg border border-slate-200 pr-4 pl-9 text-sm outline-none focus:border-brand focus:ring-4 focus:ring-brand/15"
-            />
-          </div>
-          <div className="max-h-48 overflow-y-auto rounded-lg border border-slate-200 p-1.5">
-            <button
-              onClick={() => setAlan("")}
-              className={cn(
-                "mb-0.5 flex w-full items-center justify-between rounded-md px-3 py-2 text-left text-sm transition-colors",
-                alan === "" ? "bg-brand-tint font-medium text-brand-deep" : "text-slate-600 hover:bg-slate-50",
-              )}
-            >
-              Tüm meslek alanları
-              {alan === "" && <Check className="h-4 w-4 shrink-0 text-brand" />}
-            </button>
-            {filteredVocFields.map((f) => (
-              <button
-                key={f.id}
-                onClick={() => setAlan(alan === String(f.id) ? "" : String(f.id))}
-                className={cn(
-                  "flex w-full items-center justify-between rounded-md px-3 py-2 text-left text-sm transition-colors",
-                  alan === String(f.id)
-                    ? "bg-brand-tint font-medium text-brand-deep"
-                    : "text-slate-700 hover:bg-slate-50",
-                )}
-              >
-                {f.title}
-                {alan === String(f.id) && <Check className="h-4 w-4 shrink-0 text-brand" />}
-              </button>
-            ))}
-          </div>
+        <div className="mb-6">
+          <OptionPicker
+            label="Meslek alanı"
+            allLabel="Tüm meslek alanları"
+            searchPlaceholder="Alan ara..."
+            options={vocationalFields.map((f) => ({ value: String(f.id), label: f.title }))}
+            value={alan}
+            onChange={(v) => { setAlan(v); setDal(dalWithin(v)); }}
+          />
         </div>
+
+        <OptionPicker
+          label="Dal"
+          allLabel="Tüm dallar"
+          searchPlaceholder="Dal ara..."
+          options={visibleBranches.map((b) => ({ value: b.name, label: b.name }))}
+          value={dal}
+          onChange={setDal}
+        />
       </BottomSheet>
 
       {/* ── Sıralama Bottom Sheet ──────────────────────────────────────────── */}

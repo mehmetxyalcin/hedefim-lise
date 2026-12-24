@@ -3,6 +3,7 @@ import { mapSchool, mapVocationalField } from "@/lib/supabase/public";
 import { buildTurkishNameRegex } from "@/lib/turkishSearch";
 import { createVisitorClient } from "@/lib/supabase/visitor";
 import { SchoolList } from "@/components/schools/SchoolList";
+import { branchOptions, schoolIdsForBranch, type BranchRow } from "@/lib/branch-filter";
 import { MULTI_PROGRAM_TYPE, programForType, typeFilterExpression } from "@/lib/school-programs";
 import {
   compareByScore,
@@ -52,6 +53,7 @@ type Props = {
     ilce?: string;
     tur?: string;
     alan?: string;
+    dal?: string;
     limit?: string;
     sayfa?: string;
     yerlestirme?: string;
@@ -73,6 +75,7 @@ export default async function OkullarPage({ searchParams }: Props) {
   const program = programForType(tur);
   const alan = (params.alan ?? "").trim(); // vocational field ID
   const fieldId = /^\d+$/.test(alan) ? Number(alan) : null;
+  const dal = (params.dal ?? "").trim(); // dal adı (lib/branch-filter)
   const yerlestirme = parsePlacement(params.yerlestirme);
   const siralama = params.siralama ?? "isim_asc";
   // Yüzdelik aralığı: gerçek filtre (landing'deki ölçekten gelir).
@@ -98,8 +101,9 @@ export default async function OkullarPage({ searchParams }: Props) {
   const supabase = await createVisitorClient();
   const scoreSort = isScoreSort(siralama);
   const needsScores = yerlestirme !== null || hasYuzdelikRange || hasObpRange || scoreSort;
-  // Meslek alanı, yerleştirme türü ya da puan aralığı okul kimliklerine indirgenir.
-  const filtersByIds = alan !== "" || yerlestirme !== null || hasYuzdelikRange || hasObpRange;
+  // Meslek alanı, dal, yerleştirme türü ya da puan aralığı okul kimliklerine indirgenir.
+  const filtersByIds =
+    alan !== "" || dal !== "" || yerlestirme !== null || hasYuzdelikRange || hasObpRange;
 
   // Sunucu (Avrupa) ile veritabanı (Seul) arasındaki her tur ~0,3 sn sürer, bu
   // yüzden birbirini beklemeyen sorgular aynı anda yola çıkar. PostgREST sorgusu
@@ -140,6 +144,15 @@ export default async function OkullarPage({ searchParams }: Props) {
   };
 
   const fieldsPromise = send(supabase.from("vocational_fields").select("*").order("title"));
+
+  // Dal seçenekleri ve dal → okul eşlemesi aynı sorgudan çıkar. Okullar dalın
+  // içinde gömülü geldiği için satır sınırı (1000) dal sayısına uygulanır.
+  const branchesPromise = send(
+    supabase
+      .from("vocational_branches")
+      .select("name, vocational_field_id, school_vocational_branches(school_id, schools!inner(is_active))")
+      .eq("school_vocational_branches.schools.is_active", true),
+  );
 
   // Seçili meslek alanının okulları. Ana sorgudan önce çözülür ki sayı ve
   // sayfalama doğru alt küme üzerinden hesaplansın (birleştirme okul başına
@@ -233,6 +246,14 @@ export default async function OkullarPage({ searchParams }: Props) {
   const inRange = (v: number | null, lo: number, hi: number) =>
     v != null && v >= lo && v <= hi;
 
+  // Dal seçili değilse sayfa sorgusu dalları beklemez; seçenekler aşağıda okunur.
+  if (dal) {
+    const { data } = await branchesPromise;
+    schoolIdFilter = intersect(
+      schoolIdFilter,
+      schoolIdsForBranch((data ?? []) as BranchRow[], dal, fieldId),
+    );
+  }
   if (yerlestirme !== null) {
     schoolIdFilter = intersect(schoolIdFilter, idsWhere((v) => v[yerlestirme] != null));
   }
@@ -318,6 +339,11 @@ export default async function OkullarPage({ searchParams }: Props) {
     schools = (orderedData ?? []).map(mapSchool);
   }
 
+  const branchesResult = await branchesPromise;
+  if (branchesResult.error) {
+    return <h1>Veriler yüklenemedi.</h1>;
+  }
+  const branches = branchOptions((branchesResult.data ?? []) as BranchRow[]);
   const vocationalFields = (fieldsResult.data ?? []).map(mapVocationalField);
   const scoreValues: Record<number, PlacementValues> = {};
   const programValues: Record<number, ProgramOBPs> = {};
@@ -333,6 +359,7 @@ export default async function OkullarPage({ searchParams }: Props) {
   if (ilce) paginationSearchParams.ilce = ilce;
   if (tur) paginationSearchParams.tur = tur;
   if (alan) paginationSearchParams.alan = alan;
+  if (dal) paginationSearchParams.dal = dal;
   if (yerlestirme) paginationSearchParams.yerlestirme = yerlestirme;
   if (limit !== 20) paginationSearchParams.limit = String(limit);
   if (siralama !== "isim_asc") paginationSearchParams.siralama = siralama;
@@ -364,13 +391,14 @@ export default async function OkullarPage({ searchParams }: Props) {
 
         <div className="container mx-auto max-w-7xl px-6 lg:pt-10">
           <SchoolList
-            key={`${ara}-${ilce}-${tur}-${alan}-${yerlestirme}-${limit}-${siralama}-${yuzdelikMin}-${yuzdelikMax}-${obpMin}-${obpMax}`}
+            key={`${ara}-${ilce}-${tur}-${alan}-${dal}-${yerlestirme}-${limit}-${siralama}-${yuzdelikMin}-${yuzdelikMax}-${obpMin}-${obpMax}`}
             yuzdelikMin={hasYuzdelikRange ? yuzdelikMin : null}
             yuzdelikMax={hasYuzdelikRange ? yuzdelikMax : null}
             obpMin={hasObpRange ? obpMin : null}
             obpMax={hasObpRange ? obpMax : null}
             schools={schools}
             vocationalFields={vocationalFields}
+            branches={branches}
             totalCount={totalCount}
             startItem={startItem}
             endItem={endItem}
@@ -380,6 +408,7 @@ export default async function OkullarPage({ searchParams }: Props) {
             initialIlce={ilce}
             initialTur={tur}
             initialAlan={alan}
+            initialDal={dal}
             initialPlacement={yerlestirme ?? ""}
             activePlacement={yerlestirme}
             scoreYear={scoreYear}
