@@ -19,14 +19,14 @@ export function DesktopNav({ links }: { links: HeaderLink[] }) {
                 target={link.target}
                 rel={linkRel(link.target)}
                 aria-current={active ? "page" : undefined}
-                className="rounded-lg px-2.5 py-1.5 text-sm font-medium whitespace-nowrap text-slate-600 transition-colors duration-150 hover:bg-slate-100 hover:text-slate-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 aria-[current=page]:text-slate-900 xl:px-3"
+                className="rounded-lg px-2.5 py-1.5 text-sm font-medium whitespace-nowrap text-slate-600 transition-colors duration-150 hover:bg-slate-100 hover:text-slate-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand aria-[current=page]:text-slate-900 xl:px-3"
               >
                 {link.label}
               </Link>
               {active && (
                 <span
                   aria-hidden
-                  className="pointer-events-none absolute inset-x-2.5 -bottom-px h-0.5 rounded-full bg-blue-600 xl:inset-x-3"
+                  className="pointer-events-none absolute inset-x-2.5 -bottom-px h-[3px] rounded-full bg-brand xl:inset-x-3"
                 />
               )}
             </li>

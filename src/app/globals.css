@@ -2,12 +2,25 @@
 
 :root {
   --background: #ffffff;
+  /* Site rengi: yeşil = kimlik ve eylem, sarı = ikinci renk (blogla ortak). */
+  --brand: #0a6b62; /* beyaz metinle 6.4:1 */
+  --brand-deep: #075049;
+  --brand-tint: #d3ebe5;
+  --sun: #f4c534;
+  --sun-ink: #3d3000; /* sarı zeminde ikincil metin */
+  --paper: #f6f8f5;
   --foreground: #171717;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
+  --color-brand: var(--brand);
+  --color-brand-deep: var(--brand-deep);
+  --color-brand-tint: var(--brand-tint);
+  --color-sun: var(--sun);
+  --color-sun-ink: var(--sun-ink);
+  --color-paper: var(--paper);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
   /* Landing dünyası (Yön #3) — font-display/font-reading utility'leri üretir. */
@@ -93,18 +106,18 @@
 }
 
 .landing {
-  --doc-ground: #f3f5f4;
+  --doc-ground: var(--paper);
   --doc-panel: #ffffff;
   --ink: #16211c;
   --ink-soft: #3a4742;
   --ink-faint: #4d5a56; /* 6.6:1 on doc-ground — en küçük etiket 13px */
   --line: #d8dedb;
-  --teal: #0c4a45;
-  --teal-deep: #083a36;
-  --teal-tint: #e3ece9;
+  --teal: var(--brand);
+  --teal-deep: var(--brand-deep);
+  --teal-tint: var(--brand-tint);
   --vermilion: #dc5a34;
   --vermilion-deep: #c24325;
-  --teal-ring: rgba(12, 74, 69, 0.16);
+  --teal-ring: rgba(10, 107, 98, 0.18);
   background-color: var(--doc-ground);
   color: var(--ink);
   font-family: var(--font-reading);

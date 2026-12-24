@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
+import type { TypeCount } from "@/lib/school-type-tone";
 
 // Kılavuz dizini grameri: ikon karosu yerine mono bölüm kodu + Archivo başlık.
 // Birincil araç: tercih robotu (okul filtreleme). Bölümün baskın kartı.
@@ -16,6 +17,8 @@ const primary = {
 const secondary = [
   {
     href: "/alanlar",
+    surface: "bg-[var(--teal)] text-white",
+    muted: "text-[var(--teal-tint)]",
     code: "02 — alan rehberi",
     title: "Meslek Alanlarını Keşfet",
     description:
@@ -23,6 +26,8 @@ const secondary = [
   },
   {
     href: "/okullar",
+    surface: "bg-[var(--teal-tint)] text-[var(--ink)]",
+    muted: "text-[var(--ink-soft)]",
     code: "03 — proje okulları",
     title: "Proje Okullarını Tanı",
     description:
@@ -33,12 +38,14 @@ const secondary = [
 type FeatureSectionProps = {
   schoolCount?: number | null;
   districtCount?: number | null;
+  typeCounts?: TypeCount[];
   latestYear?: number | null;
 };
 
 export function FeatureSection({
   schoolCount = null,
   districtCount = null,
+  typeCounts = [],
   latestYear = null,
 }: FeatureSectionProps) {
   // Kanıt figürleri artık burada: baskın kartın boşluğunu doldurur ve sayılar
@@ -63,30 +70,31 @@ export function FeatureSection({
           {/* Baskın kart */}
           <Link
             href={primary.href}
-            className="group relative flex flex-col justify-between overflow-hidden rounded-2xl border border-[var(--line)] bg-[var(--doc-panel)] p-8 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-[var(--teal)] md:col-span-2 md:row-span-2 md:p-10"
+            className="group relative flex flex-col justify-between overflow-hidden rounded-2xl bg-sun p-8 shadow-sm transition-all duration-300 hover:-translate-y-1 md:col-span-2 md:row-span-2 md:p-10"
           >
-            <div className="absolute inset-x-0 top-0 h-1 bg-[var(--teal)] opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
             <div className="absolute top-0 right-0 p-6 opacity-0 transition-opacity duration-300 group-hover:opacity-100">
-              <ArrowUpRight className="h-6 w-6 text-[var(--teal)]" />
+              <ArrowUpRight className="h-6 w-6 text-[var(--ink)]" />
             </div>
 
             <div>
-              <p className="font-display text-[13px] font-bold uppercase tracking-[0.06em] text-[var(--ink-faint)] transition-colors group-hover:text-[var(--teal)]">
+              <p className="font-display text-[13px] font-bold uppercase tracking-[0.06em] text-sun-ink">
                 {primary.code} — birincil araç
               </p>
               <h3 className="mt-4 mb-3 font-display text-2xl font-extrabold tracking-tight text-[var(--ink)] md:text-3xl">
                 {primary.title}
               </h3>
-              <p className="max-w-xl text-lg leading-relaxed text-[var(--ink-soft)]">
+              <p className="max-w-xl text-lg leading-relaxed text-sun-ink">
                 {primary.description}
               </p>
             </div>
+
+            {typeCounts.length > 0 && <TypeBars rows={typeCounts} />}
 
             {/* Kanıt + eylem tek blok: kartın boşluğu tek bir nefes olarak kalsın,
                 sayılarla CTA arasında ikinci bir boşluk açılmasın. */}
             <div className="mt-10">
               {hasStats && (
-                <dl className="grid grid-cols-2 gap-x-8 gap-y-8 border-t border-[var(--line)] pt-8 sm:grid-cols-3">
+                <dl className="grid grid-cols-2 gap-x-8 gap-y-8 border-t border-[var(--ink)]/20 pt-8 sm:grid-cols-3">
                   <Figure value={schoolCount} label="aktif lise kaydı" />
                   <Figure value={districtCount} label="ilçe kapsanıyor" />
                   {latestYear != null && (
@@ -95,7 +103,7 @@ export function FeatureSection({
                 </dl>
               )}
 
-              <div className="mt-8 flex items-center gap-1.5 font-display text-sm font-bold tracking-wide text-[var(--teal)] transition-all group-hover:gap-2.5">
+              <div className="mt-8 flex items-center gap-1.5 font-display text-sm font-bold tracking-wide text-[var(--ink)] transition-all group-hover:gap-2.5">
                 {primary.cta}
                 <ArrowRight className="h-4 w-4" />
               </div>
@@ -107,22 +115,21 @@ export function FeatureSection({
             <Link
               key={card.title}
               href={card.href}
-              className="group relative flex flex-col overflow-hidden rounded-2xl border border-[var(--line)] bg-[var(--doc-panel)] p-8 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-[var(--teal)]"
+              className={`group relative flex flex-col overflow-hidden rounded-2xl p-8 shadow-sm transition-all duration-300 hover:-translate-y-1 ${card.surface}`}
             >
-              <div className="absolute inset-x-0 top-0 h-1 bg-[var(--teal)] opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
               <div className="absolute top-0 right-0 p-6 opacity-0 transition-opacity duration-300 group-hover:opacity-100">
-                <ArrowUpRight className="h-6 w-6 text-[var(--teal)]" />
+                <ArrowUpRight className="h-6 w-6" />
               </div>
-              <p className="font-display text-[13px] font-bold uppercase tracking-[0.06em] text-[var(--ink-faint)] transition-colors group-hover:text-[var(--teal)]">
+              <p className={`font-display text-[13px] font-bold uppercase tracking-[0.06em] ${card.muted}`}>
                 {card.code}
               </p>
-              <h3 className="mt-4 mb-3 font-display text-xl font-bold tracking-tight text-[var(--ink)]">
+              <h3 className="mt-4 mb-3 font-display text-xl font-bold tracking-tight">
                 {card.title}
               </h3>
-              <p className="mb-8 flex-grow leading-relaxed text-[var(--ink-soft)]">
+              <p className={`mb-8 flex-grow leading-relaxed ${card.muted}`}>
                 {card.description}
               </p>
-              <div className="flex items-center gap-1.5 font-display text-sm font-bold tracking-wide text-[var(--teal)] transition-all group-hover:gap-2.5">
+              <div className="flex items-center gap-1.5 font-display text-sm font-bold tracking-wide transition-all group-hover:gap-2.5">
                 Daha Fazla
                 <ArrowRight className="h-4 w-4" />
               </div>
@@ -143,12 +150,37 @@ export function FeatureSection({
 function Figure({ value, label }: { value: number; label: string }) {
   return (
     <div className="flex flex-col">
-      <dt className="order-2 mt-2 font-display text-[13px] uppercase tracking-[0.06em] text-[var(--ink-faint)]">
+      <dt className="order-2 mt-2 font-display text-[13px] uppercase tracking-[0.06em] text-sun-ink">
         {label}
       </dt>
       <dd className="tabular order-1 font-display text-4xl font-extrabold leading-none tracking-tight text-[var(--ink)] md:text-5xl">
         {value}
       </dd>
     </div>
+  );
+}
+
+// Okul türü dağılımı: kartın ortasındaki boşluk yerine gerçek veri. Çubuklar en
+// kalabalık türe göre ölçeklenir; sayı her satırda yazılıdır.
+function TypeBars({ rows }: { rows: TypeCount[] }) {
+  const max = Math.max(...rows.map((r) => r.count));
+  return (
+    <ul aria-label="Okul türlerine göre lise sayısı" className="mt-8 space-y-2.5">
+      {rows.map((row) => (
+        <li
+          key={row.label}
+          className="grid grid-cols-[8.5rem_minmax(0,1fr)_2rem] items-center gap-x-3 font-display text-sm font-semibold text-[var(--ink)] sm:grid-cols-[11rem_minmax(0,1fr)_2rem]"
+        >
+          <span className="leading-tight">{row.label}</span>
+          <span aria-hidden="true" className="h-2.5 rounded-full bg-[var(--ink)]/10">
+            <span
+              className="block h-full min-w-1 rounded-full bg-[var(--ink)]"
+              style={{ width: `${(row.count / max) * 100}%` }}
+            />
+          </span>
+          <span className="tabular text-right font-extrabold">{row.count}</span>
+        </li>
+      ))}
+    </ul>
   );
 }

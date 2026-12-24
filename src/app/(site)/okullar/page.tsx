@@ -350,17 +350,19 @@ export default async function OkullarPage({ searchParams }: Props) {
 
   return (
     <>
-      <div className="min-h-screen bg-slate-50 pt-8 pb-24 md:pt-12">
-        <div className="container mx-auto max-w-7xl px-6">
-          <header className="mb-8 max-w-2xl">
-            <h1 className="text-3xl font-extrabold tracking-tight text-slate-900 md:text-[2.25rem] md:leading-tight">
+      <div className="min-h-screen bg-paper pb-24">
+        <header className="bg-brand">
+          <div className="container mx-auto max-w-7xl px-6 pt-8 pb-7 md:pt-12 md:pb-9">
+            <h1 className="text-3xl font-extrabold tracking-tight text-balance text-white md:text-[2.25rem] md:leading-tight">
               Sana Uygun Liseleri Keşfet
             </h1>
-            <p className="mt-2 text-base leading-relaxed text-slate-500">
+            <p className="mt-2 max-w-2xl text-base leading-relaxed text-brand-tint">
               İlçe, okul türü ve meslek alanlarına göre filtrele, en uygun eşleşmeleri hızla bul.
             </p>
-          </header>
+          </div>
+        </header>
 
+        <div className="container mx-auto max-w-7xl px-6 lg:pt-10">
           <SchoolList
             key={`${ara}-${ilce}-${tur}-${alan}-${yerlestirme}-${limit}-${siralama}-${yuzdelikMin}-${yuzdelikMax}-${obpMin}-${obpMax}`}
             yuzdelikMin={hasYuzdelikRange ? yuzdelikMin : null}

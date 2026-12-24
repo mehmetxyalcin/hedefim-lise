@@ -24,18 +24,20 @@ colors:
   highlight: "#b45309"
   highlight-tint: "#fffbeb"
   cyan-glow: "#22d3ee"
-  landing-doc-ground: "#f3f5f4"
+  landing-doc-ground: "#f6f8f5"
   landing-doc-panel: "#ffffff"
   landing-ink: "#16211c"
   landing-ink-soft: "#3a4742"
   landing-ink-faint: "#4d5a56"
   landing-line: "#d8dedb"
-  landing-teal: "#0c4a45"
-  landing-teal-deep: "#083a36"
-  landing-teal-tint: "#e3ece9"
+  landing-teal: "#0a6b62"
+  landing-teal-deep: "#075049"
+  landing-teal-tint: "#d3ebe5"
+  sun: "#f4c534"
+  sun-ink: "#3d3000"
   landing-vermilion: "#dc5a34"
   landing-vermilion-deep: "#c24325"
-  landing-teal-ring: "rgba(12, 74, 69, 0.16)"
+  landing-teal-ring: "rgba(10, 107, 98, 0.18)"
   admin-ground: "#f4f5fa"
   admin-surface: "#ffffff"
   admin-ink: "#1e2235"
@@ -609,16 +611,20 @@ The old signature — a white `rounded-2xl` panel with `shadow-2xl` straddling t
 
 Color is a **separation tool, not decoration**: neutrals and typography carry the load; the two hues each mean exactly one thing.
 
-- **Doc Ground** (`--doc-ground`, #F3F5F4): the page paper — a cool, faintly green-cast off-white.
+- **Doc Ground** (`--doc-ground`, #F6F8F5): the page paper — a cool, faintly green-cast off-white.
 - **Doc Panel** (`--doc-panel`, #FFFFFF): raised panels (percentile scale card, featured strip, bento cards).
-- **Ink / Ink Soft / Ink Faint** (#16211C / #3A4742 / #4D5A56): headings and figures / body copy / micro-labels and de-emphasized ticks. Ink Faint is 6.6:1 on Doc Ground (darkened from #5F6C68 in 2026-12 for readability).
+- **Ink / Ink Soft / Ink Faint** (#16211C / #3A4742 / #4D5A56): headings and figures / body copy / micro-labels and de-emphasized ticks. Ink Faint is 6.8:1 on Doc Ground (darkened from #5F6C68 in 2026-12 for readability).
 - **Line** (`--line`, #D8DEDB): every hairline — section dividers, panel borders, the axis baseline.
-- **Teal / Teal Deep / Teal Tint** (#0C4A45 / #083A36 / #E3ECE9): **authority + the primary action.** Button fills (hover → deep), reachable axis ticks, the highlighted keyword in the h1, focused input borders, link accents, tinted type badges. Focus rings use `--teal-ring` (rgba(12,74,69,0.16), ring-4).
+- **Teal / Teal Deep / Teal Tint** (#0A6B62 / #075049 / #D3EBE5): **authority + the primary action.** Button fills (hover → deep), reachable axis ticks, the highlighted keyword in the h1, focused input borders, link accents, tinted type badges. Focus rings use `--teal-ring` (rgba(10,107,98,0.18), ring-4).
 - **Vermilion / Vermilion Deep** (#DC5A34 / #C24325): **the single warm signal — the user's own position and act-here only.** The "sen" marker on the axis (line + diamond) is Vermilion; its label and inline validation errors are Vermilion Deep. `::selection` inside `.landing` is Vermilion Deep with white text (5.1:1).
 
 **The Sen Rule.** Vermilion marks exactly one thing: *you*. It never fills a button, tints a card, or decorates. If vermilion appears, it is either the user's own selection on the scale (the range handles and their labels) or an error the user must act on.
 
-**The One-Authority Rule.** Teal is the only action color on the landing. Exam Blue never crosses into `.landing`; teal/vermilion never leave it.
+**The One-Authority Rule.** Teal is the only action color. Since 2026-12 it is the site's brand color (`--brand`, `bg-brand`, `text-brand-deep`, `bg-brand-tint` in `globals.css`; `.landing` maps `--teal*` onto it) and also carries the navbar, the mobile menu, `/okullar` and its filters. Exam Blue remains only on pages not yet moved (`/tercihlerim`, `/hakkinda`, error pages). Vermilion never leaves `.landing`.
+
+**Color owns regions (2026-12).** The owner found the site pale: colored pixels covered 1.4% of the home page. So color now fills deliberate areas instead of single words. The home hero and the `/okullar` header are solid Teal with white headings and Teal Tint copy. Sun (`--sun`, #F4C534, shared with the blog's lemon) is the second color: the hero keyword on teal, the primary tool card, footer icons. Sun is never text on a light ground (1.6:1); text on Sun is Ink or `--sun-ink`. Reading surfaces, tables and scores stay on white.
+
+**School type colors.** `src/lib/school-type-tone.ts` maps every type to one of seven families with a tinted chip (Anadolu blue, mesleki amber, imam hatip green, fen/sosyal teal, sanat/spor plum, çok programlı violet, özel eğitim slate). The type name is always written, so color is never the only signal. Every pair is at least 4.5:1 (tested). Vermilion is not available here: it means "you".
 
 ### Typography (landing-scoped)
 
@@ -658,7 +664,7 @@ Quiet and functional. Axis ticks transition `background-color`/`opacity` over 20
 - **The One-Door Rule.** The landing offers exactly **one** control that navigates to `/okullar`. İlçe and okul türü are `<select>`s inside the scale panel's own action row — not a second search bar — so range, district, and type submit together through the single "Okulları gör" button. Each select's first option is a real, selectable "Tüm …" value (never `disabled hidden`), so "all" is reachable again after a choice; wrappers carry `min-w-0` because a `<select>`'s min-content width follows its longest option.
 - **Empty data:** falls back to a one-line "Ölçek verisi şu anda yüklenemedi." and a plain route to `/okullar` (graceful ISR/DB-failure degradation, `revalidate = 86400`).
 
-**Proof figures live in the tool card.** The 184 / 13 / {year} tabular figures are not a free-floating band: they sit inside the dominant bento card, under a hairline, grouped with its CTA, so the corpus numbers read as evidence for the tool they describe and fill the 2×2 card rather than leaving it hollow. They drop out entirely when counts are null. The independence disclaimer is a section footnote under the bento — never inside a clickable card.
+**Proof figures live in the tool card.** The 184 / 13 / {year} tabular figures are not a free-floating band: they sit inside the dominant (Sun) bento card, under the school-type bars (`TypeBars`, real counts from active schools, scaled to the largest family, number printed on every row) and a hairline, grouped with its CTA, so the corpus numbers read as evidence for the tool they describe and fill the 2×2 card rather than leaving it hollow. They drop out entirely when counts are null. The independence disclaimer is a section footnote under the bento — never inside a clickable card.
 
 ### Meslek Atlası (field index)
 
@@ -889,7 +895,7 @@ Square-ish corners: **4px** (`blog`) on plates, buttons, tabs, inputs, callouts,
 
 ### Colors (ilan-scoped)
 
-- **Paper** `#f7f3ec` (`--ilan-paper`): page and strip ground. Distinct from landing `#f3f5f4` and from the white result list.
+- **Paper** `#f7f3ec` (`--ilan-paper`): page and strip ground. Distinct from landing `#f6f8f5` and from the white result list.
 - **Panel** `#fffdf9`: cards, the contact card, the mobile sticky bar.
 - **Ink** `#1d1a16`: headings, the solid "Tanıtım" tag, primary buttons, focus ring base.
 - **Ink Soft** `#464038`: reading text. **Muted** `#6b6358` (5.4:1): micro labels, notes.

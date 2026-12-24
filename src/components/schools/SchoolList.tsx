@@ -20,6 +20,7 @@ import type { Placement, PlacementValues, ProgramOBPs } from "@/lib/school-score
 import type { VocationalField } from "@/types/vocationalField";
 import { BottomSheet } from "@/components/ui/BottomSheet";
 import { scoreRows } from "@/lib/score-display";
+import { schoolTypeChip } from "@/lib/school-type-tone";
 import { cn } from "@/lib/cn";
 import { beginNavigation } from "@/lib/navigation-progress";
 
@@ -66,7 +67,7 @@ function ScoreCell({ values, programs, placement }: { values: PlacementValues | 
     return (
       <div className="text-right">
         <div className="tabular text-lg leading-tight font-bold text-slate-900">{single.value}</div>
-        <div className="mt-0.5 text-[13px] text-slate-500">{single.label}</div>
+        <div className="mt-0.5 text-[13px] text-slate-600">{single.label}</div>
       </div>
     );
   }
@@ -75,7 +76,7 @@ function ScoreCell({ values, programs, placement }: { values: PlacementValues | 
       <dl className="space-y-1">
         {rows.map((row) => (
           <div key={row.label} className="flex items-baseline justify-end gap-2.5">
-            <dt className="text-[13px] whitespace-nowrap text-slate-500">{row.label}</dt>
+            <dt className="text-[13px] whitespace-nowrap text-slate-600">{row.label}</dt>
             <dd className="tabular w-[4.25rem] text-right text-sm font-bold text-slate-900">{row.value}</dd>
           </div>
         ))}
@@ -83,7 +84,7 @@ function ScoreCell({ values, programs, placement }: { values: PlacementValues | 
     );
   }
   return (
-    <div className="text-right text-sm text-slate-500">
+    <div className="text-right text-sm text-slate-600">
       <span aria-hidden="true">—</span>
       <span className="sr-only">Puan verisi yok</span>
     </div>
@@ -102,7 +103,7 @@ const trFixed = (v: number) => v.toFixed(2).replace(".", ",");
 
 const fieldLabel = "mb-1.5 block text-[13px] font-semibold text-slate-600";
 const controlBase =
-  "h-10 w-full rounded-lg border border-slate-200 bg-white text-sm text-slate-800 shadow-sm shadow-slate-900/[0.03] outline-none transition-colors hover:border-slate-300 focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10";
+  "h-10 w-full rounded-lg border border-slate-200 bg-white text-sm text-slate-800 shadow-sm shadow-slate-900/[0.03] outline-none transition-colors hover:border-slate-300 focus:border-brand focus:ring-4 focus:ring-brand/15";
 
 function SelectField({
   id,
@@ -137,13 +138,13 @@ function SelectField({
 
 function FilterChip({ children, onRemove, label }: { children: React.ReactNode; onRemove: () => void; label: string }) {
   return (
-    <span className="inline-flex h-7 shrink-0 items-center gap-1 rounded-full border border-blue-100 bg-blue-50 pr-1 pl-3 text-[13px] font-medium text-blue-800">
+    <span className="inline-flex h-7 shrink-0 items-center gap-1 rounded-full border border-brand/20 bg-brand-tint pr-1 pl-3 text-[13px] font-medium text-brand-deep">
       {children}
       <button
         type="button"
         onClick={onRemove}
         aria-label={`${label} filtresini kaldır`}
-        className="flex h-5 w-5 items-center justify-center rounded-full text-blue-600 transition-colors hover:bg-blue-100 hover:text-blue-800 focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:outline-none"
+        className="flex h-5 w-5 items-center justify-center rounded-full text-brand transition-colors hover:bg-brand/15 hover:text-brand-deep focus-visible:ring-2 focus-visible:ring-brand focus-visible:outline-none"
       >
         <X className="h-3.5 w-3.5" />
       </button>
@@ -363,7 +364,7 @@ export function SchoolList({
           <button
             type="button"
             onClick={clearFilters}
-            className="rounded text-[13px] font-semibold text-slate-500 underline-offset-2 transition-colors hover:text-rose-600 hover:underline focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:outline-none"
+            className="rounded text-[13px] font-semibold text-slate-600 underline-offset-2 transition-colors hover:text-rose-600 hover:underline focus-visible:ring-2 focus-visible:ring-brand focus-visible:outline-none"
           >
             Tümünü temizle
           </button>
@@ -384,11 +385,11 @@ export function SchoolList({
               placeholder="Örn. Fen Lisesi"
               value={search}
               onChange={(e) => setSearch(e.target.value)}
-              className={cn(controlBase, "pr-14 pl-9 placeholder:text-slate-500 [&::-webkit-search-cancel-button]:hidden")}
+              className={cn(controlBase, "pr-14 pl-9 placeholder:text-slate-600 [&::-webkit-search-cancel-button]:hidden")}
             />
             <button
               type="submit"
-              className="absolute top-1/2 right-1.5 h-7 -translate-y-1/2 rounded-md bg-slate-100 px-2.5 text-[13px] font-semibold text-slate-700 transition-colors hover:bg-blue-600 hover:text-white focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:outline-none"
+              className="absolute top-1/2 right-1.5 h-7 -translate-y-1/2 rounded-md bg-slate-100 px-2.5 text-[13px] font-semibold text-slate-700 transition-colors hover:bg-brand hover:text-white focus-visible:ring-2 focus-visible:ring-brand focus-visible:outline-none"
             >
               Ara
             </button>
@@ -422,7 +423,7 @@ export function SchoolList({
                   aria-pressed={selected}
                   onClick={() => applyNow("yerlestirme", opt.value)}
                   className={cn(
-                    "h-8 rounded-md text-[13px] font-semibold transition-all focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:outline-none",
+                    "h-8 rounded-md text-[13px] font-semibold transition-all focus-visible:ring-2 focus-visible:ring-brand focus-visible:outline-none",
                     selected
                       ? "bg-white text-slate-900 shadow-sm shadow-slate-900/10"
                       : "text-slate-600 hover:text-slate-900",
@@ -433,7 +434,7 @@ export function SchoolList({
               );
             })}
           </div>
-          <p className="mt-2 text-[13px] leading-relaxed text-slate-500">
+          <p className="mt-2 text-[13px] leading-relaxed text-slate-600">
             Merkezi: LGS yüzdelik dilimi. Yerel: OBP puanı.
           </p>
         </fieldset>
@@ -452,7 +453,7 @@ export function SchoolList({
       </button>
       <button
         onClick={handleSearch}
-        className="flex-[2] rounded-xl bg-blue-600 py-3 text-sm font-semibold text-white transition-colors hover:bg-blue-700"
+        className="flex-[2] rounded-xl bg-brand py-3 text-sm font-semibold text-white transition-colors hover:bg-brand-deep"
       >
         Sonuçları Göster
       </button>
@@ -464,16 +465,16 @@ export function SchoolList({
   return (
     <>
       {/* ── Mobil sticky filtre çubuğu ─────────────────────────────────────── */}
-      <div className="sticky top-16 z-30 -mx-6 mb-4 border-b border-slate-200 bg-slate-50/95 px-6 py-3 backdrop-blur lg:hidden">
+      <div className="sticky top-16 z-30 -mx-6 mb-4 border-b border-slate-200 bg-paper/95 px-6 py-3 backdrop-blur lg:hidden">
         <div className="flex items-center gap-2">
           <button
             onClick={() => setIsFilterOpen(true)}
             className="flex h-10 items-center gap-2 rounded-lg border border-slate-200 bg-white px-3.5 text-sm font-semibold text-slate-700 shadow-sm shadow-slate-900/[0.03] transition-colors hover:bg-slate-50"
           >
-            <SlidersHorizontal className="h-4 w-4 text-slate-500" />
+            <SlidersHorizontal className="h-4 w-4 text-slate-600" />
             Filtrele
             {activeFilterCount > 0 && (
-              <span className="flex h-5 min-w-5 items-center justify-center rounded-full bg-blue-600 px-1.5 text-[11px] font-bold text-white">
+              <span className="flex h-5 min-w-5 items-center justify-center rounded-full bg-brand px-1.5 text-[11px] font-bold text-white">
                 {activeFilterCount}
               </span>
             )}
@@ -483,7 +484,7 @@ export function SchoolList({
             onClick={() => setIsSortOpen(true)}
             className="ml-auto flex h-10 min-w-0 items-center gap-2 rounded-lg border border-slate-200 bg-white px-3.5 text-sm font-semibold text-slate-700 shadow-sm shadow-slate-900/[0.03] transition-colors hover:bg-slate-50"
           >
-            <ArrowUpDown className="h-4 w-4 shrink-0 text-slate-500" />
+            <ArrowUpDown className="h-4 w-4 shrink-0 text-slate-600" />
             <span className="truncate">{activeSortLabel}</span>
           </button>
         </div>
@@ -511,7 +512,7 @@ export function SchoolList({
                 <>
                   <span className="tabular font-bold text-slate-900">{totalCount}</span> okul
                   {totalPages > 1 && (
-                    <span className="tabular text-slate-500">
+                    <span className="tabular text-slate-600">
                       {" "}· {startItem}–{endItem} gösteriliyor
                     </span>
                   )}
@@ -520,14 +521,14 @@ export function SchoolList({
             </p>
 
             <div className="flex items-center gap-2">
-              <label className="flex items-center gap-2 text-[13px] font-medium text-slate-500">
+              <label className="flex items-center gap-2 text-[13px] font-medium text-slate-600">
                 <span className="hidden sm:inline">Sayfa başına</span>
                 <span className="sr-only sm:hidden">Sayfa başına</span>
                 <span className="relative">
                   <select
                     value={limit}
                     onChange={(e) => { setLimit(Number(e.target.value)); handleLimitChange(Number(e.target.value)); }}
-                    className="tabular h-9 cursor-pointer appearance-none rounded-lg border border-slate-200 bg-white pr-7 pl-2.5 text-sm font-semibold text-slate-700 outline-none transition-colors hover:border-slate-300 focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10"
+                    className="tabular h-9 cursor-pointer appearance-none rounded-lg border border-slate-200 bg-white pr-7 pl-2.5 text-sm font-semibold text-slate-700 outline-none transition-colors hover:border-slate-300 focus:border-brand focus:ring-4 focus:ring-brand/15"
                   >
                     {LIMIT_OPTIONS.map((l) => <option key={l} value={l}>{l}</option>)}
                   </select>
@@ -542,7 +543,7 @@ export function SchoolList({
                 <select
                   value={siralama}
                   onChange={(e) => handleSortChange(e.target.value)}
-                  className="h-9 cursor-pointer appearance-none rounded-lg border border-slate-200 bg-white pr-8 pl-8 text-sm font-semibold text-slate-700 outline-none transition-colors hover:border-slate-300 focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10"
+                  className="h-9 cursor-pointer appearance-none rounded-lg border border-slate-200 bg-white pr-8 pl-8 text-sm font-semibold text-slate-700 outline-none transition-colors hover:border-slate-300 focus:border-brand focus:ring-4 focus:ring-brand/15"
                 >
                   {SORT_OPTIONS.map((o) => (
                     <option key={o.value} value={o.value}>{o.label}</option>
@@ -566,7 +567,7 @@ export function SchoolList({
           >
             {schools.length > 0 && (
               <>
-                <div className="hidden grid-cols-[minmax(0,1fr)_12rem_1rem] items-center gap-x-6 border-b border-slate-200 bg-slate-50/70 px-5 py-2.5 text-[13px] font-semibold text-slate-500 sm:grid">
+                <div className="hidden grid-cols-[minmax(0,1fr)_12rem_1rem] items-center gap-x-6 border-b border-slate-200 bg-slate-50/70 px-5 py-2.5 text-[13px] font-semibold text-slate-600 sm:grid">
                   <span>Okul</span>
                   <span className="text-right">{scoreHeader}</span>
                   <span aria-hidden="true" />
@@ -577,15 +578,16 @@ export function SchoolList({
                     <li key={school.id}>
                       <Link
                         href={`/okullar/${school.slug}`}
-                        className="group grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-4 px-4 py-4 transition-colors hover:bg-slate-50 focus-visible:bg-blue-50/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-inset sm:grid-cols-[minmax(0,1fr)_12rem_1rem] sm:gap-x-6 sm:px-5"
+                        className="group grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-4 px-4 py-4 transition-colors hover:bg-slate-50 focus-visible:bg-brand-tint/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-inset sm:grid-cols-[minmax(0,1fr)_12rem_1rem] sm:gap-x-6 sm:px-5"
                       >
                         <div className="min-w-0">
-                          <h3 className="text-[15px] leading-snug font-bold text-slate-900 transition-colors group-hover:text-blue-700 sm:text-base">
+                          <h3 className="text-[15px] leading-snug font-bold text-slate-900 transition-colors group-hover:text-brand sm:text-base">
                             {school.name}
                           </h3>
-                          <p className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-0.5 text-[13px] text-slate-500">
-                            <span>{school.type}</span>
-                            <span aria-hidden="true" className="text-slate-300">·</span>
+                          <p className="mt-1.5 flex flex-wrap items-center gap-x-2 gap-y-1 text-[13px] text-slate-600">
+                            <span className={cn("rounded-md px-2 py-0.5 font-semibold", schoolTypeChip(school.type))}>
+                              {school.type}
+                            </span>
                             <span className="inline-flex items-center gap-1">
                               <MapPin className="h-3.5 w-3.5 text-slate-400" aria-hidden="true" />
                               {school.district}
@@ -603,7 +605,7 @@ export function SchoolList({
 
                         <ChevronRight
                           aria-hidden="true"
-                          className="hidden h-4 w-4 text-slate-300 transition-all duration-200 group-hover:translate-x-0.5 group-hover:text-blue-600 sm:block"
+                          className="hidden h-4 w-4 text-slate-300 transition-all duration-200 group-hover:translate-x-0.5 group-hover:text-brand sm:block"
                         />
                       </Link>
                     </li>
@@ -618,7 +620,7 @@ export function SchoolList({
                   <Search className="h-5 w-5 text-slate-400" />
                 </div>
                 <h3 className="mb-2 text-base font-bold text-slate-900">Bu filtrelerle okul bulunamadı</h3>
-                <p className="mb-6 max-w-sm text-sm leading-relaxed text-slate-500">
+                <p className="mb-6 max-w-sm text-sm leading-relaxed text-slate-600">
                   Bir filtreyi kaldırmayı ya da ilçe veya okul türünü genişletmeyi deneyin.
                 </p>
                 <button
@@ -651,7 +653,7 @@ export function SchoolList({
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               onKeyDown={(e) => { if (e.key === "Enter") handleSearch(); }}
-              className="h-11 w-full rounded-lg border border-slate-200 pr-4 pl-9 text-sm outline-none focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10"
+              className="h-11 w-full rounded-lg border border-slate-200 pr-4 pl-9 text-sm outline-none focus:border-brand focus:ring-4 focus:ring-brand/15"
             />
           </div>
         </div>
@@ -668,7 +670,7 @@ export function SchoolList({
                 className={cn(
                   "rounded-lg border px-2 py-2 text-center text-sm font-medium transition-colors",
                   ilce === d
-                    ? "border-blue-300 bg-blue-50 text-blue-800"
+                    ? "border-brand/50 bg-brand-tint text-brand-deep"
                     : "border-slate-200 bg-white text-slate-700 hover:border-slate-300",
                 )}
               >
@@ -690,12 +692,12 @@ export function SchoolList({
                 className={cn(
                   "flex w-full items-center justify-between rounded-lg border px-4 py-2.5 text-left text-sm font-medium transition-colors",
                   tur === t
-                    ? "border-blue-300 bg-blue-50 text-blue-800"
+                    ? "border-brand/50 bg-brand-tint text-brand-deep"
                     : "border-slate-200 bg-white text-slate-700 hover:border-slate-300",
                 )}
               >
                 {t}
-                {tur === t && <Check className="h-4 w-4 text-blue-600" />}
+                {tur === t && <Check className="h-4 w-4 text-brand" />}
               </button>
             ))}
           </div>
@@ -733,7 +735,7 @@ export function SchoolList({
               placeholder="Alan ara..."
               value={fieldSearch}
               onChange={(e) => setFieldSearch(e.target.value)}
-              className="h-10 w-full rounded-lg border border-slate-200 pr-4 pl-9 text-sm outline-none focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10"
+              className="h-10 w-full rounded-lg border border-slate-200 pr-4 pl-9 text-sm outline-none focus:border-brand focus:ring-4 focus:ring-brand/15"
             />
           </div>
           <div className="max-h-48 overflow-y-auto rounded-lg border border-slate-200 p-1.5">
@@ -741,11 +743,11 @@ export function SchoolList({
               onClick={() => setAlan("")}
               className={cn(
                 "mb-0.5 flex w-full items-center justify-between rounded-md px-3 py-2 text-left text-sm transition-colors",
-                alan === "" ? "bg-blue-50 font-medium text-blue-800" : "text-slate-500 hover:bg-slate-50",
+                alan === "" ? "bg-brand-tint font-medium text-brand-deep" : "text-slate-600 hover:bg-slate-50",
               )}
             >
               Tüm meslek alanları
-              {alan === "" && <Check className="h-4 w-4 shrink-0 text-blue-600" />}
+              {alan === "" && <Check className="h-4 w-4 shrink-0 text-brand" />}
             </button>
             {filteredVocFields.map((f) => (
               <button
@@ -754,12 +756,12 @@ export function SchoolList({
                 className={cn(
                   "flex w-full items-center justify-between rounded-md px-3 py-2 text-left text-sm transition-colors",
                   alan === String(f.id)
-                    ? "bg-blue-50 font-medium text-blue-800"
+                    ? "bg-brand-tint font-medium text-brand-deep"
                     : "text-slate-700 hover:bg-slate-50",
                 )}
               >
                 {f.title}
-                {alan === String(f.id) && <Check className="h-4 w-4 shrink-0 text-blue-600" />}
+                {alan === String(f.id) && <Check className="h-4 w-4 shrink-0 text-brand" />}
               </button>
             ))}
           </div>
@@ -780,12 +782,12 @@ export function SchoolList({
               className={cn(
                 "flex w-full items-center justify-between rounded-lg px-4 py-3.5 text-sm transition-colors",
                 siralama === opt.value
-                  ? "bg-blue-50 font-semibold text-blue-800"
+                  ? "bg-brand-tint font-semibold text-brand-deep"
                   : "text-slate-700 hover:bg-slate-50",
               )}
             >
               {opt.label}
-              {siralama === opt.value && <Check className="h-5 w-5 text-blue-600" />}
+              {siralama === opt.value && <Check className="h-5 w-5 text-brand" />}
             </button>
           ))}
         </div>

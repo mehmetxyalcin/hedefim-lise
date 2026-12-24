@@ -79,7 +79,7 @@ export function Pagination({ currentPage, totalPages, searchParams }: Props) {
               href={buildHref(page, searchParams)}
               className={`flex h-10 w-10 items-center justify-center rounded-lg tabular text-sm font-semibold transition-colors ${
                 page === currentPage
-                  ? "bg-slate-900 text-white"
+                  ? "bg-brand text-white"
                   : "border border-slate-200 bg-white text-slate-700 transition-colors hover:border-slate-300 hover:bg-slate-50"
               }`}
               aria-current={page === currentPage ? "page" : undefined}

@@ -7,6 +7,7 @@ import {
 import { Hero } from "@/components/home/Hero";
 import { PrivateSchoolStrip } from "@/components/private-schools/PrivateSchoolStrip";
 import { createStaticClient } from "@/lib/supabase/static";
+import { countByFamily, type TypeCount } from "@/lib/school-type-tone";
 import { valuesBySchool } from "@/lib/school-scores";
 import { buildHomeJsonLd } from "@/lib/agent-docs";
 import { getFooterSettings, getSiteSettings } from "@/lib/site-settings";
@@ -32,6 +33,7 @@ export const revalidate = 86400; // 24 saat (ISR)
 type LandingData = {
   schoolCount: number | null;
   districtCount: number | null;
+  typeCounts: TypeCount[];
   latestYear: number | null;
   featured: FeaturedSchool | null;
   percentiles: number[];
@@ -45,7 +47,7 @@ async function getLandingData(): Promise<LandingData> {
     // Aktif okullar: toplam sayı + distinct ilçe (ikisi de veriden)
     const { data: activeRows } = await supabase
       .from("schools")
-      .select("id, district")
+      .select("id, district, type")
       .eq("is_active", true);
     const active = activeRows ?? [];
     const schoolCount = active.length > 0 ? active.length : null;
@@ -53,6 +55,7 @@ async function getLandingData(): Promise<LandingData> {
       active.length > 0
         ? new Set(active.map((r) => r.district).filter(Boolean)).size
         : null;
+    const typeCounts = countByFamily(active.map((r) => (r.type as string | null) ?? ""));
     const activeIds = new Set(active.map((r) => r.id as number));
 
     // Son yıl: metin bu değere bağlanır (2025 dönerse "2025 verileri")
@@ -129,6 +132,7 @@ async function getLandingData(): Promise<LandingData> {
     return {
       schoolCount,
       districtCount,
+      typeCounts,
       latestYear,
       featured,
       percentiles,
@@ -140,6 +144,7 @@ async function getLandingData(): Promise<LandingData> {
     return {
       schoolCount: null,
       districtCount: null,
+      typeCounts: [],
       latestYear: null,
       featured: null,
       percentiles: [],
@@ -152,6 +157,7 @@ export default async function Home() {
   const {
     schoolCount,
     districtCount,
+    typeCounts,
     latestYear,
     featured,
     percentiles,
@@ -179,6 +185,7 @@ export default async function Home() {
       <FeatureSection
         schoolCount={schoolCount}
         districtCount={districtCount}
+        typeCounts={typeCounts}
         latestYear={latestYear}
       />
       {/* Ücretli tanıtım şeridi; veri tarayıcıda gelir, yayında okul yoksa çizilmez. */}

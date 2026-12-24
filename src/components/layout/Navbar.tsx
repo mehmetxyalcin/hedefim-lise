@@ -45,7 +45,7 @@ export async function Navbar() {
         <Link
           href="/"
           aria-label={`${settings.site_title} ana sayfa`}
-          className="-ml-1 flex shrink-0 items-center gap-2.5 rounded-lg p-1 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600"
+          className="-ml-1 flex shrink-0 items-center gap-2.5 rounded-lg p-1 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
         >
           {settings.logo_url ? (
             <span className="relative block h-9 w-9 shrink-0">
@@ -59,7 +59,7 @@ export async function Navbar() {
               />
             </span>
           ) : (
-            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-blue-600 text-white">
+            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-brand text-white">
               <BookOpen aria-hidden className="h-[18px] w-[18px]" />
             </span>
           )}

@@ -68,7 +68,7 @@ export async function Footer() {
 
   return (
     <footer className="relative overflow-hidden border-t border-white/5 bg-[#0a0f1c] pt-14 pb-28">
-      <div className="absolute top-0 left-1/2 h-px w-full -translate-x-1/2 bg-gradient-to-r from-transparent via-blue-500/20 to-transparent" />
+      <div className="absolute top-0 left-1/2 h-px w-full -translate-x-1/2 bg-gradient-to-r from-transparent via-brand/40 to-transparent" />
 
       {/* Mersin silüeti — arka plan katmanı: footer yüksekliğine katkı vermez.
           Ufuk parıltısı arkasında; opaklık metin okunurluğunu korur. */}
@@ -101,7 +101,7 @@ export async function Footer() {
                   />
                 </div>
               ) : (
-                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gradient-to-tr from-blue-600 to-blue-400 shadow-lg shadow-blue-600/20">
+                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-brand">
                   <BookOpen className="h-5 w-5 text-white" />
                 </div>
               )}
@@ -136,9 +136,9 @@ export async function Footer() {
                   <li key={link.id}>
                     <Link
                       href={link.href}
-                      className="flex cursor-pointer items-center gap-2 transition-colors hover:text-blue-400"
+                      className="flex cursor-pointer items-center gap-2 transition-colors hover:text-sun"
                     >
-                      <div className="h-1 w-1 shrink-0 rounded-full bg-blue-500" />
+                      <div className="h-1 w-1 shrink-0 rounded-full bg-sun" />
                       {link.label}
                     </Link>
                   </li>
@@ -160,7 +160,7 @@ export async function Footer() {
                       <li key={link.id}>
                         <Link
                           href={link.href}
-                          className="transition-colors hover:text-blue-400"
+                          className="transition-colors hover:text-sun"
                         >
                           {link.label}
                         </Link>
@@ -180,22 +180,22 @@ export async function Footer() {
             <ul className="space-y-3 text-sm text-slate-400">
               {footerSettings.address && (
                 <li className="flex items-start gap-3">
-                  <MapPin className="mt-0.5 h-5 w-5 shrink-0 text-blue-500" />
+                  <MapPin className="mt-0.5 h-5 w-5 shrink-0 text-sun" />
                   <span>{footerSettings.address}</span>
                 </li>
               )}
               {footerSettings.contact_phone && (
                 <li className="flex items-center gap-3">
-                  <Phone className="h-5 w-5 shrink-0 text-blue-500" />
+                  <Phone className="h-5 w-5 shrink-0 text-sun" />
                   <span>{footerSettings.contact_phone}</span>
                 </li>
               )}
               {footerSettings.contact_email && (
                 <li className="flex items-center gap-3">
-                  <Mail className="h-5 w-5 shrink-0 text-blue-500" />
+                  <Mail className="h-5 w-5 shrink-0 text-sun" />
                   <a
                     href={`mailto:${footerSettings.contact_email}`}
-                    className="transition-colors hover:text-blue-400"
+                    className="transition-colors hover:text-sun"
                   >
                     {footerSettings.contact_email}
                   </a>

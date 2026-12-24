@@ -17,18 +17,18 @@ export function Hero({
   obpScores = [],
 }: HeroProps) {
   return (
-    <section className="relative">
-      <div className="container mx-auto max-w-6xl px-6 pt-8 pb-10 md:pt-10 md:pb-10">
+    <section className="relative bg-[var(--teal)]">
+      <div className="container mx-auto max-w-6xl px-6 pt-8 pb-10 md:pt-10 md:pb-12">
         {/* Afiş başlık — mekanizma; sayı iddiası araç kartındaki kanıt figürlerinde */}
-        <h1 className="font-display text-[clamp(2.5rem,7vw,5.5rem)] font-extrabold leading-[1.02] tracking-[-0.02em] text-balance text-[var(--ink)]">
+        <h1 className="font-display text-[clamp(2.5rem,7vw,5.5rem)] font-extrabold leading-[1.02] tracking-[-0.02em] text-balance text-white">
           {/* Boşluk açıkça yazılır: br gizlendiğinde JSX satır sonu boşluğunu
               yutuyor ve kelimeler birleşiyordu. */}
           Mersin liselerini{" "}
           <br className="hidden sm:block" />
-          tek bir <span className="text-[var(--teal)]">ölçekte</span> gör.
+          tek bir <span className="text-sun">ölçekte</span> gör.
         </h1>
 
-        <p className="mt-4 max-w-2xl text-lg leading-relaxed text-[var(--ink-soft)] md:text-xl">
+        <p className="mt-4 max-w-2xl text-lg leading-relaxed text-[var(--teal-tint)] md:text-xl">
           Yüzdelik dilimini ya da OBP puanını gir, aralığındaki okulları
           işaretle, listene başla.
         </p>

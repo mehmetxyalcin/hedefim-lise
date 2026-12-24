@@ -110,7 +110,7 @@ export function NavigationProgress() {
     <span
       ref={barRef}
       aria-hidden
-      className="pointer-events-none absolute inset-x-0 -bottom-px h-0.5 origin-left scale-x-0 bg-blue-600 opacity-0"
+      className="pointer-events-none absolute inset-x-0 -bottom-px h-0.5 origin-left scale-x-0 bg-brand opacity-0"
     />
   );
 }

@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { ArrowRight, MapPin } from "lucide-react";
+import { schoolTypeChip } from "@/lib/school-type-tone";
 
 export type FeaturedSchool = {
   name: string;
@@ -36,7 +37,7 @@ export function FeaturedSchoolStrip({ school }: { school: FeaturedSchool }) {
   const score = scoreDisplay(school);
 
   return (
-    <section className="border-t border-[var(--line)]">
+    <section>
       <div className="container mx-auto max-w-6xl px-6 pt-10 pb-10">
         <p className="mb-4 font-display text-[13px] font-medium uppercase tracking-[0.06em] text-[var(--ink-faint)]">
           Ölçeğin en rekabetçi ucu
@@ -45,7 +46,7 @@ export function FeaturedSchoolStrip({ school }: { school: FeaturedSchool }) {
         <div className="flex flex-col gap-6 rounded-2xl border border-[var(--line)] bg-[var(--doc-panel)] p-6 sm:flex-row sm:items-center sm:justify-between sm:p-8">
           <div className="min-w-0 flex-1">
             <div className="mb-3 flex flex-wrap items-center gap-2">
-              <span className="rounded-md bg-[var(--teal-tint)] px-2.5 py-1 font-display text-[13px] font-bold uppercase tracking-wider text-[var(--teal-deep)]">
+              <span className={`rounded-md px-2.5 py-1 font-display text-[13px] font-bold uppercase tracking-wider ${schoolTypeChip(school.type)}`}>
                 {school.type}
               </span>
               <span className="inline-flex items-center gap-1 rounded-md border border-[var(--line)] px-2.5 py-1 font-display text-[13px] font-bold uppercase tracking-wider text-[var(--ink-faint)]">

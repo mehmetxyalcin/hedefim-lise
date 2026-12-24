@@ -36,7 +36,7 @@ export function MobileMenu({ links }: { links: HeaderLink[] }) {
         aria-expanded={isOpen}
         aria-controls="site-mobile-menu"
         onClick={() => setOpenedAt(isOpen ? null : pathname)}
-        className="inline-flex h-10 w-10 items-center justify-center rounded-full text-slate-700 transition-colors duration-150 hover:bg-slate-100 hover:text-slate-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 lg:hidden"
+        className="inline-flex h-10 w-10 items-center justify-center rounded-full text-slate-700 transition-colors duration-150 hover:bg-slate-100 hover:text-slate-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand lg:hidden"
       >
         {isOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
       </button>
@@ -64,12 +64,12 @@ export function MobileMenu({ links }: { links: HeaderLink[] }) {
                       rel={linkRel(link.target)}
                       aria-current={active ? "page" : undefined}
                       onClick={close}
-                      className="group -mx-2 my-1 flex items-center justify-between rounded-xl px-3 py-3 text-base font-semibold text-slate-800 transition-colors duration-150 hover:bg-slate-50 focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-blue-600 aria-[current=page]:bg-blue-50 aria-[current=page]:text-blue-800"
+                      className="group -mx-2 my-1 flex items-center justify-between rounded-xl px-3 py-3 text-base font-semibold text-slate-800 transition-colors duration-150 hover:bg-slate-50 focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-brand aria-[current=page]:bg-brand-tint aria-[current=page]:text-brand-deep"
                     >
                       {link.label}
                       <ChevronRight
                         aria-hidden
-                        className="h-4 w-4 text-slate-300 transition-transform duration-150 group-hover:translate-x-0.5 group-aria-[current=page]:text-blue-400"
+                        className="h-4 w-4 text-slate-300 transition-transform duration-150 group-hover:translate-x-0.5 group-aria-[current=page]:text-brand"
                       />
                     </Link>
                   </li>
