@@ -2,7 +2,7 @@
 // private_school_is_live ile aynı anlam; istemci ve sunucu bunu kullanır.
 
 export const STRIP_LIMIT = 4;
-export const MAX_PHOTOS = 8;
+export const MAX_PHOTOS = 10;
 export const SUMMARY_MAX = 220;
 export const PRIVATE_SCHOOLS_PATH = "/ozel-okullar";
 

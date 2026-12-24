@@ -81,7 +81,7 @@ Bir özel okul ancak şu koşulların hepsi sağlanırsa **yayında** sayılır:
 - Reklam: `is_published`, `ad_starts_on` date, `ad_ends_on` date (`ad_ends_on >= ad_starts_on` kısıtı), `show_in_strips` boolean, `internal_note` (sözleşme, tutar; **asla** ziyaretçiye gönderilmez).
 - `created_at`, `updated_at`.
 
-`private_school_photos`: `id`, `private_school_id` (FK, ON DELETE CASCADE), `image_url`, `alt_text`, `sort_order`. En fazla 8 fotoğraf (uygulama kuralı).
+`private_school_photos`: `id`, `private_school_id` (FK, ON DELETE CASCADE), `image_url`, `alt_text`, `sort_order`. En fazla 10 fotoğraf (uygulama kuralı).
 
 `private_school_daily_stats`: `private_school_id`, `day` date, `kind` (`strip_impression` | `list_impression` | `page_view` | `click_phone` | `click_whatsapp` | `click_website` | `click_directions` | `click_email` | `click_instagram`), `count` int. E-posta ve Instagram, dört ana düğmenin altında ikincil bağlantı olarak (doluysa) gösterilir ve sayılır. `list_impression` = kartın `/ozel-okullar` listesinde görünmesi. *(Claude'un kararı, inceleme sonrası.)* Birincil anahtar `(private_school_id, day, kind)`. Kişisel veri yok.
 

@@ -7,6 +7,7 @@ import type { PrivateSchool } from "@/types/privateSchool";
 import { AdTag } from "./AdTag";
 import { ContactActions, PageViewBeacon, StickyContactBar, type ContactLinks } from "./ContactActions";
 import { IlanBody } from "./IlanBody";
+import { PhotoGallery } from "./PhotoGallery";
 import { VideoEmbed } from "./VideoEmbed";
 import { ILAN_FOCUS, ILAN_LINK, ILAN_MICRO, ILAN_PANEL } from "./styles";
 
@@ -74,8 +75,6 @@ type Props = { school: PrivateSchool; preview?: boolean; canonicalUrl?: string }
 
 export function PrivateSchoolPage({ school, preview = false, canonicalUrl }: Props) {
   const links = contactLinks(school);
-  const hero = school.coverImageUrl ?? school.photos[0]?.imageUrl ?? null;
-  const gallery = school.coverImageUrl ? school.photos : school.photos.slice(1);
   const video = school.videoUrl ? youtubeId(school.videoUrl) : null;
   const facts = facilityFacts(school);
   const directions = school.coordinates ? directionLinks(school.coordinates) : null;
@@ -122,31 +121,7 @@ export function PrivateSchoolPage({ school, preview = false, canonicalUrl }: Pro
           <ContactActions school={school.id} links={links} preview={preview} />
         </div>
 
-        {hero && (
-          <figure className="mt-8 overflow-hidden rounded-2xl border border-[var(--ilan-line)] bg-[var(--ilan-brass-tint)]">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={hero} alt={`${school.name} kapak görseli`} className="aspect-[16/9] w-full object-cover md:aspect-[21/9]" />
-          </figure>
-        )}
-
-        {gallery.length > 0 && (
-          <ul aria-label="Fotoğraflar" className="ilan-snap -mx-6 mt-3 flex snap-x snap-mandatory scroll-px-6 gap-3 overflow-x-auto px-6 md:mx-0 md:grid md:grid-cols-4 md:overflow-visible md:px-0">
-            {gallery.map((photo) => (
-              <li key={photo.id} className="w-[72%] shrink-0 snap-start sm:w-[40%] md:w-auto">
-                <a href={photo.imageUrl} target="_blank" rel="noopener" className={`block overflow-hidden rounded-xl ${ILAN_FOCUS}`}>
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img
-                    src={photo.imageUrl}
-                    alt={photo.altText ?? `${school.name} fotoğrafı`}
-                    loading="lazy"
-                    decoding="async"
-                    className="aspect-[4/3] w-full border border-[var(--ilan-line)] object-cover transition-transform duration-300 hover:scale-[1.02] motion-reduce:transition-none"
-                  />
-                </a>
-              </li>
-            ))}
-          </ul>
-        )}
+        <PhotoGallery name={school.name} coverImageUrl={school.coverImageUrl} photos={school.photos} />
 
         <div className="mt-12 grid gap-12 lg:grid-cols-[minmax(0,1fr)_320px]">
           <div className="space-y-10">

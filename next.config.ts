@@ -72,6 +72,11 @@ const nextConfig: NextConfig = {
   // çalıştırılabilsin diye derleme dizini env ile ayrılabilir.
   ...(process.env.NEXT_DIST_DIR ? { distDir: process.env.NEXT_DIST_DIR } : {}),
   experimental: {
+    // Özel okul formu tek gönderimde kapak, logo ve 10 fotoğraf taşır (depo
+    // dosya başına en fazla 1 MB alır). /admin istekleri proxy.ts'ten geçtiği
+    // için iki sınır birlikte yükselmeli.
+    serverActions: { bodySizeLimit: "13mb" },
+    proxyClientMaxBodySize: "13mb",
     // Hostinger'ın derleme sunucusunda yardımcı süreçler ana sürece
     // bağlanamadan kapanıyor (Turbopack'in PostCSS süreçleri). Üretim
     // derlemesi webpack ile (package.json) ve ana süreçte yapılır.

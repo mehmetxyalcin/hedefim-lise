@@ -129,7 +129,7 @@ test('a new school is inserted with its contract note, refreshes strips and open
   }
 });
 
-test('updating keeps photo order, removes the unticked ones and refuses a ninth photo', async () => {
+test('updating keeps photo order, removes the unticked ones and refuses an eleventh photo', async () => {
   const existing = { slug: 'eski-adres', cover_image_url: null, logo_url: null, private_school_photos: [{ id: photoA }, { id: photoB }] };
   const responder = (calls) => {
     if (calls.at(-1)[0] === 'maybeSingle') return { data: existing, error: null };
@@ -144,11 +144,17 @@ test('updating keeps photo order, removes the unticked ones and refuses a ninth 
   assert.deepEqual(plain(sortUpdate[1]), { sort_order: 0, alt_text: 'Bina' });
   assert.ok(revalidated.includes('/ozel-okullar/eski-adres'));
 
-  const many = Array.from({ length: 7 }, (_, i) => new File([new Uint8Array(10)], `f${i}.jpg`, { type: 'image/jpeg' }));
+  const eight = Array.from({ length: 8 }, (_, i) => new File([new Uint8Array(10)], `t${i}.jpg`, { type: 'image/jpeg' }));
+  const { calls: calls3, api: api3 } = actions(responder);
+  const full = await api3.savePrivateSchool(null, form({ ...valid, id: uuid, photo_order: [photoA, photoB], photo_files: eight }));
+  assert.equal(full.success, true);
+  assert.equal(calls3.filter((c) => c[0] === 'upload').length, 8);
+
+  const many = Array.from({ length: 9 }, (_, i) => new File([new Uint8Array(10)], `f${i}.jpg`, { type: 'image/jpeg' }));
   const { calls: calls2, api: api2 } = actions(responder);
   const refused = await api2.savePrivateSchool(null, form({ ...valid, id: uuid, photo_order: [photoA, photoB], photo_files: many }));
   assert.equal(refused.success, false);
-  assert.match(refused.message, /En fazla 8 fotoğraf/);
+  assert.match(refused.message, /En fazla 10 fotoğraf/);
   assert.equal(calls2.some((c) => c[0] === 'upload' || c[0] === 'update'), false);
 });
 
