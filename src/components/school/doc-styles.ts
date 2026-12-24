@@ -1,9 +1,9 @@
 // Okul detayının belge dünyası (.landing) sınıfları; alan sayfasıyla aynı dil.
 
 export const MICRO =
-  "font-mono text-[10px] font-medium uppercase tracking-[0.14em] text-[var(--ink-faint)]";
+  "font-display text-[13px] font-medium uppercase tracking-[0.06em] text-[var(--ink-faint)]";
 export const DT =
-  "font-mono text-[11px] font-medium uppercase tracking-[0.18em] text-[var(--ink-faint)]";
+  "font-display text-[13px] font-medium uppercase tracking-[0.06em] text-[var(--ink-faint)]";
 export const FOCUS =
   "focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[var(--teal-ring)]";
 export const TEXT_ACTION = `inline-flex items-center gap-1.5 rounded-md font-display text-sm font-bold text-[var(--teal)] transition-colors hover:text-[var(--teal-deep)] ${FOCUS}`;

@@ -48,7 +48,7 @@ export default async function IletisimPage() {
           <aside className="lg:sticky lg:top-28 lg:col-span-4 lg:self-start">
             <dl>
               <div className="border-t border-[var(--ink)] pt-5 pb-7">
-                <dt className="font-mono text-[11px] font-medium uppercase tracking-[0.18em] text-[var(--ink-faint)]">
+                <dt className="font-display text-[13px] font-medium uppercase tracking-[0.06em] text-[var(--ink-faint)]">
                   Yanıt süresi
                 </dt>
                 <dd className="mt-3">
@@ -67,7 +67,7 @@ export default async function IletisimPage() {
 
               {contact_email && (
                 <div className="border-t border-[var(--line)] py-5">
-                  <dt className="font-mono text-[11px] font-medium uppercase tracking-[0.18em] text-[var(--ink-faint)]">
+                  <dt className="font-display text-[13px] font-medium uppercase tracking-[0.06em] text-[var(--ink-faint)]">
                     E-posta
                   </dt>
                   <dd className="mt-2">
@@ -82,7 +82,7 @@ export default async function IletisimPage() {
               )}
 
               <div className="border-t border-[var(--line)] py-5">
-                <dt className="font-mono text-[11px] font-medium uppercase tracking-[0.18em] text-[var(--ink-faint)]">
+                <dt className="font-display text-[13px] font-medium uppercase tracking-[0.06em] text-[var(--ink-faint)]">
                   Konum
                 </dt>
                 <dd className="mt-2 font-display text-lg font-bold text-[var(--ink)]">
@@ -92,7 +92,7 @@ export default async function IletisimPage() {
 
             </dl>
 
-            <p className="mt-10 font-mono text-[11px] leading-relaxed text-[var(--ink-faint)]">
+            <p className="mt-10 text-[15px] leading-relaxed text-[var(--ink-faint)]">
               Bağımsız bir rehberdir; MEB veya okullar adına işlem yapmaz.
               Yerleştirme ve kayıt işlemleri için okulunuza ya da ilçe millî
               eğitim müdürlüğüne başvurun.

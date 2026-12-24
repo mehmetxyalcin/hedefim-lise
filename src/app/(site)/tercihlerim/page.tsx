@@ -69,12 +69,12 @@ export default function TercihlerimPage() {
               {ready ? `${favorites.length} okul listelendi` : "\u00a0"}
             </p>
             {refreshStatus === "loading" && (
-              <p className="no-print mt-1 text-xs text-slate-400">
+              <p className="no-print mt-1 text-[13px] text-slate-600">
                 Güncel puanlar kontrol ediliyor…
               </p>
             )}
             {refreshStatus === "error" && (
-              <p className="no-print mt-1 text-xs text-amber-700">
+              <p className="no-print mt-1 text-[13px] text-amber-700">
                 Güncel puanlar alınamadı. Okulların listeye eklendiği andaki
                 bilgileri gösteriliyor.
               </p>
@@ -106,7 +106,7 @@ export default function TercihlerimPage() {
             <h3 className="text-lg font-semibold text-slate-600">
               Henüz tercih eklemediniz
             </h3>
-            <p className="mt-1 text-sm text-slate-400">
+            <p className="mt-1 text-sm text-slate-600">
               Okul detay sayfalarından okul ekleyebilirsiniz
             </p>
             <Link
@@ -146,7 +146,7 @@ export default function TercihlerimPage() {
                   )}
 
                   {missing && (
-                    <p className="mt-1 flex items-start gap-1.5 text-xs text-amber-700">
+                    <p className="mt-1 flex items-start gap-1.5 text-[13px] text-amber-700">
                       <AlertTriangle className="mt-px h-3.5 w-3.5 shrink-0" />
                       Bu okul şu anda rehberde yayında değil. Bilgiler listeye
                       eklendiği andaki haliyle gösteriliyor.
@@ -154,12 +154,12 @@ export default function TercihlerimPage() {
                   )}
 
                   <div className="mt-0.5 flex flex-wrap items-center gap-2">
-                    <span className="flex items-center gap-1 text-xs text-slate-500">
+                    <span className="flex items-center gap-1 text-[13px] text-slate-600">
                       <MapPin className="h-3 w-3" />
                       {school.district}
                     </span>
-                    <span className="text-xs text-slate-400">·</span>
-                    <span className="text-xs text-slate-500">
+                    <span className="text-[13px] text-slate-600">·</span>
+                    <span className="text-[13px] text-slate-600">
                       {school.school_type}
                     </span>
                   </div>
@@ -171,32 +171,32 @@ export default function TercihlerimPage() {
                           key={i}
                           className="flex flex-wrap items-center gap-2"
                         >
-                          <span className="min-w-[80px] text-xs text-slate-500">
+                          <span className="min-w-[80px] text-[13px] text-slate-600">
                             {score.vocational_field_name ?? "Okul Geneli"}:
                           </span>
 
                           {score.percentile != null &&
                             score.percentile > 0 && (
-                              <span className="score-badge rounded-full bg-blue-50 px-2 py-0.5 text-xs font-medium text-blue-600">
+                              <span className="score-badge rounded-full bg-blue-50 px-2 py-0.5 text-[13px] font-medium text-blue-600">
                                 %{score.percentile.toFixed(2)} Yüzdelik
                               </span>
                             )}
 
                           {score.obp_score != null &&
                             score.obp_score > 0 && (
-                              <span className="score-badge rounded-full bg-slate-100 px-2 py-0.5 text-xs font-medium text-slate-600">
+                              <span className="score-badge rounded-full bg-slate-100 px-2 py-0.5 text-[13px] font-medium text-slate-600">
                                 OBP: {score.obp_score.toFixed(2)}
                               </span>
                             )}
 
                           {score.lgs_score != null &&
                             score.lgs_score > 0 && (
-                              <span className="score-badge rounded-full bg-slate-100 px-2 py-0.5 text-xs font-medium text-slate-600">
+                              <span className="score-badge rounded-full bg-slate-100 px-2 py-0.5 text-[13px] font-medium text-slate-600">
                                 LGS: {score.lgs_score.toFixed(2)}
                               </span>
                             )}
 
-                          <span className="text-xs text-slate-400">
+                          <span className="text-[13px] text-slate-600">
                             ({score.year})
                           </span>
                         </div>
@@ -228,7 +228,7 @@ export default function TercihlerimPage() {
                 {/* Sil butonu */}
                 <button
                   onClick={() => removeFavorite(school.id)}
-                  className="no-print shrink-0 rounded-lg p-2 pt-2.5 text-slate-400 transition-colors hover:bg-rose-50 hover:text-rose-500"
+                  className="no-print shrink-0 rounded-lg p-2 pt-2.5 text-slate-500 transition-colors hover:bg-rose-50 hover:text-rose-500"
                   title="Listeden çıkar"
                 >
                   <X className="h-4 w-4" />

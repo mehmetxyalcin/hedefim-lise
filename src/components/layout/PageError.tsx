@@ -112,7 +112,7 @@ export function PageError({ error, retry }: Props) {
           </a>
         </div>
         {code ? (
-          <p className="mt-8 text-xs text-slate-500">
+          <p className="mt-8 text-[13px] text-slate-500">
             Sorun sürerse bize bu kodu iletebilirsin:{" "}
             <span className="font-mono font-semibold text-slate-700 select-all">{code}</span>
           </p>
@@ -120,7 +120,7 @@ export function PageError({ error, retry }: Props) {
         {/* Tarayıcı hatasının mesajı nedeni gösterir (sunucu hatasında Next
             mesajı gizler; orada digest yeter). Kopyalanıp iletilebilsin. */}
         {!error.digest && error.message ? (
-          <details className="mt-3 text-left text-xs text-slate-500">
+          <details className="mt-3 text-left text-[13px] text-slate-500">
             <summary className="cursor-pointer text-center select-none">Teknik ayrıntı</summary>
             <p className="mt-2 rounded-lg bg-slate-100 p-3 font-mono break-words text-slate-700 select-all">
               {error.name}: {error.message.slice(0, 300)}

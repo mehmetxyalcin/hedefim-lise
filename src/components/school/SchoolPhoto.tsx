@@ -285,7 +285,7 @@ export function SchoolPhoto({ images, name }: Props) {
             <p className="min-w-0 pt-2.5 font-display text-[15px] leading-snug font-bold text-balance sm:text-base">
               {name}
               {many && (
-                <span className="ml-3 font-mono text-[11px] font-medium tracking-[0.14em] text-white/60 tabular">
+                <span className="ml-3 font-mono text-[13px] font-medium tracking-[0.06em] text-white/60 tabular">
                   {index + 1} / {images.length}
                 </span>
               )}
@@ -370,7 +370,7 @@ export function SchoolPhoto({ images, name }: Props) {
               </button>
               <span
                 aria-live="polite"
-                className="w-14 text-center font-mono text-xs font-medium tracking-[0.08em] tabular"
+                className="w-14 text-center font-mono text-[13px] font-medium tracking-[0.08em] tabular"
               >
                 %{percent}
               </span>
@@ -394,7 +394,7 @@ export function SchoolPhoto({ images, name }: Props) {
                 <RotateCcw className="h-[18px] w-[18px]" />
               </button>
             </div>
-            <p className="text-center font-mono text-[10px] font-medium tracking-[0.14em] text-white/55 uppercase">
+            <p className="text-center font-display text-[13px] font-medium tracking-[0.06em] text-white/55 uppercase">
               <span className="sm:hidden">Dokunun ya da iki parmakla büyütün</span>
               <span className="hidden sm:inline">Tıklayın ya da tekerlekle büyütün · sürükleyerek gezinin</span>
             </p>

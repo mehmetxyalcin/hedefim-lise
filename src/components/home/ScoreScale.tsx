@@ -273,7 +273,7 @@ export function ScoreScale({ percentiles, obpScores, latestYear }: Props) {
             >
               {METRICS[m].tab}
               <span
-                className={`tabular ml-2 font-mono text-[11px] font-medium ${
+                className={`tabular ml-2 font-mono text-[13px] font-medium ${
                   selected ? "text-white/70" : "text-[var(--ink-faint)]"
                 }`}
               >
@@ -286,7 +286,7 @@ export function ScoreScale({ percentiles, obpScores, latestYear }: Props) {
 
       {/* Başlık + canlı okuma */}
       <div className="mb-7 flex flex-wrap items-end justify-between gap-3">
-        <p className="font-mono text-[11px] font-medium uppercase tracking-[0.18em] text-[var(--ink-faint)]">
+        <p className="font-display text-[13px] font-medium uppercase tracking-[0.06em] text-[var(--ink-faint)]">
           {latestYear ?? ""} {cfg.axisLabel}
         </p>
         <p aria-live="polite" className="text-sm text-[var(--ink-soft)]">
@@ -303,7 +303,7 @@ export function ScoreScale({ percentiles, obpScores, latestYear }: Props) {
 
       {/* Eksen */}
       {hasData ? (
-        <div ref={trackRef} className="relative mb-3 h-[6.5rem] touch-none">
+        <div ref={trackRef} className="relative mb-3 h-[7rem] touch-none">
           {/* seçili bant */}
           <div
             className={`absolute top-0 h-20 bg-[var(--teal-tint)] ${trackTransition}`}
@@ -354,7 +354,7 @@ export function ScoreScale({ percentiles, obpScores, latestYear }: Props) {
                 onPointerUp={handlePointerUp()}
                 onPointerCancel={handlePointerUp()}
                 onKeyDown={handleKeyDown(which)}
-                className={`absolute top-0 bottom-4 z-10 w-11 -translate-x-1/2 cursor-ew-resize touch-none focus-visible:outline-none ${trackTransition}`}
+                className={`absolute top-0 bottom-6 z-10 w-11 -translate-x-1/2 cursor-ew-resize touch-none focus-visible:outline-none ${trackTransition}`}
                 style={{ left: `${leftPct}%` }}
               >
                 {/* görünür çizgi + tutamak */}
@@ -367,7 +367,7 @@ export function ScoreScale({ percentiles, obpScores, latestYear }: Props) {
           {/* tutamak etiketleri — eksenin ÜSTÜNDE, uç etiketleriyle çakışmaz */}
           {merged ? (
             <span
-              className={`tabular absolute -top-5 z-20 whitespace-nowrap font-mono text-[11px] font-semibold text-[var(--vermilion-deep)] ${trackTransition}`}
+              className={`tabular absolute -top-5 z-20 whitespace-nowrap font-mono text-[13px] font-semibold text-[var(--vermilion-deep)] ${trackTransition}`}
               style={{
                 left: `${(lowLeft + highLeft) / 2}%`,
                 transform: "translateX(-50%)",
@@ -378,7 +378,7 @@ export function ScoreScale({ percentiles, obpScores, latestYear }: Props) {
           ) : (
             <>
               <span
-                className={`tabular absolute -top-5 z-20 whitespace-nowrap font-mono text-[11px] font-semibold text-[var(--vermilion-deep)] ${trackTransition}`}
+                className={`tabular absolute -top-5 z-20 whitespace-nowrap font-mono text-[13px] font-semibold text-[var(--vermilion-deep)] ${trackTransition}`}
                 style={{
                   left: `${lowLeft}%`,
                   transform: lowLeft < 8 ? "translateX(0)" : "translateX(-50%)",
@@ -387,7 +387,7 @@ export function ScoreScale({ percentiles, obpScores, latestYear }: Props) {
                 {cfg.unit(low)}
               </span>
               <span
-                className={`tabular absolute -top-5 z-20 whitespace-nowrap font-mono text-[11px] font-semibold text-[var(--vermilion-deep)] ${trackTransition}`}
+                className={`tabular absolute -top-5 z-20 whitespace-nowrap font-mono text-[13px] font-semibold text-[var(--vermilion-deep)] ${trackTransition}`}
                 style={{
                   left: `${highLeft}%`,
                   transform:
@@ -400,7 +400,7 @@ export function ScoreScale({ percentiles, obpScores, latestYear }: Props) {
           )}
 
           {/* uç etiketleri — "en rekabetçi" metriğin rekabetçi ucuna yazılır */}
-          <div className="tabular absolute inset-x-0 top-[5.75rem] flex justify-between font-mono text-[10px] text-[var(--ink-faint)]">
+          <div className="tabular absolute inset-x-0 top-[5.75rem] flex justify-between font-display text-[13px] text-[var(--ink-faint)]">
             <span>
               {cfg.unit(min)}
               {cfg.competitiveEnd === "start" && " · en rekabetçi"}
@@ -494,11 +494,11 @@ export function ScoreScale({ percentiles, obpScores, latestYear }: Props) {
         </div>
       </div>
       {error ? (
-        <p className="mt-3 font-mono text-[11px] font-semibold text-[var(--vermilion-deep)]">
+        <p className="mt-3 text-[14px] font-semibold text-[var(--vermilion-deep)]">
           {error}
         </p>
       ) : (
-        <p className="mt-3 font-mono text-[11px] text-[var(--ink-faint)]">
+        <p className="mt-3 text-[15px] leading-relaxed text-[var(--ink-faint)]">
           {cfg.scope} Tutamakları sürükleyerek aralık seç; ilçe ve okul türü
           isteğe bağlı daraltır.
         </p>

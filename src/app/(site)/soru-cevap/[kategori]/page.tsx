@@ -179,7 +179,7 @@ export default async function SoruCevapKategoriPage({ params }: PageProps) {
                         >
                           {item.title}
                         </span>
-                        <span className="tabular shrink-0 font-mono text-[11px] font-medium text-[var(--ink-faint)]">
+                        <span className="tabular shrink-0 font-mono text-[13px] font-medium text-[var(--ink-faint)]">
                           {list.length}
                           <span className="sr-only"> soru</span>
                         </span>

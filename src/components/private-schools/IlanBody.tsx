@@ -84,7 +84,7 @@ function BlockNode({ block, first }: { block: Block; first: boolean }) {
           {block.items.map((item, index) => (
             <li key={index} className="relative pl-6">
               {block.ordered ? (
-                <span aria-hidden="true" className="absolute top-[0.2em] left-0 font-mono text-[12px] font-semibold text-[var(--ilan-brass)]">
+                <span aria-hidden="true" className="absolute top-[0.2em] left-0 font-mono text-[13px] font-semibold text-[var(--ilan-brass)]">
                   {index + 1}.
                 </span>
               ) : (

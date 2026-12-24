@@ -207,11 +207,11 @@ export async function Footer() {
 
         {/* Alt bar */}
         <div className="flex flex-col items-center justify-between gap-4 border-t border-white/5 pt-6 md:flex-row">
-          <p className="text-xs text-slate-400">
+          <p className="text-[13px] text-slate-400">
             {footerSettings.copyright_text}
           </p>
           {legalLinks.length > 0 && (
-            <div className="flex flex-wrap gap-6 text-xs text-slate-400">
+            <div className="flex flex-wrap gap-6 text-[13px] text-slate-400">
               {legalLinks.map((link) => (
                 <Link
                   key={link.id}

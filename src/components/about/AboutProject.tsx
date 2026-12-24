@@ -145,7 +145,7 @@ export function AboutProject() {
 
               <div className="space-y-6">
                 <div>
-                  <h4 className="mb-3 text-[11px] font-bold uppercase tracking-wider text-slate-400">
+                  <h4 className="mb-3 text-[13px] font-bold uppercase tracking-wider text-slate-600">
                     Doğrudan Hedef Kitle
                   </h4>
                   <div className="space-y-3 rounded-2xl border border-emerald-100 bg-emerald-50/50 p-4">
@@ -164,7 +164,7 @@ export function AboutProject() {
                 </div>
 
                 <div>
-                  <h4 className="mb-3 text-[11px] font-bold uppercase tracking-wider text-slate-400">
+                  <h4 className="mb-3 text-[13px] font-bold uppercase tracking-wider text-slate-600">
                     Dolaylı Hedef Kitle
                   </h4>
                   <div className="space-y-3 rounded-2xl border border-slate-100 bg-slate-50 p-4">
@@ -206,7 +206,7 @@ export function AboutProject() {
                     <div className="text-sm font-bold text-slate-900">
                       İl ve İlçe Millî Eğitim Müdürlükleri
                     </div>
-                    <div className="mt-1 text-xs text-slate-500">
+                    <div className="mt-1 text-[13px] text-slate-500">
                       Okul, kontenjan ve yerleştirme verilerinde başvurulan resmi
                       kaynaklar.
                     </div>
@@ -218,11 +218,11 @@ export function AboutProject() {
                     <div className="text-sm font-bold text-slate-900">
                       Rehberlik ve Araştırma Merkezleri
                     </div>
-                    <div className="mt-1 text-xs text-slate-500">
+                    <div className="mt-1 text-[13px] text-slate-500">
                       Rehberlik ve yönlendirme konularında yararlanılan yayın ve
                       kaynaklar.
                     </div>
-                    <div className="mt-2 text-xs leading-relaxed text-slate-400">
+                    <div className="mt-2 text-[13px] leading-relaxed text-slate-600">
                       Akdeniz RAM, Toroslar RAM, Yenişehir RAM, Mezitli RAM,
                       Erdemli RAM, Tarsus RAM, Silifke RAM, Mut RAM, Anamur RAM
                     </div>
@@ -269,7 +269,7 @@ export function AboutProject() {
                 ].map((name) => (
                   <div key={name} className="flex items-center gap-3">
                     <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-blue-50 ring-1 ring-blue-100">
-                      <span className="text-xs font-bold text-blue-600">
+                      <span className="text-[13px] font-bold text-blue-600">
                         {name.charAt(0)}
                       </span>
                     </div>

@@ -12,7 +12,7 @@ type Props = {
 };
 
 const MICRO =
-  "font-mono text-[11px] font-medium tracking-[0.16em] uppercase text-[var(--ink-faint)]";
+  "font-display text-[13px] font-medium tracking-[0.06em] uppercase text-[var(--ink-faint)]";
 const FOCUS =
   "rounded-sm focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[var(--teal-ring)]";
 

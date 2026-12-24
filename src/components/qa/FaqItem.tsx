@@ -50,7 +50,7 @@ export function FaqItem({ faq, categorySlug, anchor, number, categoryTitle, ques
         {number && (
           <span
             aria-hidden="true"
-            className="tabular pt-[5px] font-mono text-[11px] font-medium text-[var(--ink-faint)]"
+            className="tabular pt-[5px] font-mono text-[13px] font-medium text-[var(--ink-faint)]"
           >
             {number}
           </span>
@@ -62,7 +62,7 @@ export function FaqItem({ faq, categorySlug, anchor, number, categoryTitle, ques
           {hasMeta && (
             <span className="mt-1.5 flex flex-wrap items-center gap-x-2.5 gap-y-1">
               {categoryTitle && (
-                <span className="font-mono text-[10px] font-medium tracking-[0.14em] text-[var(--ink-faint)] uppercase">
+                <span className="font-display text-[13px] font-medium tracking-[0.06em] text-[var(--ink-faint)] uppercase">
                   {categoryTitle}
                 </span>
               )}
@@ -80,7 +80,7 @@ export function FaqItem({ faq, categorySlug, anchor, number, categoryTitle, ques
         <AnswerBody answer={faq.answer} />
         <div className="mt-5 border-t border-[color-mix(in_srgb,var(--line)_70%,transparent)] pt-3">
           {source && (
-            <p className="mb-2.5 font-mono text-[11px] leading-relaxed text-[var(--ink-faint)]">{source}</p>
+            <p className="mb-2.5 text-[15px] leading-relaxed text-[var(--ink-faint)]">{source}</p>
           )}
           <div className="flex flex-wrap items-center gap-x-6 gap-y-2.5">
             <CopyLinkButton path={href} />

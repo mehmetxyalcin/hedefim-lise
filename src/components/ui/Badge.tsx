@@ -15,9 +15,9 @@ const toneClasses: Record<BadgeTone, string> = {
 
 const variantClasses: Record<BadgeVariant, string> = {
   // Küçük, kalın, geniş harf aralıklı büyük-harf meta etiketi (tür/ilçe).
-  meta: "gap-1 rounded-md border px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider",
+  meta: "gap-1 rounded-md border px-2.5 py-1 text-[13px] font-bold uppercase tracking-wider",
   // Normal boy yumuşak durum rozeti.
-  soft: "gap-1.5 rounded-lg border px-3 py-1.5 text-xs font-semibold",
+  soft: "gap-1.5 rounded-lg border px-3 py-1.5 text-[13px] font-semibold",
 };
 
 type Props = React.HTMLAttributes<HTMLSpanElement> & {

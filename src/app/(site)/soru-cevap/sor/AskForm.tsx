@@ -37,10 +37,10 @@ type Sent = { token: string; url: string; saved: boolean };
 const INPUT =
   "w-full rounded-xl border bg-[var(--doc-ground)] px-4 py-2.5 text-base text-[var(--ink)] outline-none transition-colors placeholder:text-[var(--ink-faint)] focus:border-[var(--teal)] focus:bg-[var(--doc-panel)] focus:ring-4 focus:ring-[var(--teal-ring)]";
 const LABEL = "flex items-baseline gap-2 font-display text-sm font-bold text-[var(--ink)]";
-const ERROR = "mt-2 font-mono text-[12px] leading-snug font-semibold text-[var(--vermilion-deep)]";
+const ERROR = "mt-2 text-[14px] leading-snug font-semibold text-[var(--vermilion-deep)]";
 const HINT = "mt-2 text-[13px] leading-snug text-[var(--ink-faint)]";
 const OPTIONAL = (
-  <span className="font-mono text-[10px] font-medium tracking-[0.14em] text-[var(--ink-faint)] uppercase">
+  <span className="font-display text-[13px] font-medium tracking-[0.06em] text-[var(--ink-faint)] uppercase">
     isteğe bağlı
   </span>
 );
@@ -57,7 +57,7 @@ function Counter({ id, length, max, min }: { id: string; length: number; max: nu
     <span
       id={id}
       className={cn(
-        "tabular font-mono text-[11px] font-medium tracking-[0.06em]",
+        "tabular font-mono text-[13px] font-medium tracking-[0.06em]",
         length >= max ? "text-[var(--vermilion-deep)]" : short || length === 0 ? "text-[var(--ink-faint)]" : "text-[var(--teal)]",
       )}
     >
@@ -201,7 +201,7 @@ export function AskForm({ faqs, categories, initialQuestion }: Props) {
             bağlantıyı kaybedersen yanıtı göremezsin.
           </span>
         </p>
-        <p className="mt-3 font-mono text-[11px] leading-relaxed text-[var(--ink-faint)]">
+        <p className="mt-3 text-[15px] leading-relaxed text-[var(--ink-faint)]">
           {sent.saved
             ? "Bu cihazda Sorduklarım listene de ekledik; soru-cevap sayfasından bakabilirsin."
             : "Bu tarayıcı bağlantıyı saklayamadı (gizli pencere olabilir). Bağlantıyı mutlaka kopyala."}

@@ -28,7 +28,7 @@ colors:
   landing-doc-panel: "#ffffff"
   landing-ink: "#16211c"
   landing-ink-soft: "#3a4742"
-  landing-ink-faint: "#5f6c68"
+  landing-ink-faint: "#4d5a56"
   landing-line: "#d8dedb"
   landing-teal: "#0c4a45"
   landing-teal-deep: "#083a36"
@@ -96,10 +96,10 @@ typography:
     letterSpacing: "normal"
   label:
     fontFamily: "Inter, Arial, Helvetica, sans-serif"
-    fontSize: "0.6875rem"
+    fontSize: "0.8125rem"
     fontWeight: 700
     lineHeight: 1.2
-    letterSpacing: "0.08em"
+    letterSpacing: "0.05em"
   landing-display:
     fontFamily: "Archivo, system-ui, sans-serif"
     fontSize: "clamp(2.5rem, 7vw, 5.5rem)"
@@ -113,11 +113,11 @@ typography:
     lineHeight: 1.6
     letterSpacing: "normal"
   landing-micro:
-    fontFamily: "Roboto Mono, monospace"
-    fontSize: "0.6875rem"
+    fontFamily: "Archivo, system-ui, sans-serif"
+    fontSize: "0.8125rem"
     fontWeight: 500
     lineHeight: 1.2
-    letterSpacing: "0.18em"
+    letterSpacing: "0.06em"
   admin-page-title:
     fontFamily: "Inter, system-ui, Arial, Helvetica, sans-serif"
     fontSize: "1.25rem"
@@ -531,7 +531,9 @@ A disciplined cool palette: one confident blue signal over an extensive slate-ne
 ### Named Rules
 **The Heavy-Head Rule.** Hierarchy is carried by weight, not size alone: headings are 700–800 with slightly negative tracking; body stays 400–500. Never set a heading below 700.
 
-**The Uppercase-Label Rule.** Category/meta text is uppercase, bold, wide-tracked, and tiny (≤11px). It is a texture, not a headline — never uppercase running copy.
+**The Uppercase-Label Rule.** Category/meta text is uppercase, bold and lightly tracked at 13px. Never uppercase running copy.
+
+**The 13px Floor Rule.** (2026-12) No public text is smaller than 13px; explanatory sentences are at least 15px and inline errors 14px, never mono. The only exceptions are the 11px count bubbles in the navbar and filter button, and the 12px map attribution.
 
 ## Layout
 
@@ -565,7 +567,7 @@ Soft, consistent, generously rounded. The radius vocabulary is tight: **12px (`r
 
 ### Chips / Badges
 - **Style:** Small rounded-md/full tags; `Exam Blue Tint` bg + `Exam Blue Deep` text for active filters; slate/white bordered variants for meta.
-- **Meta badge:** the signature `text-[10px] font-bold uppercase tracking-wider` label with a hairline border and tinted fill (type = blue tint, district = slate tint).
+- **Meta badge:** the signature `text-[13px] font-bold uppercase tracking-wider` label with a hairline border and tinted fill (type = blue tint, district = slate tint).
 - **State:** Selected = blue tint + blue text; unselected = white/slate with hover border-blue-300.
 
 ### Cards / Containers
@@ -609,7 +611,7 @@ Color is a **separation tool, not decoration**: neutrals and typography carry th
 
 - **Doc Ground** (`--doc-ground`, #F3F5F4): the page paper — a cool, faintly green-cast off-white.
 - **Doc Panel** (`--doc-panel`, #FFFFFF): raised panels (percentile scale card, featured strip, bento cards).
-- **Ink / Ink Soft / Ink Faint** (#16211C / #3A4742 / #5F6C68): headings and figures / body copy / micro-labels and de-emphasized ticks. Ink Faint is 5.0:1 on Doc Ground — AA for the 10–11px labels.
+- **Ink / Ink Soft / Ink Faint** (#16211C / #3A4742 / #4D5A56): headings and figures / body copy / micro-labels and de-emphasized ticks. Ink Faint is 6.6:1 on Doc Ground (darkened from #5F6C68 in 2026-12 for readability).
 - **Line** (`--line`, #D8DEDB): every hairline — section dividers, panel borders, the axis baseline.
 - **Teal / Teal Deep / Teal Tint** (#0C4A45 / #083A36 / #E3ECE9): **authority + the primary action.** Button fills (hover → deep), reachable axis ticks, the highlighted keyword in the h1, focused input borders, link accents, tinted type badges. Focus rings use `--teal-ring` (rgba(12,74,69,0.16), ring-4).
 - **Vermilion / Vermilion Deep** (#DC5A34 / #C24325): **the single warm signal — the user's own position and act-here only.** The "sen" marker on the axis (line + diamond) is Vermilion; its label and inline validation errors are Vermilion Deep. `::selection` inside `.landing` is Vermilion Deep with white text (5.1:1).
@@ -622,7 +624,7 @@ Color is a **separation tool, not decoration**: neutrals and typography carry th
 
 - **Archivo** (`font-display`, `--font-archivo`): headlines and every large numeral — grotesk authority.
 - **Source Serif 4** (`font-reading`, `--font-source-serif`): the `.landing` base font — warm reading body.
-- **Roboto Mono** (`font-mono`): the document meta-grammar — micro-labels at 10–11px, uppercase, wide-tracked (0.14–0.18em), medium/bold, in Ink Faint. Used for the "{year} verileri", axis end-labels, figure captions, section codes, source disclaimers, and inline errors.
+- **Roboto Mono** (`font-mono`): figures only, at 13px: years, counts, row numbers, dates, scores and axis values. Micro-labels are Archivo 13px, uppercase, 0.06em tracking, medium/bold, in Ink Faint. Source disclaimers are 15px and inline errors 14px in the reading face. Where a section below says "mono" label or caption, this rule wins (2026-12).
 - **Poster headline:** the h1 is Archivo 800 at `clamp(2.5rem, 7vw, 5.5rem)`, line-height 1.02, tracking -0.02em, with one teal keyword ("ölçekte").
 - **Proof figures:** giant tabular Archivo numerals (`text-5xl`/`text-6xl`, 800, leading-none) sitting on a hairline-topped baseline row, each captioned by a mono micro-label. Featured-school score runs `text-4xl` in teal.
 
@@ -646,7 +648,7 @@ Quiet and functional. Axis ticks transition `background-color`/`opacity` over 20
 
 - **Two metrics, two distributions.** Mersin's schools are admitted two different ways and most hold only one number: **55** have an LGS percentile (merkezi yerleştirme), **126** have an OBP score (yerel yerleştirme), and only 26 have both. A single-metric scale would hide 100 schools, so the panel opens with a `role="tablist"` segmented control — *Yüzdelik dilimi* / *OBP puanı*, each carrying its own honest school count — and the whole axis, labels, input labels, scope note, and submit params switch with it. Switching metrics **resets the range to the new scale's ends**: %0,94 and 0,94 OBP are not the same number. A metric with no data is disabled, and the panel opens on whichever metric has data.
 - **Distribution:** one 1px full-height tick **per school** (not per score record) across a min→max axis over a hairline baseline.
-- **The axis always ascends left to right; the meaning of the ends does not.** Low percentile is more competitive, high OBP is more competitive. Rather than flipping the number line (which would lie about direction), the ` · en rekabetçi` suffix moves to whichever end the active metric makes competitive — left for yüzdelik, right for OBP. End-labels are 10px mono.
+- **The axis always ascends left to right; the meaning of the ends does not.** Low percentile is more competitive, high OBP is more competitive. Rather than flipping the number line (which would lie about direction), the ` · en rekabetçi` suffix moves to whichever end the active metric makes competitive — left for yüzdelik, right for OBP. End-labels are 13px Archivo.
 - **The One-Tick-Per-School Rule.** A school can hold several latest-year records (one per meslek alanı). The scale plots schools, so each school is reduced to a single value: **its most accessible latest-year value** — the *highest* percentile, the *lowest* OBP (`src/lib/school-scores.ts`). The header states the honest school count (`N okul`), never the record count.
 - **Multi-Program Schools.** Çok programlı Anadolu liseleri store OBP per program (`school_scores.program`: `anadolu_lisesi` / `meslek`; `null` = school-wide). The scale still plots one tick per school (lowest OBP). On `/okullar`, the "Anadolu Lisesi" / "Anadolu Meslek Programı" type filters also list multi-program schools that offer that program and use that program's OBP for the card, OBP sort and OBP range; with no type filter the card shows two rows, "Anadolu Lisesi" and "Meslek Programı" (`src/lib/school-programs.ts`).
 - **Range selection:** two Vermilion handles define a band. Ticks inside the band go teal at 0.75 over a `Teal Tint` band fill; outside ticks fade to Ink Faint at 0.14. A live "N okul bu aralıkta" readout updates (`aria-live="polite"`).
@@ -695,7 +697,7 @@ Quiet and functional. Axis ticks transition `background-color`/`opacity` over 20
 
 ### Do's and Don'ts (landing)
 
-- **Do** carry all meta text in the mono micro-label voice (10–11px, uppercase, 0.14–0.18em tracking, Ink Faint).
+- **Do** carry all meta text in the micro-label voice (Archivo 13px, uppercase, 0.06em tracking, Ink Faint).
 - **Do** keep panels flat: `Line` hairline + `shadow-sm`, hover states only.
 - **Don't** use vermilion for anything but the user's position or an actionable error.
 - **Don't** import Exam Blue, cyan, gradients, or aurora glows into `.landing`.
@@ -901,7 +903,7 @@ Archivo (`font-display`) extrabold for names and section titles; Inter for readi
 
 ### The "Tanıtım" Rule (signature)
 
-`AdTag` (text "Tanıtım"; mono, bold, 0.18em tracking, 4px radius) appears on **every** paid surface: the strip heading, each card's cover (paper tone, top-left), the list page heading and above the school name on a school page. The tag is the only on-page disclosure: by the owner's decision (2026-12-21) there are no disclaimer sentences on paid surfaces; the details live in `/kullanim` and `/gizlilik`. Never remove the tag itself (covert advertising, 6502 md. 61). Every outbound link from paid content carries `rel="sponsored"` (`sponsored nofollow` inside school copy).
+`AdTag` (text "Tanıtım"; Archivo 13px, bold, 0.06em tracking, 4px radius) appears on **every** paid surface: the strip heading, each card's cover (paper tone, top-left), the list page heading and above the school name on a school page. The tag is the only on-page disclosure: by the owner's decision (2026-12-21) there are no disclaimer sentences on paid surfaces; the details live in `/kullanim` and `/gizlilik`. Never remove the tag itself (covert advertising, 6502 md. 61). Every outbound link from paid content carries `rel="sponsored"` (`sponsored nofollow` inside school copy).
 
 ### Components (ilan-scoped)
 
@@ -922,7 +924,7 @@ Archivo (`font-display`) extrabold for names and section titles; Inter for readi
 ### Do:
 - **Do** ration `Exam Blue` (#2563eb) to the single most important action per surface; keep it well under ~10% of a body screen.
 - **Do** define surfaces with hairline `Line` (#e2e8f0) borders and keep them flat at rest; let shadow appear only on hover/focus.
-- **Do** use the uppercase, bold, wide-tracked ≤11px label for category/meta text, and carry hierarchy with weight (700–800 heads).
+- **Do** use the uppercase, bold 13px label for category/meta text, and carry hierarchy with weight (700–800 heads).
 - **Do** keep radii in the 12 / 16–24px family and never mix radii within one component.
 - **Do** reserve emerald/rose/amber for genuine meaning (success / destructive / caution).
 - **Do** confine cyan and glow treatments to the dark chrome world (footer, dark interior page headers) only; the light header carries none.

@@ -199,7 +199,7 @@ function CommunityRow({ faq, category }: { faq: Faq; category?: HubCategory }) {
         </span>
         <span className="mt-1.5 flex flex-wrap items-center gap-x-2 gap-y-1">
           <CommunityTag />
-          <span className="font-mono text-[10px] font-medium tracking-[0.14em] text-[var(--ink-faint)] uppercase">
+          <span className="font-display text-[13px] font-medium tracking-[0.06em] text-[var(--ink-faint)] uppercase">
             {category.title}
           </span>
         </span>

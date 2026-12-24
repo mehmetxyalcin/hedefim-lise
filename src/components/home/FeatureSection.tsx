@@ -71,7 +71,7 @@ export function FeatureSection({
             </div>
 
             <div>
-              <p className="font-mono text-[11px] font-bold uppercase tracking-[0.18em] text-[var(--ink-faint)] transition-colors group-hover:text-[var(--teal)]">
+              <p className="font-display text-[13px] font-bold uppercase tracking-[0.06em] text-[var(--ink-faint)] transition-colors group-hover:text-[var(--teal)]">
                 {primary.code} — birincil araç
               </p>
               <h3 className="mt-4 mb-3 font-display text-2xl font-extrabold tracking-tight text-[var(--ink)] md:text-3xl">
@@ -113,7 +113,7 @@ export function FeatureSection({
               <div className="absolute top-0 right-0 p-6 opacity-0 transition-opacity duration-300 group-hover:opacity-100">
                 <ArrowUpRight className="h-6 w-6 text-[var(--teal)]" />
               </div>
-              <p className="font-mono text-[11px] font-bold uppercase tracking-[0.18em] text-[var(--ink-faint)] transition-colors group-hover:text-[var(--teal)]">
+              <p className="font-display text-[13px] font-bold uppercase tracking-[0.06em] text-[var(--ink-faint)] transition-colors group-hover:text-[var(--teal)]">
                 {card.code}
               </p>
               <h3 className="mt-4 mb-3 font-display text-xl font-bold tracking-tight text-[var(--ink)]">
@@ -131,7 +131,7 @@ export function FeatureSection({
         </div>
 
         {/* Muafiyet notu — bölümün dipnotu; tıklanabilir kartın içine girmez. */}
-        <p className="mt-8 max-w-2xl font-mono text-[11px] leading-relaxed text-[var(--ink-faint)]">
+        <p className="mt-8 max-w-2xl text-[15px] leading-relaxed text-[var(--ink-faint)]">
           Bağımsız bir rehberdir; bilgiler yalnızca bilgilendirme amaçlıdır ve
           resmi MEB kaynaklarından teyit edilmelidir.
         </p>
@@ -143,7 +143,7 @@ export function FeatureSection({
 function Figure({ value, label }: { value: number; label: string }) {
   return (
     <div className="flex flex-col">
-      <dt className="order-2 mt-2 font-mono text-[11px] uppercase tracking-[0.14em] text-[var(--ink-faint)]">
+      <dt className="order-2 mt-2 font-display text-[13px] uppercase tracking-[0.06em] text-[var(--ink-faint)]">
         {label}
       </dt>
       <dd className="tabular order-1 font-display text-4xl font-extrabold leading-none tracking-tight text-[var(--ink)] md:text-5xl">

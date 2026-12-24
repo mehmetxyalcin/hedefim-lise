@@ -12,13 +12,13 @@ const LABEL: Record<SubmissionStatus, string> = {
 export function StatusMark({ status }: { status: SubmissionStatus | null }) {
   if (status === null)
     return (
-      <span className="font-mono text-[11px] font-medium tracking-[0.06em] text-[var(--ink-faint)]">
+      <span className="font-display text-[13px] font-medium tracking-[0.06em] text-[var(--ink-faint)]">
         Bulunamadı
       </span>
     );
   return (
     <span
-      className={`inline-flex items-center gap-1.5 font-mono text-[11px] font-semibold tracking-[0.06em] ${
+      className={`inline-flex items-center gap-1.5 font-display text-[13px] font-semibold tracking-[0.06em] ${
         status === "answered" ? "text-[var(--teal)]" : "text-[var(--ink-soft)]"
       }`}
     >

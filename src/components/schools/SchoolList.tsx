@@ -66,7 +66,7 @@ function ScoreCell({ values, programs, placement }: { values: PlacementValues | 
     return (
       <div className="text-right">
         <div className="tabular text-lg leading-tight font-bold text-slate-900">{single.value}</div>
-        <div className="mt-0.5 text-xs text-slate-500">{single.label}</div>
+        <div className="mt-0.5 text-[13px] text-slate-500">{single.label}</div>
       </div>
     );
   }
@@ -75,7 +75,7 @@ function ScoreCell({ values, programs, placement }: { values: PlacementValues | 
       <dl className="space-y-1">
         {rows.map((row) => (
           <div key={row.label} className="flex items-baseline justify-end gap-2.5">
-            <dt className="text-xs whitespace-nowrap text-slate-500">{row.label}</dt>
+            <dt className="text-[13px] whitespace-nowrap text-slate-500">{row.label}</dt>
             <dd className="tabular w-[4.25rem] text-right text-sm font-bold text-slate-900">{row.value}</dd>
           </div>
         ))}
@@ -83,7 +83,7 @@ function ScoreCell({ values, programs, placement }: { values: PlacementValues | 
     );
   }
   return (
-    <div className="text-right text-sm text-slate-400">
+    <div className="text-right text-sm text-slate-500">
       <span aria-hidden="true">—</span>
       <span className="sr-only">Puan verisi yok</span>
     </div>
@@ -100,7 +100,7 @@ const SORT_OPTIONS = [
 
 const trFixed = (v: number) => v.toFixed(2).replace(".", ",");
 
-const fieldLabel = "mb-1.5 block text-xs font-semibold text-slate-600";
+const fieldLabel = "mb-1.5 block text-[13px] font-semibold text-slate-600";
 const controlBase =
   "h-10 w-full rounded-lg border border-slate-200 bg-white text-sm text-slate-800 shadow-sm shadow-slate-900/[0.03] outline-none transition-colors hover:border-slate-300 focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10";
 
@@ -137,7 +137,7 @@ function SelectField({
 
 function FilterChip({ children, onRemove, label }: { children: React.ReactNode; onRemove: () => void; label: string }) {
   return (
-    <span className="inline-flex h-7 shrink-0 items-center gap-1 rounded-full border border-blue-100 bg-blue-50 pr-1 pl-3 text-xs font-medium text-blue-800">
+    <span className="inline-flex h-7 shrink-0 items-center gap-1 rounded-full border border-blue-100 bg-blue-50 pr-1 pl-3 text-[13px] font-medium text-blue-800">
       {children}
       <button
         type="button"
@@ -363,7 +363,7 @@ export function SchoolList({
           <button
             type="button"
             onClick={clearFilters}
-            className="rounded text-xs font-semibold text-slate-500 underline-offset-2 transition-colors hover:text-rose-600 hover:underline focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:outline-none"
+            className="rounded text-[13px] font-semibold text-slate-500 underline-offset-2 transition-colors hover:text-rose-600 hover:underline focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:outline-none"
           >
             Tümünü temizle
           </button>
@@ -384,11 +384,11 @@ export function SchoolList({
               placeholder="Örn. Fen Lisesi"
               value={search}
               onChange={(e) => setSearch(e.target.value)}
-              className={cn(controlBase, "pr-14 pl-9 placeholder:text-slate-400 [&::-webkit-search-cancel-button]:hidden")}
+              className={cn(controlBase, "pr-14 pl-9 placeholder:text-slate-500 [&::-webkit-search-cancel-button]:hidden")}
             />
             <button
               type="submit"
-              className="absolute top-1/2 right-1.5 h-7 -translate-y-1/2 rounded-md bg-slate-100 px-2.5 text-xs font-semibold text-slate-700 transition-colors hover:bg-blue-600 hover:text-white focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:outline-none"
+              className="absolute top-1/2 right-1.5 h-7 -translate-y-1/2 rounded-md bg-slate-100 px-2.5 text-[13px] font-semibold text-slate-700 transition-colors hover:bg-blue-600 hover:text-white focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:outline-none"
             >
               Ara
             </button>
@@ -422,7 +422,7 @@ export function SchoolList({
                   aria-pressed={selected}
                   onClick={() => applyNow("yerlestirme", opt.value)}
                   className={cn(
-                    "h-8 rounded-md text-xs font-semibold transition-all focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:outline-none",
+                    "h-8 rounded-md text-[13px] font-semibold transition-all focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:outline-none",
                     selected
                       ? "bg-white text-slate-900 shadow-sm shadow-slate-900/10"
                       : "text-slate-600 hover:text-slate-900",
@@ -433,7 +433,7 @@ export function SchoolList({
               );
             })}
           </div>
-          <p className="mt-2 text-xs leading-relaxed text-slate-500">
+          <p className="mt-2 text-[13px] leading-relaxed text-slate-500">
             Merkezi: LGS yüzdelik dilimi. Yerel: OBP puanı.
           </p>
         </fieldset>
@@ -520,7 +520,7 @@ export function SchoolList({
             </p>
 
             <div className="flex items-center gap-2">
-              <label className="flex items-center gap-2 text-xs font-medium text-slate-500">
+              <label className="flex items-center gap-2 text-[13px] font-medium text-slate-500">
                 <span className="hidden sm:inline">Sayfa başına</span>
                 <span className="sr-only sm:hidden">Sayfa başına</span>
                 <span className="relative">
@@ -566,7 +566,7 @@ export function SchoolList({
           >
             {schools.length > 0 && (
               <>
-                <div className="hidden grid-cols-[minmax(0,1fr)_12rem_1rem] items-center gap-x-6 border-b border-slate-200 bg-slate-50/70 px-5 py-2.5 text-xs font-semibold text-slate-500 sm:grid">
+                <div className="hidden grid-cols-[minmax(0,1fr)_12rem_1rem] items-center gap-x-6 border-b border-slate-200 bg-slate-50/70 px-5 py-2.5 text-[13px] font-semibold text-slate-500 sm:grid">
                   <span>Okul</span>
                   <span className="text-right">{scoreHeader}</span>
                   <span aria-hidden="true" />

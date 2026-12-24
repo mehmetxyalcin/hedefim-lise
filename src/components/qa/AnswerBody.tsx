@@ -125,7 +125,7 @@ export function AnswerBody({ answer = "", blocks, headingLevel = 3, className }:
                     {block.ordered ? (
                       <span
                         aria-hidden="true"
-                        className="tabular absolute top-[0.32em] left-0 font-mono text-[12px] font-semibold text-[var(--teal)]"
+                        className="tabular absolute top-[0.32em] left-0 font-mono text-[13px] font-semibold text-[var(--teal)]"
                       >
                         {itemIndex + 1}.
                       </span>
@@ -166,7 +166,7 @@ export function AnswerBody({ answer = "", blocks, headingLevel = 3, className }:
                   strong && "border-l-[3px] border-l-[var(--teal)]",
                 )}
               >
-                <p className="mb-1.5 font-mono text-[11px] font-semibold tracking-[0.18em] text-[var(--teal)] uppercase">
+                <p className="mb-1.5 font-display text-[13px] font-semibold tracking-[0.06em] text-[var(--teal)] uppercase">
                   {CALLOUT_LABEL[block.kind]}
                 </p>
                 {block.paragraphs.map((paragraph, paragraphIndex) => (
@@ -206,7 +206,7 @@ export function AnswerBody({ answer = "", blocks, headingLevel = 3, className }:
                         <th
                           key={cellIndex}
                           scope="col"
-                          className="py-2 pr-4 font-mono text-[10px] font-medium tracking-[0.14em] text-[var(--ink-faint)] uppercase"
+                          className="py-2 pr-4 font-display text-[13px] font-medium tracking-[0.06em] text-[var(--ink-faint)] uppercase"
                         >
                           <InlineNodes nodes={cell} />
                         </th>

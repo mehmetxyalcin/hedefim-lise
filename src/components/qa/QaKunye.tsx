@@ -42,7 +42,7 @@ export function SourceNote({ className }: { className?: string }) {
   return (
     <p
       className={cn(
-        "border-t border-[var(--line)] pt-5 font-mono text-[11px] leading-relaxed text-[var(--ink-faint)]",
+        "border-t border-[var(--line)] pt-5 text-[15px] leading-relaxed text-[var(--ink-faint)]",
         className,
       )}
     >

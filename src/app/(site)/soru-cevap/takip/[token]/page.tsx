@@ -49,7 +49,7 @@ export default async function SoruTakipPage({ params }: PageProps) {
             <h1 className="mt-2 max-w-[30ch] font-display text-[clamp(1.625rem,3.6vw,2.625rem)] leading-[1.12] font-extrabold tracking-[-0.015em] text-balance break-words text-[var(--ink)]">
               {status.question}
             </h1>
-            <p className="mt-3 font-mono text-[11px] font-medium tracking-[0.06em] text-[var(--ink-faint)]">
+            <p className="mt-3 font-mono text-[13px] font-medium tracking-[0.06em] text-[var(--ink-faint)]">
               {formatQaDate(status.createdAt)} tarihinde soruldu
               {status.categoryTitle && ` · ${status.categoryTitle}`}
             </p>
@@ -188,7 +188,7 @@ function Found({ status }: { status: QuestionStatus }) {
 function NoteBox({ note }: { note: string }) {
   return (
     <aside aria-label="Not" className="mt-6 max-w-[68ch] rounded-xl border border-[var(--line)] bg-[var(--doc-ground)] px-4 py-3.5">
-      <p className="font-mono text-[11px] font-semibold tracking-[0.18em] text-[var(--teal)] uppercase">Not</p>
+      <p className="font-display text-[13px] font-semibold tracking-[0.06em] text-[var(--teal)] uppercase">Not</p>
       <p className="mt-1.5 text-[1rem] leading-relaxed whitespace-pre-line text-[var(--ink-soft)]">{note}</p>
     </aside>
   );

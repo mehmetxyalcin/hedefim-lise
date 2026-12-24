@@ -80,7 +80,7 @@ export function MyQuestions({
           Sorduklarım
         </h2>
         {answered > 0 && (
-          <p className="tabular font-mono text-[11px] font-semibold tracking-[0.06em] text-[var(--teal)]">
+          <p className="tabular font-mono text-[13px] font-semibold tracking-[0.06em] text-[var(--teal)]">
             {answered} yanıt geldi
           </p>
         )}
@@ -110,12 +110,12 @@ export function MyQuestions({
                     {loaded ? (
                       <StatusMark status={status ? status.status : null} />
                     ) : (
-                      <span className="font-mono text-[11px] font-medium tracking-[0.06em] text-[var(--ink-faint)]">
+                      <span className="font-mono text-[13px] font-medium tracking-[0.06em] text-[var(--ink-faint)]">
                         {failed ? "Durum alınamadı" : "Durum yükleniyor…"}
                       </span>
                     )}
                     {item.createdAt && (
-                      <span className="font-mono text-[11px] font-medium text-[var(--ink-faint)]">
+                      <span className="font-mono text-[13px] font-medium text-[var(--ink-faint)]">
                         {formatQaDateShort(item.createdAt)}
                       </span>
                     )}

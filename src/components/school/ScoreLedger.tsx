@@ -109,7 +109,7 @@ export function ScoreLedger({ ledger, phone }: Props) {
                 <span
                   key={year}
                   className={cn(
-                    "px-2.5 text-right font-mono text-[11px] font-medium tracking-[0.14em] tabular",
+                    "px-2.5 text-right font-mono text-[13px] font-medium tracking-[0.06em] tabular",
                     i === years.length - 1
                       ? "font-bold text-[var(--ink)]"
                       : "text-[var(--ink-faint)]",

@@ -249,7 +249,7 @@ export function StatisticsBulletin({ schools, source, live }: Props) {
                 <span
                   key={t}
                   className={cn(
-                    "absolute top-0 font-mono text-[10px] font-medium tabular text-[var(--ink-faint)]",
+                    "absolute top-0 font-mono text-[13px] font-medium tabular text-[var(--ink-faint)]",
                     t === 0 ? "" : t === max ? "-translate-x-full" : "-translate-x-1/2",
                   )}
                   style={{ left: pos(t) }}
@@ -335,7 +335,7 @@ export function StatisticsBulletin({ schools, source, live }: Props) {
               </span>
             </dd>
             {quotaBefore > 0 && (
-              <dd className="mt-1.5 font-mono text-[11px] font-medium tracking-[0.06em] text-[var(--ink-faint)]">
+              <dd className="mt-1.5 font-display text-[13px] font-medium tracking-[0.06em] text-[var(--ink-faint)]">
                 {quotaNow === quotaBefore
                   ? `${years.quota - 1} yılıyla aynı`
                   : `${years.quota - 1} yılına göre ${signed(quotaNow - quotaBefore)}`}
@@ -369,7 +369,7 @@ export function StatisticsBulletin({ schools, source, live }: Props) {
           </div>
         </dl>
 
-        <p className="border-t border-[var(--line)] pt-5 font-mono text-[11px] leading-relaxed text-[var(--ink-faint)]">
+        <p className="border-t border-[var(--line)] pt-5 text-[15px] leading-relaxed text-[var(--ink-faint)]">
           {first}–2022 dilimleri: {source}. 2023 ve sonrası Hedefim Lise okul
           verisinden{live ? "" : " (son eşitlenen kopya)"}. Bağımsız bir rehberdir;
           rakamları resmi kaynaklardan teyit edin.
@@ -419,7 +419,7 @@ function SchoolRow({
           open && "bg-[var(--doc-ground)]",
         )}
       >
-        <span className="self-start pt-[3px] font-mono text-[11px] font-medium tabular text-[var(--ink-faint)]">
+        <span className="self-start pt-[3px] font-mono text-[13px] font-medium tabular text-[var(--ink-faint)]">
           {rank}
         </span>
         <span className="min-w-0">
@@ -496,7 +496,7 @@ function SchoolRow({
             {now == null ? "—" : formatPercentile(now)}
           </span>
           {lgs != null && (
-            <span className="mt-1.5 block font-mono text-[11px] font-medium tabular text-[var(--ink-faint)]">
+            <span className="mt-1.5 block font-mono text-[13px] font-medium tabular text-[var(--ink-faint)]">
               {formatLgs(lgs)}
             </span>
           )}
@@ -542,7 +542,7 @@ function YearLedger({
       <table className="w-full border-collapse">
         <caption className="sr-only">{school.school}, yıllara göre</caption>
         <thead>
-          <tr className="font-mono text-[10px] font-medium tracking-[0.14em] text-[var(--ink-faint)] uppercase">
+          <tr className="font-display text-[13px] font-medium tracking-[0.06em] text-[var(--ink-faint)] uppercase">
             <th scope="col" className="pb-1.5 text-left font-medium">Yıl</th>
             <th scope="col" className="pb-1.5 pl-3 text-right font-medium">Dilim</th>
             <th scope="col" className="pb-1.5 pl-3 text-right font-medium">LGS puanı</th>
@@ -558,7 +558,7 @@ function YearLedger({
               <th
                 scope="row"
                 className={cn(
-                  "py-2 text-left font-mono text-[11px] font-medium tracking-[0.1em] tabular",
+                  "py-2 text-left font-mono text-[13px] font-medium tracking-[0.06em] tabular",
                   i === 0 ? "font-bold text-[var(--ink)]" : "text-[var(--ink-faint)]",
                 )}
               >
@@ -642,7 +642,7 @@ function MineField({
       </div>
       <div id={`${id}-sonuc`} aria-live="polite" className="mt-3">
         {invalid ? (
-          <p className="font-mono text-[11px] font-semibold text-[var(--vermilion-deep)]">
+          <p className="text-[14px] font-semibold text-[var(--vermilion-deep)]">
             0 ile 100 arasında bir dilim yazın; örneğin 4,5.
           </p>
         ) : mine != null && reachable != null ? (
@@ -664,7 +664,7 @@ function MineField({
                 </>
               )}
             </p>
-            <p className="mt-2 font-mono text-[11px] leading-relaxed text-[var(--ink-faint)]">
+            <p className="mt-2 text-[15px] leading-relaxed text-[var(--ink-faint)]">
               Geçen yılların tabanı bu yılın garantisi değildir.
             </p>
           </>

@@ -155,7 +155,7 @@ export function SchoolDetail({ school }: Props) {
                         {field.sinavli && (
                           <Link
                             href={`/alanlar/${field.sinavli.slug}`}
-                            className={`mt-2 inline-flex items-center gap-1 rounded-sm font-mono text-[10px] font-medium tracking-[0.14em] text-[var(--teal)] uppercase transition-colors hover:text-[var(--teal-deep)] ${FOCUS}`}
+                            className={`mt-2 inline-flex items-center gap-1 rounded-sm font-display text-[13px] font-medium tracking-[0.06em] text-[var(--teal)] uppercase transition-colors hover:text-[var(--teal-deep)] ${FOCUS}`}
                           >
                             Sınavlı programı da var
                             <ArrowUpRight className="h-3 w-3" strokeWidth={2.25} />
@@ -385,7 +385,7 @@ export function SchoolDetail({ school }: Props) {
                       >
                         {school.address}
                       </a>
-                      <span className="mt-1 block font-mono text-[10px] font-medium tracking-[0.14em] text-[var(--ink-faint)] uppercase">
+                      <span className="mt-1 block font-display text-[13px] font-medium tracking-[0.06em] text-[var(--ink-faint)] uppercase">
                         Haritada açılır
                       </span>
                     </dd>
@@ -426,7 +426,7 @@ export function SchoolDetail({ school }: Props) {
                   </Link>
                   .
                 </p>
-                <p className="mt-4 font-mono text-[11px] leading-relaxed text-[var(--ink-faint)]">
+                <p className="mt-4 text-[15px] leading-relaxed text-[var(--ink-faint)]">
                   Bağımsız bir rehberdir; puan ve kontenjanlar resmi MEB
                   kaynaklarından teyit edilmelidir.
                 </p>

@@ -33,7 +33,7 @@ const INPUT_CLASS =
 const LABEL_CLASS =
   "mb-2 flex items-baseline gap-2 font-display text-sm font-bold text-[var(--ink)]";
 const OPTIONAL = (
-  <span className="font-mono text-[10px] font-medium uppercase tracking-[0.14em] text-[var(--ink-faint)]">
+  <span className="font-display text-[13px] font-medium uppercase tracking-[0.06em] text-[var(--ink-faint)]">
     isteğe bağlı
   </span>
 );
@@ -254,7 +254,7 @@ export default function ContactForm() {
             <div className="flex items-center justify-between gap-4 rounded-xl border border-[var(--teal)] bg-[var(--teal-tint)] px-4 py-3">
               <span className="min-w-0 font-display text-base font-bold text-[var(--ink)]">
                 {selectedSchool.name}
-                <span className="ml-2 font-mono text-[11px] font-medium uppercase tracking-[0.14em] text-[var(--ink-soft)]">
+                <span className="ml-2 font-display text-[13px] font-medium uppercase tracking-[0.06em] text-[var(--ink-soft)]">
                   {selectedSchool.district}
                 </span>
               </span>
@@ -328,7 +328,7 @@ export default function ContactForm() {
                       <span className="font-display text-[15px] font-bold text-[var(--ink)]">
                         {school.name}
                       </span>
-                      <span className="mt-0.5 font-mono text-[10px] font-medium uppercase tracking-[0.14em] text-[var(--ink-faint)]">
+                      <span className="mt-0.5 font-display text-[13px] font-medium uppercase tracking-[0.06em] text-[var(--ink-faint)]">
                         {school.district}
                       </span>
                     </button>
@@ -417,7 +417,7 @@ export default function ContactForm() {
           </label>
           <span
             aria-live="polite"
-            className={`tabular mb-2 font-mono text-[11px] font-medium tracking-[0.08em] ${
+            className={`tabular mb-2 font-mono text-[13px] font-medium tracking-[0.08em] ${
               messageLength < MIN_MESSAGE ? "text-[var(--ink-faint)]" : "text-[var(--teal)]"
             }`}
           >
@@ -438,7 +438,7 @@ export default function ContactForm() {
 
       {/* Sunucu hatası — landing kuralı: satır içi mono hata, vermilyon koyu. */}
       {serverError && (
-        <p role="alert" className="font-mono text-[12px] font-semibold text-[var(--vermilion-deep)]">
+        <p role="alert" className="text-[14px] font-semibold text-[var(--vermilion-deep)]">
           {serverError}
         </p>
       )}

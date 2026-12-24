@@ -97,7 +97,7 @@
   --doc-panel: #ffffff;
   --ink: #16211c;
   --ink-soft: #3a4742;
-  --ink-faint: #5f6c68; /* 5.0:1 on doc-ground — 10–11px etiketler için AA */
+  --ink-faint: #4d5a56; /* 6.6:1 on doc-ground — en küçük etiket 13px */
   --line: #d8dedb;
   --teal: #0c4a45;
   --teal-deep: #083a36;
@@ -401,7 +401,7 @@
   background: color-mix(in srgb, var(--doc-panel) 85%, transparent);
   color: var(--ink-faint);
   font-family: var(--font-mono), ui-monospace, monospace;
-  font-size: 10px;
+  font-size: 12px;
   padding: 1px 6px;
   border-top-left-radius: 6px;
 }

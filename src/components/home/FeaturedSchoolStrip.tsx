@@ -38,17 +38,17 @@ export function FeaturedSchoolStrip({ school }: { school: FeaturedSchool }) {
   return (
     <section className="border-t border-[var(--line)]">
       <div className="container mx-auto max-w-6xl px-6 pt-10 pb-10">
-        <p className="mb-4 font-mono text-[11px] font-medium uppercase tracking-[0.18em] text-[var(--ink-faint)]">
+        <p className="mb-4 font-display text-[13px] font-medium uppercase tracking-[0.06em] text-[var(--ink-faint)]">
           Ölçeğin en rekabetçi ucu
         </p>
 
         <div className="flex flex-col gap-6 rounded-2xl border border-[var(--line)] bg-[var(--doc-panel)] p-6 sm:flex-row sm:items-center sm:justify-between sm:p-8">
           <div className="min-w-0 flex-1">
             <div className="mb-3 flex flex-wrap items-center gap-2">
-              <span className="rounded-md bg-[var(--teal-tint)] px-2.5 py-1 font-mono text-[10px] font-bold uppercase tracking-wider text-[var(--teal-deep)]">
+              <span className="rounded-md bg-[var(--teal-tint)] px-2.5 py-1 font-display text-[13px] font-bold uppercase tracking-wider text-[var(--teal-deep)]">
                 {school.type}
               </span>
-              <span className="inline-flex items-center gap-1 rounded-md border border-[var(--line)] px-2.5 py-1 font-mono text-[10px] font-bold uppercase tracking-wider text-[var(--ink-faint)]">
+              <span className="inline-flex items-center gap-1 rounded-md border border-[var(--line)] px-2.5 py-1 font-display text-[13px] font-bold uppercase tracking-wider text-[var(--ink-faint)]">
                 <MapPin className="h-3 w-3" />
                 {school.district}
               </span>
@@ -58,7 +58,7 @@ export function FeaturedSchoolStrip({ school }: { school: FeaturedSchool }) {
                 {school.name}
               </h2>
             </Link>
-            <p className="mt-3 font-mono text-[11px] text-[var(--ink-faint)]">
+            <p className="mt-3 text-[15px] leading-relaxed text-[var(--ink-faint)]">
               Veriler MEB ve okul kaynaklarından derlenmiştir.
             </p>
           </div>
@@ -66,13 +66,13 @@ export function FeaturedSchoolStrip({ school }: { school: FeaturedSchool }) {
           <div className="flex shrink-0 items-center gap-8 border-t border-[var(--line)] pt-6 sm:border-t-0 sm:border-l sm:pt-0 sm:pl-8">
             {score && (
               <div className="flex flex-col">
-                <span className="font-mono text-[10px] font-bold uppercase tracking-wider text-[var(--ink-faint)]">
+                <span className="font-display text-[13px] font-bold uppercase tracking-wider text-[var(--ink-faint)]">
                   {score.label}
                 </span>
                 <span className="tabular font-display text-4xl font-extrabold leading-none text-[var(--teal)]">
                   {score.value}
                 </span>
-                <span className="mt-1 font-mono text-[10px] text-[var(--ink-faint)]">
+                <span className="mt-1 font-display text-[13px] text-[var(--ink-faint)]">
                   {school.year} yerleştirme verisi
                 </span>
               </div>

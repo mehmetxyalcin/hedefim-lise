@@ -34,7 +34,7 @@ export function VideoEmbed({ id, title }: { id: string; title: string }) {
               <Play aria-hidden="true" className="ml-1 h-7 w-7 fill-current" />
             </span>
           </span>
-          <span className="absolute bottom-3 left-3 rounded bg-black/60 px-2 py-1 text-xs text-white">Oynatınca YouTube açılır</span>
+          <span className="absolute bottom-3 left-3 rounded bg-black/60 px-2 py-1 text-[13px] text-white">Oynatınca YouTube açılır</span>
         </button>
       )}
     </div>

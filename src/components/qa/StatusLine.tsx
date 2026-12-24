@@ -65,7 +65,7 @@ export function StatusLine({
               {step.state === "done" && <span className="sr-only"> (tamamlandı)</span>}
             </span>
             {step.date && (
-              <span className="mt-1 block pr-2 font-mono text-[10px] font-medium tracking-[0.06em] text-[var(--ink-faint)] sm:text-[11px]">
+              <span className="mt-1 block pr-2 font-mono text-[13px] font-medium tracking-[0.06em] text-[var(--ink-faint)]">
                 {step.date}
               </span>
             )}

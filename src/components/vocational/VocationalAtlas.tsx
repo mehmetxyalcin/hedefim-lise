@@ -37,7 +37,7 @@ const SORTS: { id: Sort; label: string }[] = [
 const INPUT_CLASS =
   "w-full rounded-xl border border-[var(--line)] bg-[var(--doc-ground)] py-2.5 pr-10 pl-10 text-base text-[var(--ink)] outline-none transition-colors placeholder:text-[var(--ink-faint)] focus:border-[var(--teal)] focus:bg-[var(--doc-panel)] focus:ring-4 focus:ring-[var(--teal-ring)] [&::-webkit-search-cancel-button]:hidden";
 const MICRO =
-  "font-mono text-[10px] font-medium uppercase tracking-[0.14em] text-[var(--ink-faint)]";
+  "font-display text-[13px] font-medium uppercase tracking-[0.06em] text-[var(--ink-faint)]";
 const FOCUS =
   "focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[var(--teal-ring)]";
 // Satır ızgarası: alan · sayı · ok. Başlık satırı aynı ızgarayı kullanır.
@@ -249,7 +249,7 @@ export function VocationalAtlas({ atlas }: { atlas: Atlas }) {
           <ol className="divide-y divide-[color-mix(in_srgb,var(--line)_60%,transparent)] border-t border-[var(--line)] px-4 sm:px-5">
             {ranked.map((entry, index) => (
               <li key={entry.id} className={GUTTER}>
-                <span className="tabular pt-[1.1rem] font-mono text-[11px] font-medium text-[var(--ink-faint)]">
+                <span className="tabular pt-[1.1rem] font-mono text-[13px] font-medium text-[var(--ink-faint)]">
                   {index + 1}
                 </span>
                 <EntryRow as="div" entry={entry} />
@@ -283,7 +283,7 @@ export function VocationalAtlas({ atlas }: { atlas: Atlas }) {
       <aside className="lg:sticky lg:top-24 lg:col-span-4 lg:self-start">
         <dl>
           <div className="border-t border-[var(--ink)] pt-5 pb-7">
-            <dt className="font-mono text-[11px] font-medium uppercase tracking-[0.18em] text-[var(--ink-faint)]">
+            <dt className="font-display text-[13px] font-medium uppercase tracking-[0.06em] text-[var(--ink-faint)]">
               Mersin&apos;de okutulan
             </dt>
             <dd className="mt-3">
@@ -301,7 +301,7 @@ export function VocationalAtlas({ atlas }: { atlas: Atlas }) {
             </dd>
           </div>
           <div className="border-t border-[var(--line)] py-5">
-            <dt className="font-mono text-[11px] font-medium uppercase tracking-[0.18em] text-[var(--ink-faint)]">
+            <dt className="font-display text-[13px] font-medium uppercase tracking-[0.06em] text-[var(--ink-faint)]">
               Sınavlı program
             </dt>
             <dd className="mt-2 text-[15px] leading-relaxed text-[var(--ink-soft)]">
@@ -313,7 +313,7 @@ export function VocationalAtlas({ atlas }: { atlas: Atlas }) {
 
         {sort === "alfabetik" && letters.size > 1 && (
           <div className="hidden border-t border-[var(--line)] py-5 lg:block">
-            <p className="font-mono text-[11px] font-medium uppercase tracking-[0.18em] text-[var(--ink-faint)]">
+            <p className="font-display text-[13px] font-medium uppercase tracking-[0.06em] text-[var(--ink-faint)]">
               Harf dizini
             </p>
             <LetterIndex
@@ -323,7 +323,7 @@ export function VocationalAtlas({ atlas }: { atlas: Atlas }) {
           </div>
         )}
 
-        <p className="mt-8 font-mono text-[11px] leading-relaxed text-[var(--ink-faint)]">
+        <p className="mt-8 text-[15px] leading-relaxed text-[var(--ink-faint)]">
           Bağımsız bir rehberdir; alan ve okul bilgileri resmi MEB
           kaynaklarından teyit edilmelidir.
         </p>
@@ -365,7 +365,7 @@ function EntryRow({
               aria-hidden
               className="mb-1.5 ml-1 h-2.5 w-2.5 shrink-0 border-b border-l border-[var(--ink-faint)]"
             />
-            <span className="font-mono text-[11px] font-medium uppercase tracking-[0.14em] text-[var(--ink-soft)] transition-colors group-hover:text-[var(--teal)]">
+            <span className="font-display text-[13px] font-medium uppercase tracking-[0.06em] text-[var(--ink-soft)] transition-colors group-hover:text-[var(--teal)]">
               Sınavlı program
             </span>
           </span>

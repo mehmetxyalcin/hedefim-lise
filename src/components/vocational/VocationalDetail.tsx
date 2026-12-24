@@ -25,9 +25,9 @@ type VocationalDetailProps = {
 };
 
 const MICRO =
-  "font-mono text-[10px] font-medium uppercase tracking-[0.14em] text-[var(--ink-faint)]";
+  "font-display text-[13px] font-medium uppercase tracking-[0.06em] text-[var(--ink-faint)]";
 const DT =
-  "font-mono text-[11px] font-medium uppercase tracking-[0.18em] text-[var(--ink-faint)]";
+  "font-display text-[13px] font-medium uppercase tracking-[0.06em] text-[var(--ink-faint)]";
 // Künye satırı: ilk satırın üst çizgisi mürekkep, diğerleri hairline.
 const ROW = "border-t border-[var(--line)] first:border-[var(--ink)]";
 const FOCUS =
@@ -143,7 +143,7 @@ export function VocationalDetail({
                   >
                     <h3 className="flex items-baseline gap-2 pt-4 pb-1 font-display text-[15px] font-extrabold tracking-tight text-[var(--teal)]">
                       {district}
-                      <span className="tabular font-mono text-[10px] font-medium tracking-[0.14em] text-[var(--ink-faint)]">
+                      <span className="tabular font-mono text-[13px] font-medium tracking-[0.06em] text-[var(--ink-faint)]">
                         {list.length} OKUL
                       </span>
                     </h3>
@@ -263,7 +263,7 @@ export function VocationalDetail({
               </div>
             )}
 
-            <p className="mt-8 font-mono text-[11px] leading-relaxed text-[var(--ink-faint)]">
+            <p className="mt-8 text-[15px] leading-relaxed text-[var(--ink-faint)]">
               Bağımsız bir rehberdir; alan ve okul bilgileri resmi MEB
               kaynaklarından teyit edilmelidir.
             </p>
