@@ -47,7 +47,6 @@ const ROW_GRID =
   "grid grid-cols-[1.75rem_minmax(0,1fr)_auto] gap-x-3 sm:grid-cols-[2rem_minmax(0,1fr)_auto] sm:gap-x-4";
 
 const numberFormat = new Intl.NumberFormat("tr-TR");
-const signed = (n: number) => (n > 0 ? `+${numberFormat.format(n)}` : numberFormat.format(n));
 
 export function StatisticsBulletin({ schools, source, live }: Props) {
   const years = useMemo(() => statisticYears(schools), [schools]);
@@ -106,7 +105,6 @@ export function StatisticsBulletin({ schools, source, live }: Props) {
       : visible.filter((s) => (s.percentiles[latest] ?? -1) >= mine).length;
 
   const quotaNow = visible.reduce((sum, s) => sum + (s.quotas[years.quota] ?? 0), 0);
-  const quotaBefore = visible.reduce((sum, s) => sum + (s.quotas[years.quota - 1] ?? 0), 0);
   const byDistrict = useMemo(() => districtQuotas(visible, years.quota), [visible, years.quota]);
   const districtMax = Math.max(1, ...byDistrict.map((d) => d.quota));
 
@@ -316,11 +314,6 @@ export function StatisticsBulletin({ schools, source, live }: Props) {
                   girmek zorlaşmış.
                 </span>
               </p>
-              <p>
-                <strong className="font-display font-bold text-[var(--ink)]">Yüzdelik dilim</strong>{" "}
-                okula yerleşen son öğrencinin Türkiye genelindeki yeridir; sayı
-                küçüldükçe okul daha seçicidir.
-              </p>
             </dd>
           </div>
           <div className="border-t border-[var(--line)] py-5">
@@ -330,17 +323,9 @@ export function StatisticsBulletin({ schools, source, live }: Props) {
                 {numberFormat.format(quotaNow)}
               </span>
               <span className="text-[15px] text-[var(--ink-soft)]">
-                öğrenci,{" "}
-                <span className="tabular">{visible.length}</span> okulda
+                öğrenci
               </span>
             </dd>
-            {quotaBefore > 0 && (
-              <dd className="mt-1.5 font-display text-[13px] font-medium tracking-[0.06em] text-[var(--ink-faint)]">
-                {quotaNow === quotaBefore
-                  ? `${years.quota - 1} yılıyla aynı`
-                  : `${years.quota - 1} yılına göre ${signed(quotaNow - quotaBefore)}`}
-              </dd>
-            )}
             {byDistrict.length > 1 && (
               <dd className="mt-4">
                 <ul className="space-y-2" aria-label="İlçelere göre kontenjan">
@@ -604,9 +589,6 @@ function MineField({
       <label htmlFor={`${id}-dilim`} className="font-display text-lg font-extrabold tracking-tight text-[var(--ink)]">
         Senin dilimin
       </label>
-      <p className="mt-1 text-[15px] leading-relaxed text-[var(--ink-soft)]">
-        Yaz, eksende yerini gör.
-      </p>
       <div className="relative mt-3">
         <span
           aria-hidden

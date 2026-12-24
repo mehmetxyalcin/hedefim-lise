@@ -293,20 +293,6 @@ export function VocationalAtlas({ atlas }: { atlas: Atlas }) {
               <span className="ml-2 font-display text-lg font-bold text-[var(--ink)]">
                 alan
               </span>
-              <p className="mt-3 text-[15px] leading-relaxed text-[var(--ink-soft)]">
-                <span className="tabular">{atlas.schoolCount}</span> okulda;{" "}
-                <span className="tabular">{atlas.sinavliCount}</span> alanın
-                sınavlı programı da var.
-              </p>
-            </dd>
-          </div>
-          <div className="border-t border-[var(--line)] py-5">
-            <dt className="font-display text-[13px] font-medium uppercase tracking-[0.06em] text-[var(--ink-faint)]">
-              Sınavlı program
-            </dt>
-            <dd className="mt-2 text-[15px] leading-relaxed text-[var(--ink-soft)]">
-              Öğrencisini LGS puanıyla, merkezi yerleştirmeyle alan program.
-              Dizinde alanın hemen altında durur.
             </dd>
           </div>
         </dl>
