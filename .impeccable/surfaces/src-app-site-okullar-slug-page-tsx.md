@@ -19,7 +19,7 @@ THESIS: The school page is a placement ledger: every year's taban score and kont
 
 OWN-WORLD: Landing paper (Doc Ground, Doc Panel, Line hairlines), Archivo tabular figures, Source Serif reading text, Roboto Mono only for data labels and year heads. Teal = action and data fill; vermilion = errors only. No cards in cards; the ledger's rules carry the page.
 
-STORY: The visitor sees the name and a small framed photo, then immediately the scores for 2023–2026 and seat counts. Margin notes explain yüzdelik dilim, LGS, OBP and kontenjan beside the figure. Below: the school's own description, its fields (open), facilities (closed), and a künye of logistics and contact. They add the school to Tercihlerim.
+STORY: The visitor sees the name and a small framed photo, then immediately the scores for 2023–2026 and seat counts. The künye of logistics and contact stands beside the figure (margin notes removed 2026-12-24). Below: the school's own description, its fields (open), and facilities (closed). They add the school to Tercihlerim.
 
 FIRST VIEWPORT: Back link; one identity strip: 120×90 framed photo button (zoom badge), Archivo h1, type · district · placement line, teal "Tercihlerime ekle" right (mobile: fixed bottom bar). Under it, 8 cols: the ledger panel, h2 "Hangi puanla öğrenci alıyor?", mono year heads, one group per yerleştirme (merkezi with a Yüzdelik/LGS switch, yerel OBP), then "Kaç öğrenci alıyor?" with exact-length seat bars in the same year columns. 4 cols: term notes aligned to each group.
 

@@ -1,3 +1,4 @@
+import { Fragment } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowLeft, ArrowUpRight, ChevronDown, Navigation } from "lucide-react";
@@ -18,8 +19,9 @@ import { ScoreLedger } from "./ScoreLedger";
 
 // Okul sayfası, alan sayfaları gibi anasayfanın belge dünyasında (.landing)
 // durur. Kimlik tek şerittir (küçük fotoğraf + ad); ilk ekranın sahibi puan
-// cetvelidir. Altında 8 sütun ana metin (alanlar, tanıtım, kapalı gelen
-// tesisler), 4 sütun künye. Künye yalnız veride olanı yazar.
+// cetvelidir. 8 sütunda cetvel ve ana metin (alanlar, tanıtım, kapalı gelen
+// tesisler), yanında cetvelin hizasından başlayan 4 sütun künye. Künye yalnız
+// veride olanı yazar.
 
 type Props = { school: SchoolWithDetails };
 
@@ -36,9 +38,12 @@ const BOARDING: Record<string, string> = {
   kiz_erkek: "Kız ve erkek öğrenciler için",
 };
 
-// Künye satırı: ilk satırın üst çizgisi mürekkep, diğerleri hairline.
-const ROW = "border-t border-[var(--line)] py-4 first:border-[var(--ink)] first:pt-5";
-const FACT = "mt-1.5 font-display text-base font-bold text-[var(--ink)]";
+// Künye satırı: ilk satırın üst çizgisi mürekkep, diğerleri hairline. Kısa
+// bilgide etiket solda, değer sağdadır; uzun metinde (adres, ulaşım) altta.
+const ROW_TOP = "border-t border-[var(--line)] first:border-[var(--ink)]";
+const ROW = `${ROW_TOP} grid grid-cols-[7.75rem_minmax(0,1fr)] items-baseline gap-x-4 py-3`;
+const ROW_STACKED = `${ROW_TOP} py-3.5`;
+const FACT = "font-display text-base leading-snug font-bold text-[var(--ink)]";
 const PROSE = "mt-1.5 text-[15px] leading-relaxed text-[var(--ink-soft)]";
 
 function websiteHref(website: string) {
@@ -119,10 +124,10 @@ export function SchoolDetail({ school }: Props) {
 
       <div className="border-t border-[var(--line)]">
         <div className="container mx-auto max-w-6xl px-6 pt-6 pb-16 sm:pt-8 lg:pb-20">
-          <ScoreLedger ledger={ledger} phone={school.phone} />
-
-          <div className="mt-14 grid gap-14 lg:grid-cols-12 lg:gap-12">
+          <div className="grid gap-14 lg:grid-cols-12 lg:gap-12">
             <div className="min-w-0 space-y-12 lg:col-span-8">
+              <ScoreLedger ledger={ledger} phone={school.phone} />
+
               {fields.length > 0 && (
                 <section aria-labelledby="alanlar-baslik">
                   <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 border-t border-[var(--ink)] pt-5">
@@ -326,7 +331,7 @@ export function SchoolDetail({ school }: Props) {
               )}
             </div>
 
-            <aside aria-labelledby="kunye-baslik" className="lg:col-span-4">
+            <aside aria-labelledby="kunye-baslik" className="lg:sticky lg:top-24 lg:col-span-4 lg:self-start">
               <h2 id="kunye-baslik" className="sr-only">
                 Okul künyesi
               </h2>
@@ -335,8 +340,8 @@ export function SchoolDetail({ school }: Props) {
                   <div className={ROW}>
                     <dt className={DT}>Yerleştirme</dt>
                     <dd className={FACT}>
-                      {placement.value}
-                      <span className="ml-1.5 font-reading text-[15px] font-normal text-[var(--ink-soft)]">
+                      <span className="mr-1.5">{placement.value}</span>
+                      <span className="inline-block font-reading text-[15px] font-normal text-[var(--ink-soft)]">
                         {placement.via}
                       </span>
                     </dd>
@@ -358,7 +363,7 @@ export function SchoolDetail({ school }: Props) {
                   <div className={ROW}>
                     <dt className={DT}>Ders saatleri</dt>
                     <dd className={`${FACT} tabular`}>{hours}</dd>
-                    {school.schoolHoursNote && <dd className={PROSE}>{school.schoolHoursNote}</dd>}
+                    {school.schoolHoursNote && <dd className={`col-start-2 ${PROSE}`}>{school.schoolHoursNote}</dd>}
                   </div>
                 )}
                 {languages.length > 0 && (
@@ -368,13 +373,13 @@ export function SchoolDetail({ school }: Props) {
                   </div>
                 )}
                 {transport && !location && (
-                  <div className={ROW}>
+                  <div className={ROW_STACKED}>
                     <dt className={DT}>Nasıl gidilir?</dt>
                     <dd className={`${PROSE} whitespace-pre-line`}>{transport}</dd>
                   </div>
                 )}
                 {school.address && !location && (
-                  <div className={ROW}>
+                  <div className={ROW_STACKED}>
                     <dt className={DT}>Adres</dt>
                     <dd className={PROSE}>
                       <a
@@ -404,14 +409,28 @@ export function SchoolDetail({ school }: Props) {
                 {school.website && (
                   <div className={ROW}>
                     <dt className={DT}>Web sitesi</dt>
-                    <dd className={cn(FACT, "break-all")}>
+                    <dd className={cn(FACT, "wrap-anywhere")}>
                       <a
                         href={websiteHref(school.website)}
                         target="_blank"
                         rel="noopener noreferrer"
                         className={INLINE_LINK}
                       >
-                        {school.website.replace(/^https?:\/\//i, "").replace(/\/$/, "")}
+                        {/* Uzun adres noktalardan bölünür, "k12"nin ortasından değil. */}
+                        {school.website
+                          .replace(/^https?:\/\//i, "")
+                          .replace(/\/$/, "")
+                          .split(".")
+                          .map((part, i) => (
+                            <Fragment key={i}>
+                              {i > 0 && (
+                                <>
+                                  <wbr />.
+                                </>
+                              )}
+                              {part}
+                            </Fragment>
+                          ))}
                       </a>
                     </dd>
                   </div>

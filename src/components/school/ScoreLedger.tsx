@@ -1,14 +1,6 @@
 "use client";
 
-import {
-  createContext,
-  useContext,
-  useId,
-  useState,
-  type CSSProperties,
-  type ReactNode,
-} from "react";
-import { CircleHelp } from "lucide-react";
+import { useState, type CSSProperties, type ReactNode } from "react";
 import { cn } from "@/lib/cn";
 import {
   formatPhone,
@@ -73,28 +65,13 @@ export function ScoreLedger({ ledger, phone }: Props) {
       aria-labelledby="puan-baslik"
       style={{ "--n": Math.max(years.length, 1) } as CSSProperties}
     >
-      <Slice
-        position="first"
-        note={
-          hasData ? (
-            <>
-              <strong className="font-display font-bold text-[var(--ink)]">Taban puan,</strong>{" "}
-              okula o yıl yerleşen son öğrencinin puanıdır. Yıllar soldan sağa
-              ilerler; değişimi satır boyunca okuyun.
-            </>
-          ) : null
-        }
-      >
-        <div className="flex items-start justify-between gap-3">
-          <h2
-            id="puan-baslik"
-            className="font-display text-2xl leading-tight font-extrabold tracking-tight text-[var(--ink)] md:text-[1.75rem]"
-          >
-            Hangi puanla öğrenci alıyor?
-          </h2>
-          <NoteButton />
-        </div>
-        <NoteText />
+      <Slice position="first">
+        <h2
+          id="puan-baslik"
+          className="font-display text-2xl leading-tight font-extrabold tracking-tight text-[var(--ink)] md:text-[1.75rem]"
+        >
+          Hangi puanla öğrenci alıyor?
+        </h2>
       </Slice>
 
       {!hasData ? (
@@ -137,7 +114,6 @@ export function ScoreLedger({ ledger, phone }: Props) {
                 band
                 divided
                 position={lastSlice === group.placement ? "last" : undefined}
-                note={<GroupNote group={group} metric={active} />}
               >
                 <GroupBlock
                   group={group}
@@ -151,12 +127,7 @@ export function ScoreLedger({ ledger, phone }: Props) {
           })}
 
           {quotas.length > 0 && (
-            <Slice
-              band
-              divided
-              position="last"
-              note={<QuotaNote rows={quotas} />}
-            >
+            <Slice band divided position="last">
               <QuotaBlock rows={quotas} years={years} max={quotaMax} />
             </Slice>
           )}
@@ -166,128 +137,30 @@ export function ScoreLedger({ ledger, phone }: Props) {
   );
 }
 
-// Panel, her biri kendi kenar notunu taşıyan dilimlerden oluşur: masaüstünde
-// not dilimin hizasında sağ sütunda, telefonda dilimin içinde altta durur.
-// Telefonda notlar kapalı gelir; dilimin başlığındaki "?" düğmesi açar.
-// Masaüstünde not her zaman kenar sütunundadır ve düğme görünmez.
-const NoteContext = createContext<{
-  id: string;
-  open: boolean;
-  toggle: () => void;
-  note: ReactNode;
-} | null>(null);
-
-function NoteButton() {
-  const note = useContext(NoteContext);
-  if (!note) return null;
-  return (
-    <button
-      type="button"
-      onClick={note.toggle}
-      aria-expanded={note.open}
-      aria-controls={note.id}
-      aria-label={note.open ? "Açıklamayı gizle" : "Bu ne demek?"}
-      className={cn(
-        "-my-1.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-full transition-colors lg:hidden",
-        FOCUS,
-        note.open
-          ? "bg-[var(--accent-tint)] text-[var(--accent)]"
-          : "text-[var(--ink-faint)] hover:text-[var(--ink)]",
-      )}
-    >
-      <CircleHelp className="h-[18px] w-[18px]" strokeWidth={2} />
-    </button>
-  );
-}
-
-// Açılan not, düğmenin bulunduğu başlığın hemen altında durur. Panelin iç
-// boşluğu kadar taşar ki son yıl bandı notun arkasından geçmesin.
-function NoteText() {
-  const note = useContext(NoteContext);
-  if (!note) return null;
-  return (
-    <p
-      id={note.id}
-      hidden={!note.open}
-      className="relative -mx-[var(--pad)] mt-2 bg-[var(--doc-panel)] px-[var(--pad)] pb-1 text-sm leading-relaxed text-[var(--ink-soft)] lg:hidden"
-    >
-      {note.note}
-    </p>
-  );
-}
-
+// Panel üst üste dilimlerden oluşur; her dilim yıl bandını kendi zemininde taşır.
 function Slice({
   children,
-  note,
   band = false,
   divided = false,
   position,
 }: {
   children: ReactNode;
-  note?: ReactNode;
   band?: boolean;
   divided?: boolean;
   position?: "first" | "last";
 }) {
-  const id = useId();
-  const [open, setOpen] = useState(false);
-  const context = note ? { id, open, toggle: () => setOpen((v) => !v), note } : null;
   return (
-    <NoteContext.Provider value={context}>
-      <div className="lg:grid lg:grid-cols-12 lg:gap-x-12">
-        <div
-          className={cn(
-            "ledger-slice border-x border-[var(--line)] bg-[var(--doc-panel)] px-[var(--pad)] lg:col-span-8",
-            band && "ledger-band",
-            divided && "border-t",
-            position === "first" && "rounded-t-2xl border-t pt-5 sm:pt-6",
-            position === "last" && "rounded-b-2xl border-b pb-3 shadow-sm",
-          )}
-        >
-          {children}
-        </div>
-        {note && (
-          <p
-            className={cn(
-              "hidden text-[15px] leading-relaxed text-[var(--ink-soft)] lg:col-span-4 lg:block",
-              position === "first" ? "pt-6" : "border-t border-[var(--line)] pt-4",
-            )}
-          >
-            {note}
-          </p>
-        )}
-      </div>
-    </NoteContext.Provider>
-  );
-}
-
-function GroupNote({ group, metric }: { group: LedgerGroup; metric: LedgerMetric }) {
-  const hasFields = group.rows.some((row) => row.key.startsWith("alan:"));
-  const hasPrograms = group.rows.some((row) => row.key.startsWith("program:"));
-  const term = <strong className="font-display font-bold text-[var(--ink)]">{METRIC_LABEL[metric]}:</strong>;
-  return (
-    <>
-      {metric === "yuzdelik" && (
-        <>
-          {term} okula LGS ile yerleşen son öğrencinin Türkiye genelindeki dilimi.
-          Sayı küçüldükçe okula girmek zorlaşır.
-        </>
+    <div
+      className={cn(
+        "ledger-slice border-x border-[var(--line)] bg-[var(--doc-panel)] px-[var(--pad)]",
+        band && "ledger-band",
+        divided && "border-t",
+        position === "first" && "rounded-t-2xl border-t pt-5 pb-3 sm:pt-6",
+        position === "last" && "rounded-b-2xl border-b pb-3 shadow-sm",
       )}
-      {metric === "lgs" && (
-        <>
-          {term} aynı öğrencinin 500 üzerinden aldığı puan. Puan büyüdükçe okula
-          girmek zorlaşır.
-        </>
-      )}
-      {metric === "obp" && (
-        <>
-          {term} ortaokul yıl sonu başarı puanlarından hesaplanır, 100
-          üzerindendir. Puan büyüdükçe okula girmek zorlaşır.
-        </>
-      )}
-      {hasFields && " Alan satırları o alanın sınavlı programıdır."}
-      {hasPrograms && " Çok programlı okulda her programın taban puanı ayrıdır."}
-    </>
+    >
+      {children}
+    </div>
   );
 }
 
@@ -323,13 +196,10 @@ function GroupBlock({
     <div className="pt-4">
       {/* Anahtar başlığın yanında durur; son yıl bandına taşmaz. */}
       <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
-        <div className="flex items-center gap-1">
-          <h3 className="font-display text-[15px] font-extrabold tracking-tight text-[var(--accent)]">
-            {title}
-            <span className={`ml-2 align-[1px] ${MICRO}`}>{via}</span>
-          </h3>
-          <NoteButton />
-        </div>
+        <h3 className="font-display text-[15px] font-extrabold tracking-tight text-[var(--accent)]">
+          {title}
+          <span className={`ml-2 align-[1px] ${MICRO}`}>{via}</span>
+        </h3>
         {onMetric && group.metrics.length > 1 && (
           <div
             role="group"
@@ -360,7 +230,6 @@ function GroupBlock({
         )}
       </div>
 
-      <NoteText />
       <div
         role="table"
         aria-label={`${title}, taban ${METRIC_LABEL[metric].toLocaleLowerCase("tr-TR")}`}
@@ -437,39 +306,13 @@ function GroupBlock({
   );
 }
 
-function QuotaNote({ rows }: { rows: QuotaRow[] }) {
-  const term = (text: string) => (
-    <strong className="font-display font-bold text-[var(--ink)]">{text}</strong>
-  );
-  const sinavli = rows.some((row) => row.key === "sinavli");
-  const sinavsiz = rows.some((row) => row.key === "sinavsiz");
-  return (
-    <>
-      {sinavli && sinavsiz ? (
-        <>
-          {term("Sınavlı kontenjan")} LGS ile merkezi yerleştirmeye,{" "}
-          {term("sınavsız kontenjan")} OBP ile yerel yerleştirmeye ayrılan öğrenci sayısıdır.
-        </>
-      ) : sinavli ? (
-        <>{term("Sınavlı kontenjan")} LGS ile merkezi yerleştirmeye ayrılan öğrenci sayısıdır.</>
-      ) : (
-        <>{term("Sınavsız kontenjan")} OBP ile yerel yerleştirmeye ayrılan öğrenci sayısıdır.</>
-      )}
-    </>
-  );
-}
-
 function QuotaBlock({ rows, years, max }: { rows: QuotaRow[]; years: number[]; max: number }) {
   const last = years.length - 1;
   return (
     <div className="pt-4">
-      <div className="flex items-center gap-1">
-        <h3 className="font-display text-[15px] font-extrabold tracking-tight text-[var(--accent)]">
-          Kaç öğrenci alıyor?
-        </h3>
-        <NoteButton />
-      </div>
-      <NoteText />
+      <h3 className="font-display text-[15px] font-extrabold tracking-tight text-[var(--accent)]">
+        Kaç öğrenci alıyor?
+      </h3>
       <div role="table" aria-label="Kontenjan, öğrenci sayısı" className="mt-2">
         <div role="rowgroup" className="sr-only">
           <div role="row">
