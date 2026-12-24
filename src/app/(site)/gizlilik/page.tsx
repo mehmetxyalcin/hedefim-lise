@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { DEFAULT_SHARE_IMAGE } from "@/lib/page-metadata";
 import {
   DataRows,
   DocLink,
@@ -19,6 +20,7 @@ export const metadata: Metadata = {
     description:
       "Hedefim Lise'de hangi bilgilerin, neden ve ne kadar süreyle işlendiği.",
     url: "/gizlilik",
+    images: [DEFAULT_SHARE_IMAGE],
   },
 };
 

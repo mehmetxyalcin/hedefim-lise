@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { DEFAULT_SHARE_IMAGE } from "@/lib/page-metadata";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { getQaContent } from "@/lib/faqs";
@@ -25,6 +26,7 @@ export const metadata: Metadata = {
     title: "Soru-Cevap | Hedefim Lise",
     description: "Lise tercihi, yerleştirme ve nakil hakkında sık sorulan sorular ve yanıtları.",
     url: "/soru-cevap",
+    images: [DEFAULT_SHARE_IMAGE],
   },
 };
 

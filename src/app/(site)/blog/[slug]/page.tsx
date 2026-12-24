@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { DEFAULT_SHARE_IMAGE } from "@/lib/page-metadata";
 import { notFound } from "next/navigation";
 import { Article } from "@/components/blog/Article";
 import { relatedPosts, truncate } from "@/lib/blog";
@@ -24,7 +25,9 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 
   const path = `/blog/${post.slug}`;
   const description = truncate(post.excerpt, 160);
-  const image = post.coverImageUrl ? [{ url: post.coverImageUrl, alt: post.coverImageAlt ?? post.title }] : undefined;
+  const image = post.coverImageUrl
+    ? { url: post.coverImageUrl, alt: post.coverImageAlt ?? post.title }
+    : DEFAULT_SHARE_IMAGE;
 
   return {
     title: post.title,
@@ -39,13 +42,13 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
       modifiedTime: post.updatedAt,
       section: post.category,
       authors: [post.author ? getSiteUrlWithPath(`/blog/yazar/${post.author.slug}`) : post.authorName],
-      images: image,
+      images: [image],
     },
     twitter: {
-      card: image ? "summary_large_image" : "summary",
+      card: "summary_large_image",
       title: post.title,
       description,
-      images: image?.map((item) => item.url),
+      images: [image.url],
     },
   };
 }

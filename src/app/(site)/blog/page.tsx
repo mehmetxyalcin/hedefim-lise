@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { DEFAULT_SHARE_IMAGE } from "@/lib/page-metadata";
 import Link from "next/link";
 import { ArrowLeft, ArrowRight, ArrowUpRight, Search, X } from "lucide-react";
 import { cn } from "@/lib/cn";
@@ -22,6 +23,7 @@ export const metadata: Metadata = {
     title: "Blog | Hedefim Lise",
     description: DESCRIPTION,
     url: "/blog",
+    images: [DEFAULT_SHARE_IMAGE],
     type: "website",
   },
 };

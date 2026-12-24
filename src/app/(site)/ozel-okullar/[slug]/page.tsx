@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { DEFAULT_SHARE_IMAGE } from "@/lib/page-metadata";
 import { notFound } from "next/navigation";
 import { connection } from "next/server";
 import "leaflet/dist/leaflet.css";
@@ -27,7 +28,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       description,
       url: path,
       type: "website",
-      images: image ? [{ url: getSiteUrlWithPath(image), alt: school.name }] : undefined,
+      images: [image ? { url: getSiteUrlWithPath(image), alt: school.name } : DEFAULT_SHARE_IMAGE],
     },
   };
 }

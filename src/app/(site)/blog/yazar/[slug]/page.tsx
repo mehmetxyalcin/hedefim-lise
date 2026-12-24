@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { DEFAULT_SHARE_IMAGE } from "@/lib/page-metadata";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ChevronRight } from "lucide-react";
@@ -41,7 +42,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
       description,
       type: "profile",
       url: path,
-      images: author.photoUrl ? [{ url: author.photoUrl, alt: author.name }] : undefined,
+      images: [author.photoUrl ? { url: author.photoUrl, alt: author.name } : DEFAULT_SHARE_IMAGE],
     },
   };
 }

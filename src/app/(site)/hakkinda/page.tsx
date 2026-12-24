@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { DEFAULT_SHARE_IMAGE } from "@/lib/page-metadata";
 import { AboutProject } from "@/components/about/AboutProject";
 
 export const metadata: Metadata = {
@@ -13,6 +14,7 @@ export const metadata: Metadata = {
     description:
       "Hedefim Lise projesinin lise tercih sürecine nasıl destek olduğunu öğrenin.",
     url: "/hakkinda",
+    images: [DEFAULT_SHARE_IMAGE],
   },
 };
 

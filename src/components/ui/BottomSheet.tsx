@@ -44,6 +44,8 @@ export function BottomSheet({ isOpen, onClose, title, children, footer }: Props)
         <div className="flex items-center justify-between border-b border-slate-100 px-4 py-3">
           <h3 className="text-lg font-semibold text-slate-900">{title}</h3>
           <button
+            type="button"
+            aria-label="Kapat"
             onClick={onClose}
             className="rounded-lg p-2 text-slate-500 hover:bg-slate-100"
           >

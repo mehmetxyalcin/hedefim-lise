@@ -53,6 +53,15 @@ const nextConfig: NextConfig = {
   async headers() {
     return [
       { source: "/:path*", headers: securityHeaders },
+      // Next, sabit sayfalara "stale-while-revalidate" (~1 yıl) koyar. Tarayıcı
+      // bunu kendine de uygular: yeni yayından sonra eski sürümün sayfa verisini
+      // verir, o da artık sunucuda olmayan kod parçalarını ister. Sayfalar her
+      // seferinde sorulsun (değişmediyse ETag ile 304). Sunucudaki ISR etkilenmez.
+      // Dosyalar (_next, .xml, .png...), yönetim ve kişiye özel sayfalar hariç.
+      {
+        source: "/((?!_next/|admin|api/|auth/|login|soru-cevap/takip|.*\\.).*)",
+        headers: [{ key: "Cache-Control", value: "public, max-age=0, must-revalidate" }],
+      },
       // RFC 8288: ajanlara ana sayfanın makine okunur karşılıklarını duyur.
       // Vary: aynı adres Accept'e göre HTML ya da Markdown döner.
       {

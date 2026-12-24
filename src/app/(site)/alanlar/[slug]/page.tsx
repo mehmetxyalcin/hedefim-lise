@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { DEFAULT_SHARE_IMAGE } from "@/lib/page-metadata";
 import { notFound } from "next/navigation";
 import {
   extractSchoolsFromVocationalField,
@@ -82,6 +83,7 @@ export async function generateMetadata({
       description,
       url: path,
       type: "article",
+      images: [DEFAULT_SHARE_IMAGE],
     },
   };
 }

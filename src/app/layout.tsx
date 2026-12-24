@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from "next";
+import { DEFAULT_SHARE_IMAGE } from "@/lib/page-metadata";
 import Script from "next/script";
 import { Archivo, Inter, Roboto_Mono, Source_Serif_4 } from "next/font/google";
 import { getSiteUrl } from "@/lib/site";
@@ -56,6 +57,7 @@ export const metadata: Metadata = {
       "Okulları ve meslek alanlarını keşfedin, tercih sürecinizi daha kolay yönetin.",
     siteName: "Hedefim Lise",
     type: "website",
+    images: [DEFAULT_SHARE_IMAGE],
   },
   robots: {
     index: true,

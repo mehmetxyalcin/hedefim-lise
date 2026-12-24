@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { redirect } from "next/navigation";
+import { DEFAULT_SHARE_IMAGE, firstPagePath, parsePageNumber } from "@/lib/page-metadata";
 import { mapSchool, mapVocationalField } from "@/lib/supabase/public";
 import { buildTurkishNameRegex } from "@/lib/turkishSearch";
 import { createVisitorClient } from "@/lib/supabase/visitor";
@@ -30,6 +32,7 @@ export const metadata: Metadata = {
     description:
       "Mersin'deki liseleri karşılaştırın ve tercih süreciniz için doğru okulu keşfedin.",
     url: "/okullar",
+    images: [DEFAULT_SHARE_IMAGE],
   },
 };
 
@@ -45,6 +48,11 @@ const SCORE_SORTS: readonly ScoreSort[] = ["yuzdelik_asc", "yuzdelik_desc", "obp
 
 function isScoreSort(s: string): s is ScoreSort {
   return (SCORE_SORTS as readonly string[]).includes(s);
+}
+
+// Hata ekranını (site)/error.tsx çizer; ayrıntı yalnız sunucu kaydına düşer.
+function loadFailure(error: { message: string } | null) {
+  return new Error(`Okul listesi yüklenemedi: ${error?.message ?? "bilinmeyen hata"}`);
 }
 
 type Props = {
@@ -95,7 +103,7 @@ export default async function OkullarPage({ searchParams }: Props) {
   const obpMax = parseRangeParam(params.obp_max);
   const hasObpRange = obpMin != null && obpMax != null && obpMin <= obpMax;
   const limit = parseLimit(params.limit);
-  const sayfa = Math.max(Number(params.sayfa) || 1, 1);
+  const sayfa = parsePageNumber(params.sayfa);
   const offset = (sayfa - 1) * limit;
 
   const supabase = await createVisitorClient();
@@ -282,8 +290,12 @@ export default async function OkullarPage({ searchParams }: Props) {
     ]);
     fieldsResult = fr;
 
+    // PGRST103: istenen aralık listenin dışında.
+    if (sayfa > 1 && schoolsResult.error?.code === "PGRST103") {
+      redirect(firstPagePath("/okullar", params));
+    }
     if (schoolsResult.error || fieldsResult.error) {
-      return <h1>Veriler yüklenemedi.</h1>;
+      throw loadFailure(schoolsResult.error ?? fieldsResult.error);
     }
 
     totalCount = schoolsResult.count ?? 0;
@@ -296,7 +308,7 @@ export default async function OkullarPage({ searchParams }: Props) {
     fieldsResult = fr;
 
     if (idResult.error || fieldsResult.error) {
-      return <h1>Veriler yüklenemedi.</h1>;
+      throw loadFailure(idResult.error ?? fieldsResult.error);
     }
 
     // Step B: Kimlik filtresini uygula, ortak kurala göre sırala (değeri
@@ -325,7 +337,7 @@ export default async function OkullarPage({ searchParams }: Props) {
         : { data: [], error: null };
 
     if (schoolsErr) {
-      return <h1>Veriler yüklenemedi.</h1>;
+      throw loadFailure(schoolsErr);
     }
 
     // Sıralamayı koru
@@ -339,9 +351,11 @@ export default async function OkullarPage({ searchParams }: Props) {
     schools = (orderedData ?? []).map(mapSchool);
   }
 
+  if (sayfa > 1 && schools.length === 0) redirect(firstPagePath("/okullar", params));
+
   const branchesResult = await branchesPromise;
   if (branchesResult.error) {
-    return <h1>Veriler yüklenemedi.</h1>;
+    throw loadFailure(branchesResult.error);
   }
   const branches = branchOptions((branchesResult.data ?? []) as BranchRow[]);
   const vocationalFields = (fieldsResult.data ?? []).map(mapVocationalField);

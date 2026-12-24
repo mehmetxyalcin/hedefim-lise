@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { DEFAULT_SHARE_IMAGE } from "@/lib/page-metadata";
 import {
   DocLink,
   LegalDocument,
@@ -17,6 +18,7 @@ export const metadata: Metadata = {
     title: "Kullanım Koşulları | Hedefim Lise",
     description: "Hedefim Lise'yi kullanırken geçerli olan koşullar.",
     url: "/kullanim",
+    images: [DEFAULT_SHARE_IMAGE],
   },
 };
 

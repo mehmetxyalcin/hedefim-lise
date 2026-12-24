@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { DEFAULT_SHARE_IMAGE } from "@/lib/page-metadata";
 import { createVisitorClient } from "@/lib/supabase/visitor";
 import { StatisticsBulletin } from "@/components/statistics/StatisticsBulletin";
 import {
@@ -13,6 +14,13 @@ export const metadata: Metadata = {
     "Mersin'de LGS ile öğrenci alan Anadolu, fen, sosyal bilimler ve Anadolu imam hatip liselerinin taban yüzdelik dilimleri, LGS puanları ve kontenjanları.",
   alternates: {
     canonical: "/istatistikler",
+  },
+  openGraph: {
+    title: "İstatistikler | Hedefim Lise",
+    description:
+      "Mersin'de LGS ile öğrenci alan liselerin taban yüzdelik dilimleri, LGS puanları ve kontenjanları.",
+    url: "/istatistikler",
+    images: [DEFAULT_SHARE_IMAGE],
   },
 };
 

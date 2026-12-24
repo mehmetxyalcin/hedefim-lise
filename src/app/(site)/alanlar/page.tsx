@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { DEFAULT_SHARE_IMAGE } from "@/lib/page-metadata";
 import Link from "next/link";
 import { createVisitorClient } from "@/lib/supabase/visitor";
 import { buildAtlas, type AtlasRowInput } from "@/lib/vocational-atlas";
@@ -16,6 +17,7 @@ export const metadata: Metadata = {
     description:
       "Meslek alanlarını inceleyin, ilgi ve yeteneklerinize uygun eğitim yolunu planlayın.",
     url: "/alanlar",
+    images: [DEFAULT_SHARE_IMAGE],
   },
 };
 

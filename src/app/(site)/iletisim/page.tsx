@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { DEFAULT_SHARE_IMAGE } from "@/lib/page-metadata";
 import ContactForm from "./ContactForm";
 import { getFooterSettings } from "@/lib/site-settings";
 
@@ -6,6 +7,16 @@ export const metadata: Metadata = {
   title: "İletişim",
   description:
     "Okul bilgisi güncelleme, hatalı bilgi bildirimi veya öneri ve görüşleriniz için bizimle iletişime geçin.",
+  alternates: {
+    canonical: "/iletisim",
+  },
+  openGraph: {
+    title: "İletişim | Hedefim Lise",
+    description:
+      "Okul bilgisi güncelleme, hatalı bilgi bildirimi veya öneri ve görüşleriniz için bize ulaşın.",
+    url: "/iletisim",
+    images: [DEFAULT_SHARE_IMAGE],
+  },
 };
 
 // İletişim, anasayfanın belge dünyasında (.landing) durur: aynı kâğıt, aynı

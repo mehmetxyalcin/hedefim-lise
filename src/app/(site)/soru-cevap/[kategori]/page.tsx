@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { DEFAULT_SHARE_IMAGE } from "@/lib/page-metadata";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowRight } from "lucide-react";
@@ -50,6 +51,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
       title: `${category.title} · Soru-Cevap | Hedefim Lise`,
       description,
       url: path,
+      images: [DEFAULT_SHARE_IMAGE],
     },
   };
 }

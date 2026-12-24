@@ -5,6 +5,7 @@ import { getSchoolWithDetails } from "@/lib/supabase/schoolDetail";
 import { findSchoolSlugInHistory } from "@/lib/supabase/slugHistory";
 import { createVisitorClient } from "@/lib/supabase/visitor";
 import { SchoolDetail } from "@/components/school/SchoolDetail";
+import { DEFAULT_SHARE_IMAGE, schoolTitle } from "@/lib/page-metadata";
 import { getSiteUrlWithPath } from "@/lib/site";
 
 type OkulDetayPageProps = {
@@ -37,26 +38,27 @@ export async function generateMetadata({ params }: OkulDetayPageProps): Promise<
 
   const description = truncateDescription(desc);
   const path = `/okullar/${data.slug}`;
+  const title = schoolTitle(data.name, data.district);
   const image = Array.isArray(data.images) ? data.images[0] : undefined;
   const absoluteImage = image ? getSiteUrlWithPath(image) : undefined;
 
   return {
     // Kök yerleşimin şablonu "| Hedefim Lise" ekini kendisi koyar.
-    title: data.name,
+    title,
     description,
     alternates: { canonical: path },
     openGraph: {
-      title: `${data.name} | Hedefim Lise`,
+      title: `${title} | Hedefim Lise`,
       description,
       type: "article",
       url: path,
-      images: absoluteImage ? [{ url: absoluteImage, alt: data.name }] : undefined,
+      images: [absoluteImage ? { url: absoluteImage, alt: data.name } : DEFAULT_SHARE_IMAGE],
     },
     twitter: {
-      card: image ? "summary_large_image" : "summary",
-      title: data.name,
+      card: "summary_large_image",
+      title,
       description,
-      images: absoluteImage ? [absoluteImage] : undefined,
+      images: [absoluteImage ?? DEFAULT_SHARE_IMAGE.url],
     },
   };
 }

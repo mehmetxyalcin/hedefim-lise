@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { DEFAULT_SHARE_IMAGE } from "@/lib/page-metadata";
 import { FeatureSection } from "@/components/home/FeatureSection";
 import {
   FeaturedSchoolStrip,
@@ -13,7 +14,7 @@ import { buildHomeJsonLd } from "@/lib/agent-docs";
 import { getFooterSettings, getSiteSettings } from "@/lib/site-settings";
 
 export const metadata: Metadata = {
-  title: "Hedefim Lise",
+  title: { absolute: "Hedefim Lise | Mersin Lise Tercih Rehberi" },
   description:
     "Mersin lise tercih süreci için okulları, meslek alanlarını ve tercih rehberliğini tek yerde keşfedin.",
   alternates: {
@@ -24,6 +25,7 @@ export const metadata: Metadata = {
     description:
       "Mersin'deki liseleri ve meslek alanlarını keşfedin, tercih sürecinizi güvenilir bilgilerle yönetin.",
     url: "/",
+    images: [DEFAULT_SHARE_IMAGE],
   },
 };
 
