@@ -60,7 +60,7 @@ export default function TercihlerimPage() {
     <div className="min-h-screen bg-slate-50 px-4 py-12">
       <div className="mx-auto max-w-3xl">
         {/* Başlık */}
-        <div className="mb-8 flex items-start justify-between gap-4">
+        <div className="mb-8 flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
           <div>
             <h1 className="text-3xl font-extrabold tracking-tight text-slate-900">
               Tercih Listem
@@ -123,23 +123,23 @@ export default function TercihlerimPage() {
               return (
               <div
                 key={school.id}
-                className="favorite-card flex items-start gap-4 rounded-2xl border border-slate-100 bg-white p-4 shadow-sm"
+                className="favorite-card flex items-start gap-3 sm:gap-4 rounded-2xl border border-slate-100 bg-white p-4 shadow-sm"
               >
                 {/* Sıra numarası */}
-                <div className="order-number mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-blue-600 text-lg font-bold text-white">
+                <div className="order-number mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-blue-600 text-base sm:h-10 sm:w-10 sm:text-lg font-bold text-white">
                   {index + 1}
                 </div>
 
                 {/* Okul bilgileri */}
                 <div className="min-w-0 flex-1">
                   {missing ? (
-                    <p className="line-clamp-1 text-base font-semibold text-slate-900">
+                    <p className="block text-base leading-snug font-semibold text-balance break-words text-slate-900">
                       {school.name}
                     </p>
                   ) : (
                     <Link
                       href={`/okullar/${school.slug}`}
-                      className="line-clamp-1 text-base font-semibold text-slate-900 transition-colors hover:text-blue-600"
+                      className="block text-base leading-snug font-semibold text-balance break-words text-slate-900 transition-colors hover:text-blue-600"
                     >
                       {school.name}
                     </Link>
@@ -153,7 +153,7 @@ export default function TercihlerimPage() {
                     </p>
                   )}
 
-                  <div className="mt-0.5 flex flex-wrap items-center gap-2">
+                  <div className="mt-1 flex flex-wrap items-center gap-x-1.5 gap-y-0.5">
                     <span className="flex items-center gap-1 text-[13px] text-slate-600">
                       <MapPin className="h-3 w-3" />
                       {school.district}
