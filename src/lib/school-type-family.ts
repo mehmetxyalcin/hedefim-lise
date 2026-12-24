@@ -1,6 +1,5 @@
-// Okul türü renkleri: renk yalnız listeyi taramayı kolaylaştırır, tür adı her
-// zaman yazılı kalır. Vermilyon burada kullanılmaz; o "senin yerin" demektir.
-// Bütün metin/zemin çiftleri ≥4.5:1.
+// Okul türü aileleri: ana sayfadaki dağılım için. Türler listede renklendirilmez;
+// satırda öne çıkan okulun adıdır (sahibinin kararı, 2026-12-24).
 
 export type SchoolTypeFamily =
   | "anadolu"
@@ -37,24 +36,8 @@ const FAMILY_LABEL: Record<SchoolTypeFamily, string> = {
   "sanat-spor": "Güzel sanatlar ve spor",
 };
 
-const FAMILY_CHIP: Record<SchoolTypeFamily, string> = {
-  anadolu: "bg-[#d9e6fb] text-[#1d468f]",
-  meslek: "bg-[#fdeab0] text-[#5c4300]",
-  "imam-hatip": "bg-[#e1efcf] text-[#365a12]",
-  "ozel-egitim": "bg-[#e4e6ee] text-[#3b4260]",
-  "cok-programli": "bg-[#e6dffa] text-[#50329b]",
-  "fen-sosyal": "bg-[#d3ebe5] text-[#075049]",
-  "sanat-spor": "bg-[#f3dcee] text-[#74285f]",
-};
-
 export function schoolTypeFamily(type: string): SchoolTypeFamily | null {
   return FAMILY_BY_TYPE.get(type) ?? null;
-}
-
-/** Tür etiketinin zemin ve metin sınıfları; tanınmayan tür nötr kalır. */
-export function schoolTypeChip(type: string): string {
-  const family = schoolTypeFamily(type);
-  return family ? FAMILY_CHIP[family] : "bg-slate-100 text-slate-700";
 }
 
 export type TypeCount = { label: string; count: number };

@@ -6,7 +6,7 @@ import { MICRO } from "./doc-styles";
 
 // Okulun konum haritası. Leaflet yalnız harita ekrana yaklaşınca yüklenir;
 // okul sayfasının ilk açılışı ağırlaşmaz. Zemin OpenStreetMap; globals.css
-// renklerini soluklaştırır ki renk yükü teal işarette kalsın. (CARTO
+// renklerini soluklaştırır ki renk yükü mavi işarette kalsın. (CARTO
 // Positron denendi: artık API anahtarı istiyor.)
 // Fare tekerleği sayfayı kaydırır, haritayı büyütmez; dokunmatikte tek parmak
 // sayfayı kaydırır, iki parmak haritayı büyütür.

@@ -38,11 +38,11 @@ export default async function StatisticsPage() {
 
   return (
     <div className="landing">
-      <section className="container mx-auto max-w-6xl px-6 pt-8 pb-8 md:pt-10">
+      <section className="page-band container mx-auto max-w-6xl px-6 pt-8 pb-8 md:pt-10">
         <div className="grid gap-6 lg:grid-cols-12 lg:items-end lg:gap-12">
           <h1 className="font-display text-[clamp(2.5rem,6vw,4.5rem)] leading-[1.02] font-extrabold tracking-[-0.02em] text-balance text-[var(--ink)] lg:col-span-7">
             Hangi lise, hangi{" "}
-            <span className="text-[var(--teal)]">dilimde?</span>
+            <span className="text-[var(--accent)]">dilimde?</span>
           </h1>
           <p className="max-w-xl text-lg leading-relaxed text-[var(--ink-soft)] md:text-xl lg:col-span-5 lg:pb-2">
             Mersin&apos;de LGS ile öğrenci alan Anadolu, fen, sosyal bilimler ve

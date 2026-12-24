@@ -6,7 +6,7 @@ import { QA_ASK } from "./qa-format";
 
 // Soru-cevap künyesinin ortak satırları: soru sorma çağrısı ve kaynak notu.
 
-export const PRIMARY_BUTTON = `inline-flex items-center justify-center gap-2 rounded-xl bg-[var(--teal)] px-6 py-3 font-display text-sm font-bold tracking-wide text-white transition-colors hover:bg-[var(--teal-deep)] ${FOCUS}`;
+export const PRIMARY_BUTTON = `inline-flex items-center justify-center gap-2 rounded-xl bg-[var(--accent)] px-6 py-3 font-display text-sm font-bold tracking-wide text-white transition-colors hover:bg-[var(--accent-deep)] ${FOCUS}`;
 
 export function AskPrompt({
   title = "Aradığını bulamadın mı?",

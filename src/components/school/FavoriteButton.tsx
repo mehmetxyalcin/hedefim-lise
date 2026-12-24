@@ -12,7 +12,7 @@ type Props = { school: SchoolWithDetails; className?: string };
 
 // Tercih listesine ekleme/çıkarma: tek bir aç-kapa düğmesi (aria-pressed).
 // Eklenince iki saniye "eklendi" der; listedeyken üzerine gelince ne
-// yapacağını söyler. Belge dünyasının teal birincil eylemi.
+// yapacağını söyler. Belge dünyasının mavi birincil eylemi.
 export function FavoriteButton({ school, className }: Props) {
   const { isFavorite, addFavorite, removeFavorite } = useFavorites();
   const [justAdded, setJustAdded] = useState(false);
@@ -60,9 +60,9 @@ export function FavoriteButton({ school, className }: Props) {
         FOCUS,
         added
           ? justAdded
-            ? "bg-[var(--teal-deep)] text-white"
-            : "border border-[var(--teal)]/35 bg-[var(--teal-tint)] text-[var(--teal-deep)] hover:border-[var(--ink)]/30 hover:bg-[var(--doc-panel)] hover:text-[var(--ink)]"
-          : "bg-[var(--teal)] text-white hover:bg-[var(--teal-deep)]",
+            ? "bg-[var(--accent-deep)] text-white"
+            : "border border-[var(--accent)]/35 bg-[var(--accent-tint)] text-[var(--accent-deep)] hover:border-[var(--ink)]/30 hover:bg-[var(--doc-panel)] hover:text-[var(--ink)]"
+          : "bg-[var(--accent)] text-white hover:bg-[var(--accent-deep)]",
         className,
       )}
     >

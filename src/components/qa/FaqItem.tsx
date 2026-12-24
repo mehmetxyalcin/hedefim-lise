@@ -56,7 +56,7 @@ export function FaqItem({ faq, categorySlug, anchor, number, categoryTitle, ques
           </span>
         )}
         <span className="min-w-0">
-          <span className="block font-display text-[1.0625rem] leading-snug font-bold text-balance break-words text-[var(--ink)] transition-colors group-hover/sum:text-[var(--teal)]">
+          <span className="block font-display text-[1.0625rem] leading-snug font-bold text-balance break-words text-[var(--ink)] transition-colors group-hover/sum:text-[var(--accent)]">
             {question ?? faq.question}
           </span>
           {hasMeta && (
@@ -72,7 +72,7 @@ export function FaqItem({ faq, categorySlug, anchor, number, categoryTitle, ques
         </span>
         <ChevronDown
           aria-hidden="true"
-          className="mt-[3px] h-4 w-4 shrink-0 text-[var(--ink-faint)] transition-transform duration-300 group-open/faq:rotate-180 group-open/faq:text-[var(--teal)] motion-reduce:transition-none"
+          className="mt-[3px] h-4 w-4 shrink-0 text-[var(--ink-faint)] transition-transform duration-300 group-open/faq:rotate-180 group-open/faq:text-[var(--accent)] motion-reduce:transition-none"
         />
       </summary>
 
@@ -87,7 +87,7 @@ export function FaqItem({ faq, categorySlug, anchor, number, categoryTitle, ques
             {categoryTitle && (
               <Link
                 href={href}
-                className={`inline-flex items-center gap-1.5 rounded-md font-display text-sm font-bold text-[var(--teal)] transition-colors hover:text-[var(--teal-deep)] ${FOCUS}`}
+                className={`inline-flex items-center gap-1.5 rounded-md font-display text-sm font-bold text-[var(--accent)] transition-colors hover:text-[var(--accent-deep)] ${FOCUS}`}
               >
                 Konusunda aç
                 <ArrowRight aria-hidden="true" className="h-4 w-4" />

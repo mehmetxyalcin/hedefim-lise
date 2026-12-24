@@ -20,7 +20,6 @@ import type { Placement, PlacementValues, ProgramOBPs } from "@/lib/school-score
 import type { VocationalField } from "@/types/vocationalField";
 import { BottomSheet } from "@/components/ui/BottomSheet";
 import { scoreRows } from "@/lib/score-display";
-import { schoolTypeChip } from "@/lib/school-type-tone";
 import { cn } from "@/lib/cn";
 import { beginNavigation } from "@/lib/navigation-progress";
 
@@ -585,8 +584,9 @@ export function SchoolList({
                             {school.name}
                           </h3>
                           <p className="mt-1.5 flex flex-wrap items-center gap-x-2 gap-y-1 text-[13px] text-slate-600">
-                            <span className={cn("rounded-md px-2 py-0.5 font-semibold", schoolTypeChip(school.type))}>
+                            <span>
                               {school.type}
+                              <span aria-hidden="true" className="ml-2 text-slate-300">·</span>
                             </span>
                             <span className="inline-flex items-center gap-1">
                               <MapPin className="h-3.5 w-3.5 text-slate-400" aria-hidden="true" />

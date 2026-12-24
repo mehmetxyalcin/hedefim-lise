@@ -2,13 +2,17 @@
 
 :root {
   --background: #ffffff;
-  /* Site rengi: yeşil = kimlik ve eylem, sarı = ikinci renk (blogla ortak). */
-  --brand: #0a6b62; /* beyaz metinle 6.4:1 */
-  --brand-deep: #075049;
-  --brand-tint: #d3ebe5;
-  --sun: #f4c534;
+  /* Site rengi: canlı mavi = eylem, lacivert = yazı ve ağır yüzey, sarı = ikinci
+     renk. Üst alanlar açık mavi (wash), okuma yüzeyleri beyaz. */
+  --brand: #1d5fe0; /* beyaz metinle 5.6:1, wash üzerinde 4.8:1 */
+  --brand-deep: #1547ad;
+  --brand-tint: #e2ecfd;
+  --navy: #0c2350;
+  --wash: #e6effe;
+  --sky: #cfe0fd;
+  --sun: #ffc84a;
   --sun-ink: #3d3000; /* sarı zeminde ikincil metin */
-  --paper: #f6f8f5;
+  --paper: #f7f9fd;
   --foreground: #171717;
 }
 
@@ -18,6 +22,9 @@
   --color-brand: var(--brand);
   --color-brand-deep: var(--brand-deep);
   --color-brand-tint: var(--brand-tint);
+  --color-navy: var(--navy);
+  --color-wash: var(--wash);
+  --color-sky: var(--sky);
   --color-sun: var(--sun);
   --color-sun-ink: var(--sun-ink);
   --color-paper: var(--paper);
@@ -58,13 +65,12 @@
 }
 
 /* ── Landing paleti (Yön #3: Yerleştirme Kılavuzu) ─────────────────────────
-   Yalnızca .landing kapsamında geçerli; sitenin geri kalanı (Button, Badge,
-   diğer sayfalar) mevcut Exam Blue sistemini korur. Renk = ayrım aracı:
-   teal = otorite/birincil eylem · vermilyon = tek sıcak sinyal (sen/act-here)
+   Yalnızca .landing kapsamında geçerli; renkler sitenin ortak marka
+   değişkenlerinden gelir. --accent = birincil eylem · vermilyon = tek sıcak sinyal (sen/act-here)
    · nötr = geri kalan her şey. Yük nötr + tipografide. */
 /* Özel okul tanıtımları (.ilan): ücretli içeriğin kendi dünyası. Sıcak fildişi
    kâğıt, tek mürekkep, pirinç tonlu ince çizgi. Devlet okulu yüzeylerinin
-   (Exam Blue, .landing teal) hiçbir rengini kullanmaz; "Reklam" etiketi her
+   (mavi, lacivert, sarı) hiçbir rengini kullanmaz; "Reklam" etiketi her
    kartta ve sayfada görünür. Harita değişkenleri .landing adlarıyla eşlenir. */
 .ilan {
   --ilan-paper: #f7f3ec;
@@ -81,8 +87,8 @@
   --ink: var(--ilan-ink);
   --ink-faint: var(--ilan-muted);
   --line: var(--ilan-line);
-  --teal: var(--ilan-ink);
-  --teal-ring: var(--ilan-ring);
+  --accent: var(--ilan-ink);
+  --accent-ring: var(--ilan-ring);
   --font-reading: var(--font-geist-sans);
   /* .landing içine konan şerit, oradaki serif okuma yazısını miras almasın. */
   font-family: var(--font-reading);
@@ -108,19 +114,25 @@
 .landing {
   --doc-ground: var(--paper);
   --doc-panel: #ffffff;
-  --ink: #16211c;
-  --ink-soft: #3a4742;
-  --ink-faint: #4d5a56; /* 6.6:1 on doc-ground — en küçük etiket 13px */
-  --line: #d8dedb;
-  --teal: var(--brand);
-  --teal-deep: var(--brand-deep);
-  --teal-tint: var(--brand-tint);
+  --ink: var(--navy);
+  --ink-soft: #3a4d73;
+  --ink-faint: #50618a; /* 5.8:1 doc-ground, 5.3:1 wash üzerinde — en küçük etiket 13px */
+  --line: #d9e2f1;
+  --accent: var(--brand);
+  --accent-deep: var(--brand-deep);
+  --accent-tint: var(--brand-tint);
   --vermilion: #dc5a34;
   --vermilion-deep: #c24325;
-  --teal-ring: rgba(10, 107, 98, 0.18);
+  --accent-ring: rgba(29, 95, 224, 0.18);
   background-color: var(--doc-ground);
   color: var(--ink);
   font-family: var(--font-reading);
+}
+/* Sayfa başlığının açık mavi bandı: içerik kabı dar kalır, renk ekranı kaplar. */
+.page-band {
+  background-color: var(--wash);
+  box-shadow: 0 0 0 100vmax var(--wash);
+  clip-path: inset(0 -100vmax);
 }
 .landing ::selection {
   background: var(--vermilion-deep); /* 5.1:1 beyaz metinle */
@@ -128,7 +140,7 @@
 }
 
 /* Gizlilik / kullanım koşulları gövdesi (LegalDocument): Source Serif okuma
-   metni, rahat ölçü, teal madde imleri ve bağlantılar. */
+   metni, rahat ölçü, mavi madde imleri ve bağlantılar. */
 .landing .legal-prose {
   font-size: 1.0625rem;
   line-height: 1.7;
@@ -148,7 +160,7 @@
   margin-top: 0.4em;
 }
 .landing .legal-prose li::marker {
-  color: var(--teal);
+  color: var(--accent);
 }
 .landing .legal-prose strong {
   font-weight: 600;
@@ -342,7 +354,7 @@
 }
 
 /* Okul haritası (SchoolMap). Yüklenene dek pafta gibi ince ızgara; işaret
-   teal nokta + beyaz halka, çevresinde Teal Tint hale. Leaflet denetimleri
+   mavi nokta + beyaz halka, çevresinde Accent Tint hale. Leaflet denetimleri
    belge dilinde: Doc Panel kutu, hairline kenar, mono atıf. */
 :is(.landing, .ilan) .school-map {
   /* Leaflet katmanlarına z-index 400–1000 verir; kendi yığın bağlamı
@@ -364,7 +376,7 @@
 }
 :is(.landing, .ilan) .school-map .leaflet-container:focus-visible {
   outline: none;
-  box-shadow: inset 0 0 0 4px var(--teal-ring);
+  box-shadow: inset 0 0 0 4px var(--accent-ring);
 }
 :is(.landing, .ilan) .school-pin {
   position: relative;
@@ -373,14 +385,14 @@
   position: absolute;
   inset: 0;
   border-radius: 9999px;
-  background: color-mix(in srgb, var(--teal) 16%, transparent);
-  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--teal) 30%, transparent);
+  background: color-mix(in srgb, var(--accent) 16%, transparent);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent) 30%, transparent);
 }
 :is(.landing, .ilan) .school-pin-dot {
   position: absolute;
   inset: 13px;
   border-radius: 9999px;
-  background: var(--teal);
+  background: var(--accent);
   box-shadow:
     0 0 0 3px #fff,
     0 2px 6px rgba(22, 33, 28, 0.35);
@@ -403,8 +415,8 @@
   transition: color 200ms, background-color 200ms;
 }
 :is(.landing, .ilan) .school-map .leaflet-bar a:hover {
-  background: var(--teal-tint);
-  color: var(--teal);
+  background: var(--accent-tint);
+  color: var(--accent);
 }
 :is(.landing, .ilan) .school-map .leaflet-bar a.leaflet-disabled {
   color: var(--line);
@@ -441,7 +453,7 @@ html[data-vt="atlas"]::view-transition-new(root) {
 }
 
 /* Okul puan cetveli. Dilimler aynı iç boşluğu paylaşır ki yıl sütunları
-   bütün gruplarda aynı yerde dursun; son yıl sütunu boydan boya teal bant.
+   bütün gruplarda aynı yerde dursun; son yıl sütunu boydan boya mavi bant.
    --n: sütun (yıl) sayısı, ScoreLedger'ın kökünde. */
 .landing .ledger-slice {
   --pad: 1.25rem;
@@ -456,8 +468,8 @@ html[data-vt="atlas"]::view-transition-new(root) {
   background-image: linear-gradient(
     to right,
     transparent calc(100% - var(--pad) - var(--colw)),
-    color-mix(in srgb, var(--teal-tint) 70%, transparent) calc(100% - var(--pad) - var(--colw)),
-    color-mix(in srgb, var(--teal-tint) 70%, transparent) calc(100% - var(--pad)),
+    color-mix(in srgb, var(--accent-tint) 70%, transparent) calc(100% - var(--pad) - var(--colw)),
+    color-mix(in srgb, var(--accent-tint) 70%, transparent) calc(100% - var(--pad)),
     transparent calc(100% - var(--pad))
   );
 }

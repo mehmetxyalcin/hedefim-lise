@@ -34,11 +34,11 @@ export default async function AlanlarPage() {
 
   return (
     <div className="landing">
-      <section className="container mx-auto max-w-6xl px-6 pt-8 pb-8 md:pt-10">
+      <section className="page-band container mx-auto max-w-6xl px-6 pt-8 pb-8 md:pt-10">
         <div className="grid gap-6 lg:grid-cols-12 lg:items-end lg:gap-12">
           <h1 className="font-display text-[clamp(2.5rem,6vw,4.5rem)] leading-[1.02] font-extrabold tracking-[-0.02em] text-balance text-[var(--ink)] lg:col-span-7">
             Hangi alan, hangi{" "}
-            <span className="text-[var(--teal)]">okulda?</span>
+            <span className="text-[var(--accent)]">okulda?</span>
           </h1>
           <p className="max-w-xl text-lg leading-relaxed text-[var(--ink-soft)] md:text-xl lg:col-span-5 lg:pb-2">
             İlgi ve yeteneklerinize uygun alanı seçin; ne öğretildiğini ve
@@ -60,7 +60,7 @@ export default async function AlanlarPage() {
                 Sayfayı biraz sonra yenileyin ya da bu arada{" "}
                 <Link
                   href="/okullar"
-                  className="font-semibold text-[var(--teal)] underline decoration-[var(--line)] underline-offset-4 hover:decoration-[var(--teal)]"
+                  className="font-semibold text-[var(--accent)] underline decoration-[var(--line)] underline-offset-4 hover:decoration-[var(--accent)]"
                 >
                   okul listesine
                 </Link>{" "}

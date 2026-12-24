@@ -62,7 +62,7 @@ function NativeSelect({ label, value, onChange, allLabel, options }: Props) {
         aria-label={label}
         value={value}
         onChange={(e) => onChange(e.target.value)}
-        className={`${CONTROL} appearance-none focus:border-[var(--teal)] focus:ring-4 focus:ring-[var(--teal-ring)]`}
+        className={`${CONTROL} appearance-none focus:border-[var(--accent)] focus:ring-4 focus:ring-[var(--accent-ring)]`}
       >
         <option value="">{allLabel}</option>
         {options.map((o) => (
@@ -197,7 +197,7 @@ function ListboxSelect({ label, value, onChange, allLabel, options }: Props) {
         aria-activedescendant={open ? `${listId}-${active}` : undefined}
         onClick={() => (open ? setOpen(false) : openList())}
         onKeyDown={handleKeyDown}
-        className={`${CONTROL} text-left focus-visible:border-[var(--teal)] focus-visible:ring-4 focus-visible:ring-[var(--teal-ring)]`}
+        className={`${CONTROL} text-left focus-visible:border-[var(--accent)] focus-visible:ring-4 focus-visible:ring-[var(--accent-ring)]`}
       >
         {labelOf(value)}
       </button>
@@ -226,10 +226,10 @@ function ListboxSelect({ label, value, onChange, allLabel, options }: Props) {
                 onMouseEnter={() => setActive(i)}
                 onClick={() => commit(v)}
                 className={`cursor-pointer truncate rounded-lg px-3 py-2.5 text-base ${
-                  isActive ? "bg-[var(--teal-tint)]" : ""
+                  isActive ? "bg-[var(--accent-tint)]" : ""
                 } ${
                   selected
-                    ? "font-semibold text-[var(--teal)]"
+                    ? "font-semibold text-[var(--accent)]"
                     : "text-[var(--ink)]"
                 }`}
               >

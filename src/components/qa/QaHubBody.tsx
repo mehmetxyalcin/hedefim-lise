@@ -24,7 +24,7 @@ type Props = {
 
 const RESULT_LIMIT = 30;
 
-const PRIMARY = `inline-flex items-center justify-center gap-2 rounded-xl bg-[var(--teal)] px-5 py-3 font-display text-sm font-bold tracking-wide text-white transition-colors hover:bg-[var(--teal-deep)] ${FOCUS}`;
+const PRIMARY = `inline-flex items-center justify-center gap-2 rounded-xl bg-[var(--accent)] px-5 py-3 font-display text-sm font-bold tracking-wide text-white transition-colors hover:bg-[var(--accent-deep)] ${FOCUS}`;
 
 /** Aranan terimleri soruda vurgular; aralıklar kod noktası indeksidir. */
 function Highlighted({ text, terms }: { text: string; terms: string[] }) {
@@ -38,7 +38,7 @@ function Highlighted({ text, terms }: { text: string; terms: string[] }) {
     parts.push(
       <mark
         key={start}
-        className="rounded-[3px] bg-[var(--teal-tint)] px-0.5 text-[var(--ink)] [box-decoration-break:clone] shadow-[inset_0_-2px_0_var(--teal)]"
+        className="rounded-[3px] bg-[var(--accent-tint)] px-0.5 text-[var(--ink)] [box-decoration-break:clone] shadow-[inset_0_-2px_0_var(--accent)]"
       >
         {chars.slice(start, end).join("")}
       </mark>,
@@ -72,7 +72,7 @@ export function QaHubBody({ faqs, categories, children, aside }: Props) {
 
   return (
     <>
-      <div className="container mx-auto max-w-6xl px-4 pb-8 sm:px-6">
+      <div className="page-band container mx-auto max-w-6xl px-4 pb-8 sm:px-6">
         <div className="lg:w-2/3 lg:pr-4">
           <div className="mb-2.5 flex items-baseline justify-between gap-4">
             <label htmlFor="qa-ara" className={DT}>
@@ -104,7 +104,7 @@ export function QaHubBody({ faqs, categories, children, aside }: Props) {
               spellCheck={false}
               enterKeyHint="search"
               aria-describedby="qa-ara-durum"
-              className="h-14 w-full rounded-xl border border-[var(--line)] bg-[var(--doc-panel)] pr-12 pl-12 font-display text-[1.0625rem] font-semibold text-[var(--ink)] shadow-sm outline-none transition-colors placeholder:font-reading placeholder:font-normal placeholder:text-[var(--ink-faint)] focus:border-[var(--teal)] focus:ring-4 focus:ring-[var(--teal-ring)] sm:text-lg [&::-webkit-search-cancel-button]:hidden"
+              className="h-14 w-full rounded-xl border border-[var(--line)] bg-[var(--doc-panel)] pr-12 pl-12 font-display text-[1.0625rem] font-semibold text-[var(--ink)] shadow-sm outline-none transition-colors placeholder:font-reading placeholder:font-normal placeholder:text-[var(--ink-faint)] focus:border-[var(--accent)] focus:ring-4 focus:ring-[var(--accent-ring)] sm:text-lg [&::-webkit-search-cancel-button]:hidden"
             />
             {query && (
               <button

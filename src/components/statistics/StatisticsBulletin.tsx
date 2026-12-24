@@ -18,7 +18,7 @@ import { DT, FOCUS, MICRO } from "@/components/school/doc-styles";
 
 // İstatistik bülteni, anasayfanın belge dünyasında (.landing) durur. Panelin
 // kalbi bir dilim ekseni: her okul bir satır, satırda önceki yılın tabanı içi
-// boş halka, son yılınki dolu teal nokta. Sol uç en seçici okullardır. Satıra
+// boş halka, son yılınki dolu mavi nokta. Sol uç en seçici okullardır. Satıra
 // basınca okulun yıl yıl cetveli açılır. Kenardaki künyeye kendi dilimini
 // yazan öğrenci eksende vermilyon bir çizgiyle görünür.
 
@@ -39,7 +39,7 @@ const TYPE_OPTIONS: { id: TypeFilter; label: string; short?: string }[] = [
 ];
 
 const CONTROL =
-  "w-full rounded-xl border border-[var(--line)] bg-[var(--doc-ground)] py-2.5 text-base text-[var(--ink)] outline-none transition-colors placeholder:text-[var(--ink-faint)] focus:border-[var(--teal)] focus:bg-[var(--doc-panel)] focus:ring-4 focus:ring-[var(--teal-ring)]";
+  "w-full rounded-xl border border-[var(--line)] bg-[var(--doc-ground)] py-2.5 text-base text-[var(--ink)] outline-none transition-colors placeholder:text-[var(--ink-faint)] focus:border-[var(--accent)] focus:bg-[var(--doc-panel)] focus:ring-4 focus:ring-[var(--accent-ring)]";
 
 // Satır ızgarası: sıra · okul · değer; eksen ikinci satırda, okul sütunundan
 // panelin sağ kenarına uzanır ki dilimler arasındaki fark okunabilsin.
@@ -210,7 +210,7 @@ export function StatisticsBulletin({ schools, source, live }: Props) {
                       "rounded-lg px-3.5 py-2 font-display text-sm font-bold tracking-tight whitespace-nowrap transition-colors",
                       FOCUS,
                       selected
-                        ? "bg-[var(--teal)] text-white"
+                        ? "bg-[var(--accent)] text-white"
                         : "text-[var(--ink-soft)] hover:text-[var(--ink)]",
                     )}
                   >
@@ -270,7 +270,7 @@ export function StatisticsBulletin({ schools, source, live }: Props) {
             <button
               type="button"
               onClick={reset}
-              className={`mt-2 inline-flex items-center gap-1.5 rounded-md font-display text-sm font-bold text-[var(--teal)] transition-colors hover:text-[var(--teal-deep)] ${FOCUS}`}
+              className={`mt-2 inline-flex items-center gap-1.5 rounded-md font-display text-sm font-bold text-[var(--accent)] transition-colors hover:text-[var(--accent-deep)] ${FOCUS}`}
             >
               Filtreleri temizle
             </button>
@@ -309,7 +309,7 @@ export function StatisticsBulletin({ schools, source, live }: Props) {
                 <span aria-hidden className="relative h-3 w-8 shrink-0">
                   <span className="absolute top-1/2 right-1 left-1 h-[2px] -translate-y-1/2 bg-[color-mix(in_srgb,var(--ink-faint)_45%,transparent)]" />
                   <span className="absolute top-1/2 right-0 h-[9px] w-[9px] -translate-y-1/2 rounded-full border-[1.5px] border-[var(--ink-faint)] bg-[var(--doc-ground)]" />
-                  <span className="absolute top-1/2 left-0 h-[11px] w-[11px] -translate-y-1/2 rounded-full bg-[var(--teal)]" />
+                  <span className="absolute top-1/2 left-0 h-[11px] w-[11px] -translate-y-1/2 rounded-full bg-[var(--accent)]" />
                 </span>
                 <span>
                   Halka {previous}, nokta {latest} tabanı. Nokta sola kaydıysa okula
@@ -354,7 +354,7 @@ export function StatisticsBulletin({ schools, source, live }: Props) {
                       </span>
                       <span aria-hidden className="h-1.5 rounded-full bg-[color-mix(in_srgb,var(--line)_55%,transparent)]">
                         <span
-                          className="block h-full rounded-full bg-[var(--teal)]"
+                          className="block h-full rounded-full bg-[var(--accent)]"
                           style={{ width: `${(d.quota / districtMax) * 100}%` }}
                         />
                       </span>
@@ -425,7 +425,7 @@ function SchoolRow({
         <span className="min-w-0">
           <span
             className={cn(
-              "block font-display text-[15px] leading-snug font-bold transition-colors duration-300 group-hover:text-[var(--teal)]",
+              "block font-display text-[15px] leading-snug font-bold transition-colors duration-300 group-hover:text-[var(--accent)]",
               out ? "text-[var(--ink-faint)]" : "text-[var(--ink)]",
             )}
           >
@@ -473,7 +473,7 @@ function SchoolRow({
             <span
               className={cn(
                 "absolute top-1/2 h-[11px] w-[11px] -translate-x-1/2 -translate-y-1/2 rounded-full ring-2 ring-[var(--doc-panel)] transition-colors duration-300",
-                out ? "bg-[color-mix(in_srgb,var(--ink-faint)_40%,transparent)]" : "bg-[var(--teal)]",
+                out ? "bg-[color-mix(in_srgb,var(--ink-faint)_40%,transparent)]" : "bg-[var(--accent)]",
               )}
               style={{ left: pos(now) }}
             />
@@ -573,7 +573,7 @@ function YearLedger({
       </table>
       <Link
         href={`/okullar/${school.slug}`}
-        className={`mt-2 inline-flex items-center gap-1.5 rounded-md font-display text-sm font-bold text-[var(--teal)] transition-colors hover:text-[var(--teal-deep)] ${FOCUS}`}
+        className={`mt-2 inline-flex items-center gap-1.5 rounded-md font-display text-sm font-bold text-[var(--accent)] transition-colors hover:text-[var(--accent-deep)] ${FOCUS}`}
       >
         Okulun sayfası <ArrowRight aria-hidden className="h-4 w-4" />
       </Link>

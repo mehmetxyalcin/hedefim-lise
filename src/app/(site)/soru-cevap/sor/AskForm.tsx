@@ -33,9 +33,9 @@ type Field = keyof SubmissionInput;
 type Errors = Partial<Record<Field, string>>;
 type Sent = { token: string; url: string; saved: boolean };
 
-// İletişim formunun kontrol dili: kâğıt zeminli kutu, odakta teal çerçeve.
+// İletişim formunun kontrol dili: kâğıt zeminli kutu, odakta mavi çerçeve.
 const INPUT =
-  "w-full rounded-xl border bg-[var(--doc-ground)] px-4 py-2.5 text-base text-[var(--ink)] outline-none transition-colors placeholder:text-[var(--ink-faint)] focus:border-[var(--teal)] focus:bg-[var(--doc-panel)] focus:ring-4 focus:ring-[var(--teal-ring)]";
+  "w-full rounded-xl border bg-[var(--doc-ground)] px-4 py-2.5 text-base text-[var(--ink)] outline-none transition-colors placeholder:text-[var(--ink-faint)] focus:border-[var(--accent)] focus:bg-[var(--doc-panel)] focus:ring-4 focus:ring-[var(--accent-ring)]";
 const LABEL = "flex items-baseline gap-2 font-display text-sm font-bold text-[var(--ink)]";
 const ERROR = "mt-2 text-[14px] leading-snug font-semibold text-[var(--vermilion-deep)]";
 const HINT = "mt-2 text-[13px] leading-snug text-[var(--ink-faint)]";
@@ -58,7 +58,7 @@ function Counter({ id, length, max, min }: { id: string; length: number; max: nu
       id={id}
       className={cn(
         "tabular font-mono text-[13px] font-medium tracking-[0.06em]",
-        length >= max ? "text-[var(--vermilion-deep)]" : short || length === 0 ? "text-[var(--ink-faint)]" : "text-[var(--teal)]",
+        length >= max ? "text-[var(--vermilion-deep)]" : short || length === 0 ? "text-[var(--ink-faint)]" : "text-[var(--accent)]",
       )}
     >
       <span className="sr-only">Karakter sayısı: </span>
@@ -179,7 +179,7 @@ export function AskForm({ faqs, categories, initialQuestion }: Props) {
           Yanıtı aşağıdaki bağlantıdan okuyacaksın. Yanıt yazılınca o sayfada görünür.
         </p>
 
-        <div className="mt-6 rounded-xl border border-[var(--teal)] bg-[var(--teal-tint)] p-4 sm:p-5">
+        <div className="mt-6 rounded-xl border border-[var(--accent)] bg-[var(--accent-tint)] p-4 sm:p-5">
           <p className={DT}>Takip bağlantın</p>
           <p className="mt-2 font-mono text-[13px] leading-relaxed break-all text-[var(--ink)] select-all sm:text-sm">
             {sent.url}
@@ -211,7 +211,7 @@ export function AskForm({ faqs, categories, initialQuestion }: Props) {
           <button
             type="button"
             onClick={reset}
-            className={`inline-flex items-center justify-center gap-2 rounded-xl border border-[var(--line)] px-5 py-3 font-display text-sm font-bold tracking-wide text-[var(--ink)] transition-colors hover:border-[var(--teal)] hover:text-[var(--teal)] ${FOCUS}`}
+            className={`inline-flex items-center justify-center gap-2 rounded-xl border border-[var(--line)] px-5 py-3 font-display text-sm font-bold tracking-wide text-[var(--ink)] transition-colors hover:border-[var(--accent)] hover:text-[var(--accent)] ${FOCUS}`}
           >
             Yeni soru sor
           </button>
@@ -392,7 +392,7 @@ export function AskForm({ faqs, categories, initialQuestion }: Props) {
         <button
           type="submit"
           disabled={submitting}
-          className={`inline-flex shrink-0 items-center justify-center gap-2 rounded-xl bg-[var(--teal)] px-6 py-3 font-display text-sm font-bold tracking-wide text-white transition-colors hover:bg-[var(--teal-deep)] disabled:cursor-wait disabled:opacity-60 ${FOCUS}`}
+          className={`inline-flex shrink-0 items-center justify-center gap-2 rounded-xl bg-[var(--accent)] px-6 py-3 font-display text-sm font-bold tracking-wide text-white transition-colors hover:bg-[var(--accent-deep)] disabled:cursor-wait disabled:opacity-60 ${FOCUS}`}
         >
           {submitting ? (
             <>

@@ -80,7 +80,7 @@ export function MyQuestions({
           Sorduklarım
         </h2>
         {answered > 0 && (
-          <p className="tabular font-mono text-[13px] font-semibold tracking-[0.06em] text-[var(--teal)]">
+          <p className="tabular font-mono text-[13px] font-semibold tracking-[0.06em] text-[var(--accent)]">
             {answered} yanıt geldi
           </p>
         )}
@@ -103,7 +103,7 @@ export function MyQuestions({
                   prefetch={false}
                   className={`group -mx-2 min-w-0 flex-1 rounded-lg px-2 py-1.5 transition-colors hover:bg-[var(--doc-panel)] ${FOCUS}`}
                 >
-                  <span className="line-clamp-2 font-display break-words text-[15px] leading-snug font-bold text-[var(--ink)] transition-colors group-hover:text-[var(--teal)]">
+                  <span className="line-clamp-2 font-display break-words text-[15px] leading-snug font-bold text-[var(--ink)] transition-colors group-hover:text-[var(--accent)]">
                     {question}
                   </span>
                   <span className="mt-1 flex flex-wrap items-center gap-x-2.5 gap-y-0.5">
@@ -151,7 +151,7 @@ export function MyQuestions({
                     <button
                       type="button"
                       onClick={() => setConfirming(null)}
-                      className={`rounded-md font-display text-sm font-bold text-[var(--teal)] hover:text-[var(--teal-deep)] ${FOCUS}`}
+                      className={`rounded-md font-display text-sm font-bold text-[var(--accent)] hover:text-[var(--accent-deep)] ${FOCUS}`}
                     >
                       Vazgeç
                     </button>

@@ -73,7 +73,7 @@ const METRICS: Record<
 
 // Sahiplenilmiş görsel fikir: Mersin liselerinin dağılımı tek bir ölçekte.
 // Kullanıcı önce metriği seçer (elindeki sayı hangisiyse), sonra iki tutamakla
-// bir ARALIK seçer; aralıktaki okullar teal, dışındakiler soluk.
+// bir ARALIK seçer; aralıktaki okullar mavi, dışındakiler soluk.
 // "Okulları gör" o aralığı gerçek filtre olarak uygular.
 //
 // İlçe ve okul türü daraltıcıları da bu şeridin içinde: landing'de /okullar'a
@@ -265,9 +265,9 @@ export function ScoreScale({ percentiles, obpScores, latestYear }: Props) {
               aria-selected={selected}
               onClick={() => switchMetric(m)}
               disabled={count === 0}
-              className={`rounded-lg px-4 py-2.5 font-display text-sm font-bold tracking-tight transition-colors disabled:cursor-not-allowed disabled:opacity-40 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[var(--teal-ring)] ${
+              className={`rounded-lg px-4 py-2.5 font-display text-sm font-bold tracking-tight transition-colors disabled:cursor-not-allowed disabled:opacity-40 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[var(--accent-ring)] ${
                 selected
-                  ? "bg-[var(--teal)] text-white"
+                  ? "bg-[var(--accent)] text-white"
                   : "text-[var(--ink-soft)] hover:text-[var(--ink)]"
               }`}
             >
@@ -292,7 +292,7 @@ export function ScoreScale({ percentiles, obpScores, latestYear }: Props) {
         <p aria-live="polite" className="text-sm text-[var(--ink-soft)]">
           {hasData && (
             <>
-              <span className="tabular font-display text-lg font-extrabold text-[var(--teal)]">
+              <span className="tabular font-display text-lg font-extrabold text-[var(--accent)]">
                 {inRangeCount}
               </span>{" "}
               okul bu aralıkta
@@ -306,7 +306,7 @@ export function ScoreScale({ percentiles, obpScores, latestYear }: Props) {
         <div ref={trackRef} className="relative mb-3 h-[7rem] touch-none">
           {/* seçili bant */}
           <div
-            className={`absolute top-0 h-20 bg-[var(--teal-tint)] ${trackTransition}`}
+            className={`absolute top-0 h-20 bg-[var(--accent-tint)] ${trackTransition}`}
             style={{ left: `${lowLeft}%`, width: `${highLeft - lowLeft}%` }}
           />
 
@@ -321,7 +321,7 @@ export function ScoreScale({ percentiles, obpScores, latestYear }: Props) {
                   style={{
                     left: `${pctToLeft(p)}%`,
                     backgroundColor: inRange
-                      ? "var(--teal)"
+                      ? "var(--accent)"
                       : "var(--ink-faint)",
                     opacity: inRange ? 0.75 : 0.14,
                   }}
@@ -443,7 +443,7 @@ export function ScoreScale({ percentiles, obpScores, latestYear }: Props) {
                     submit();
                   }
                 }}
-                className="tabular w-full min-w-0 flex-1 rounded-xl border border-[var(--line)] bg-[var(--doc-ground)] px-3 py-3 text-base text-[var(--ink)] outline-none focus:border-[var(--teal)] focus:ring-4 focus:ring-[var(--teal-ring)] sm:w-24 sm:flex-none"
+                className="tabular w-full min-w-0 flex-1 rounded-xl border border-[var(--line)] bg-[var(--doc-ground)] px-3 py-3 text-base text-[var(--ink)] outline-none focus:border-[var(--accent)] focus:ring-4 focus:ring-[var(--accent-ring)] sm:w-24 sm:flex-none"
               />
               <span className="text-[var(--ink-faint)]">–</span>
               <input
@@ -462,7 +462,7 @@ export function ScoreScale({ percentiles, obpScores, latestYear }: Props) {
                     submit();
                   }
                 }}
-                className="tabular w-full min-w-0 flex-1 rounded-xl border border-[var(--line)] bg-[var(--doc-ground)] px-3 py-3 text-base text-[var(--ink)] outline-none focus:border-[var(--teal)] focus:ring-4 focus:ring-[var(--teal-ring)] sm:w-24 sm:flex-none"
+                className="tabular w-full min-w-0 flex-1 rounded-xl border border-[var(--line)] bg-[var(--doc-ground)] px-3 py-3 text-base text-[var(--ink)] outline-none focus:border-[var(--accent)] focus:ring-4 focus:ring-[var(--accent-ring)] sm:w-24 sm:flex-none"
               />
             </div>
           </div>
@@ -486,7 +486,7 @@ export function ScoreScale({ percentiles, obpScores, latestYear }: Props) {
             type="button"
             onClick={submit}
             aria-busy={isLeaving}
-            className="inline-flex items-center justify-center gap-2 rounded-xl bg-[var(--teal)] px-6 py-3 font-display text-sm font-bold tracking-wide text-white transition-colors hover:bg-[var(--teal-deep)] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[var(--teal-ring)] aria-busy:bg-[var(--teal-deep)] sm:ml-auto sm:shrink-0"
+            className="inline-flex items-center justify-center gap-2 rounded-xl bg-[var(--accent)] px-6 py-3 font-display text-sm font-bold tracking-wide text-white transition-colors hover:bg-[var(--accent-deep)] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[var(--accent-ring)] aria-busy:bg-[var(--accent-deep)] sm:ml-auto sm:shrink-0"
           >
             Okulları gör
             <ArrowRight className={isLeaving ? "arrow-underway h-4 w-4" : "h-4 w-4"} />

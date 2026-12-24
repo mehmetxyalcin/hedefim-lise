@@ -14,7 +14,7 @@ type Props = {
 const MICRO =
   "font-display text-[13px] font-medium tracking-[0.06em] uppercase text-[var(--ink-faint)]";
 const FOCUS =
-  "rounded-sm focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[var(--teal-ring)]";
+  "rounded-sm focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[var(--accent-ring)]";
 
 // Gizlilik ve kullanım koşulları: landing'in belge dünyasında okunacak metin.
 // Solda bölüm dizini (geniş ekranda yapışkan), sağda tek bir belge paneli;
@@ -45,7 +45,7 @@ export function LegalDocument({ title, lead, updated, sections, related }: Props
                   <li key={section.id}>
                     <a
                       href={`#${section.id}`}
-                      className={`-ml-px block border-l border-transparent py-1 pl-4 font-display text-sm leading-snug font-semibold text-[var(--ink-soft)] transition-colors hover:border-[var(--teal)] hover:text-[var(--teal)] ${FOCUS}`}
+                      className={`-ml-px block border-l border-transparent py-1 pl-4 font-display text-sm leading-snug font-semibold text-[var(--ink-soft)] transition-colors hover:border-[var(--accent)] hover:text-[var(--accent)] ${FOCUS}`}
                     >
                       {section.title}
                     </a>
@@ -79,7 +79,7 @@ export function LegalDocument({ title, lead, updated, sections, related }: Props
           Ayrıca bakın:{" "}
           <Link
             href={related.href}
-            className={`font-semibold text-[var(--teal)] underline decoration-1 underline-offset-[3px] hover:text-[var(--teal-deep)] ${FOCUS}`}
+            className={`font-semibold text-[var(--accent)] underline decoration-1 underline-offset-[3px] hover:text-[var(--accent-deep)] ${FOCUS}`}
           >
             {related.label}
           </Link>
@@ -133,7 +133,7 @@ export function DataRows({ rows }: { rows: Row[] }) {
   );
 }
 
-const LINK = `font-semibold text-[var(--teal)] underline decoration-1 underline-offset-[3px] hover:text-[var(--teal-deep)] ${FOCUS}`;
+const LINK = `font-semibold text-[var(--accent)] underline decoration-1 underline-offset-[3px] hover:text-[var(--accent-deep)] ${FOCUS}`;
 
 export function Mail() {
   return (

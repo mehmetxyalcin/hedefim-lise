@@ -21,7 +21,7 @@ export function SaveToDevice({ entry }: { entry: MyQuestion }) {
   if (list.some((item) => item.token === entry.token))
     return (
       <p className="inline-flex items-center gap-1.5 font-display text-[13px] font-medium tracking-[0.06em] text-[var(--ink-faint)]">
-        <Check aria-hidden="true" className="h-3.5 w-3.5 text-[var(--teal)]" strokeWidth={2.5} />
+        <Check aria-hidden="true" className="h-3.5 w-3.5 text-[var(--accent)]" strokeWidth={2.5} />
         Bu cihazda Sorduklarım listende
       </p>
     );
@@ -31,7 +31,7 @@ export function SaveToDevice({ entry }: { entry: MyQuestion }) {
       <button
         type="button"
         onClick={() => setFailed(!rememberQuestion(entry))}
-        className={`inline-flex items-center gap-1.5 rounded-md font-display text-sm font-bold text-[var(--teal)] transition-colors hover:text-[var(--teal-deep)] ${FOCUS}`}
+        className={`inline-flex items-center gap-1.5 rounded-md font-display text-sm font-bold text-[var(--accent)] transition-colors hover:text-[var(--accent-deep)] ${FOCUS}`}
       >
         <Plus aria-hidden="true" className="h-4 w-4" />
         Bu cihazda Sorduklarım’a ekle

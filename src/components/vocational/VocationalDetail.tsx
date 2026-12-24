@@ -31,8 +31,8 @@ const DT =
 // Künye satırı: ilk satırın üst çizgisi mürekkep, diğerleri hairline.
 const ROW = "border-t border-[var(--line)] first:border-[var(--ink)]";
 const FOCUS =
-  "focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[var(--teal-ring)]";
-const TEXT_ACTION = `inline-flex items-center gap-1.5 rounded-md font-display text-sm font-bold text-[var(--teal)] transition-colors hover:text-[var(--teal-deep)] ${FOCUS}`;
+  "focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[var(--accent-ring)]";
+const TEXT_ACTION = `inline-flex items-center gap-1.5 rounded-md font-display text-sm font-bold text-[var(--accent)] transition-colors hover:text-[var(--accent-deep)] ${FOCUS}`;
 
 function byDistrict(schools: DetailSchool[]) {
   const map = new Map<string, DetailSchool[]>();
@@ -75,7 +75,7 @@ export function VocationalDetail({
 
   return (
     <div className="landing">
-      <section className="container mx-auto max-w-6xl px-6 pt-6 pb-8 md:pt-8">
+      <section className="page-band container mx-auto max-w-6xl px-6 pt-6 pb-8 md:pt-8">
         <Link href="/alanlar" className={TEXT_ACTION}>
           <ArrowLeft className="h-4 w-4" />
           Meslek atlası
@@ -84,7 +84,7 @@ export function VocationalDetail({
           <h1 className="font-display text-[clamp(2.25rem,5vw,4rem)] leading-[1.04] font-extrabold tracking-[-0.02em] text-balance text-[var(--ink)] lg:col-span-7">
             {title}
             {sinavli && (
-              <span className="mt-2 block text-[0.5em] leading-tight text-[var(--teal)]">
+              <span className="mt-2 block text-[0.5em] leading-tight text-[var(--accent)]">
                 sınavlı program
               </span>
             )}
@@ -119,7 +119,7 @@ export function VocationalDetail({
                   Okul bilgisi eksikse{" "}
                   <Link
                     href="/iletisim"
-                    className={`rounded-sm font-semibold text-[var(--teal)] underline decoration-[var(--line)] underline-offset-4 hover:decoration-[var(--teal)] ${FOCUS}`}
+                    className={`rounded-sm font-semibold text-[var(--accent)] underline decoration-[var(--line)] underline-offset-4 hover:decoration-[var(--accent)] ${FOCUS}`}
                   >
                     bize bildirin
                   </Link>
@@ -141,7 +141,7 @@ export function VocationalDetail({
                     aria-label={district}
                     className="border-t border-[var(--line)] px-5 pb-2 sm:px-6"
                   >
-                    <h3 className="flex items-baseline gap-2 pt-4 pb-1 font-display text-[15px] font-extrabold tracking-tight text-[var(--teal)]">
+                    <h3 className="flex items-baseline gap-2 pt-4 pb-1 font-display text-[15px] font-extrabold tracking-tight text-[var(--accent)]">
                       {district}
                       <span className="tabular font-mono text-[13px] font-medium tracking-[0.06em] text-[var(--ink-faint)]">
                         {list.length} OKUL
@@ -155,7 +155,7 @@ export function VocationalDetail({
                             className={`group -mx-2 grid gap-y-1.5 rounded-lg px-2 py-3 transition-colors hover:bg-[var(--doc-ground)] sm:grid-cols-[minmax(0,1fr)_auto] sm:items-center sm:gap-x-6 ${FOCUS}`}
                           >
                             <span className="min-w-0">
-                              <span className="block font-display text-[1.0625rem] leading-snug font-bold text-[var(--ink)] transition-colors group-hover:text-[var(--teal)]">
+                              <span className="block font-display text-[1.0625rem] leading-snug font-bold text-[var(--ink)] transition-colors group-hover:text-[var(--accent)]">
                                 {school.name}
                               </span>
                               <span className="mt-0.5 block text-sm leading-snug text-[var(--ink-soft)]">
@@ -252,7 +252,7 @@ export function VocationalDetail({
               <div className="border-t border-[var(--line)] pt-6">
                 <Link
                   href={`/okullar?alan=${field.id}`}
-                  className={`inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[var(--teal)] px-6 py-3 font-display text-sm font-bold tracking-wide text-white transition-colors hover:bg-[var(--teal-deep)] ${FOCUS}`}
+                  className={`inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[var(--accent)] px-6 py-3 font-display text-sm font-bold tracking-wide text-white transition-colors hover:bg-[var(--accent-deep)] ${FOCUS}`}
                 >
                   Okul listesinde filtrele
                   <ArrowRight className="h-4 w-4" />

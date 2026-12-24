@@ -75,10 +75,10 @@ export default async function SoruCevapPage() {
 
   return (
     <div className="landing">
-      <section className="container mx-auto max-w-6xl px-4 pt-8 pb-7 sm:px-6 md:pt-10">
+      <section className="page-band container mx-auto max-w-6xl px-4 pt-8 pb-7 sm:px-6 md:pt-10">
         <div className="grid gap-5 lg:grid-cols-12 lg:items-end lg:gap-12">
           <h1 className="font-display text-[clamp(2.5rem,6vw,4.5rem)] leading-[1.02] font-extrabold tracking-[-0.02em] text-balance text-[var(--ink)] lg:col-span-7">
-            Sorunu yaz, <span className="text-[var(--teal)]">yanıtı bul.</span>
+            Sorunu yaz, <span className="text-[var(--accent)]">yanıtı bul.</span>
           </h1>
           <p className="max-w-xl text-lg leading-relaxed text-[var(--ink-soft)] md:text-xl lg:col-span-5 lg:pb-2">
             Tercih, yerleştirme ve nakil hakkında merak ettiklerinin yanıtları burada.
@@ -97,7 +97,7 @@ export default async function SoruCevapPage() {
               Sayfayı biraz sonra yenile. Acil bir sorun varsa{" "}
               <Link
                 href={QA_ASK}
-                className={`rounded-sm font-semibold text-[var(--teal)] underline decoration-[var(--line)] underline-offset-4 hover:decoration-[var(--teal)] ${FOCUS}`}
+                className={`rounded-sm font-semibold text-[var(--accent)] underline decoration-[var(--line)] underline-offset-4 hover:decoration-[var(--accent)] ${FOCUS}`}
               >
                 bize sorabilirsin
               </Link>
@@ -133,7 +133,7 @@ export default async function SoruCevapPage() {
                       className={`group grid grid-cols-[minmax(0,1fr)_auto] items-start gap-x-4 rounded-lg px-2 py-4 transition-colors hover:bg-[var(--doc-ground)] ${FOCUS}`}
                     >
                       <span className="min-w-0">
-                        <span className="block font-display text-[1.125rem] leading-snug font-bold text-[var(--ink)] transition-colors group-hover:text-[var(--teal)]">
+                        <span className="block font-display text-[1.125rem] leading-snug font-bold text-[var(--ink)] transition-colors group-hover:text-[var(--accent)]">
                           {category.title}
                         </span>
                         {category.description && (
@@ -149,7 +149,7 @@ export default async function SoruCevapPage() {
                         </span>
                         <ArrowRight
                           aria-hidden="true"
-                          className="h-4 w-4 text-[var(--ink-faint)] transition duration-200 group-hover:translate-x-0.5 group-hover:text-[var(--teal)] motion-reduce:transition-none"
+                          className="h-4 w-4 text-[var(--ink-faint)] transition duration-200 group-hover:translate-x-0.5 group-hover:text-[var(--accent)] motion-reduce:transition-none"
                         />
                       </span>
                     </Link>
@@ -194,7 +194,7 @@ function CommunityRow({ faq, category }: { faq: Faq; category?: HubCategory }) {
         href={faqHref(category.slug, faq.slug)}
         className={`group -mx-2 block rounded-lg px-2 py-3 transition-colors hover:bg-[var(--doc-panel)] ${FOCUS}`}
       >
-        <span className="line-clamp-3 font-display break-words text-[15px] leading-snug font-bold text-[var(--ink)] transition-colors group-hover:text-[var(--teal)]">
+        <span className="line-clamp-3 font-display break-words text-[15px] leading-snug font-bold text-[var(--ink)] transition-colors group-hover:text-[var(--accent)]">
           {faq.question}
         </span>
         <span className="mt-1.5 flex flex-wrap items-center gap-x-2 gap-y-1">

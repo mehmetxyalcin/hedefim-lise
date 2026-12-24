@@ -22,7 +22,7 @@ import { FOCUS, MICRO } from "./doc-styles";
 
 // Puan cetveli: okulun son yıllardaki taban puanları ve kontenjanı tek bir
 // ızgarada. Yıl sütunları bütün gruplarda aynı yerde durur; son yıl sütunu
-// teal bir bantla boydan boya işaretlidir. Yüzdelik/LGS değişince sütunlar
+// mavi bir bantla boydan boya işaretlidir. Yüzdelik/LGS değişince sütunlar
 // kaymaz, yalnız hücreler soldan sağa yerinde döner.
 
 type Props = {
@@ -191,7 +191,7 @@ function NoteButton() {
         "-my-1.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-full transition-colors lg:hidden",
         FOCUS,
         note.open
-          ? "bg-[var(--teal-tint)] text-[var(--teal)]"
+          ? "bg-[var(--accent-tint)] text-[var(--accent)]"
           : "text-[var(--ink-faint)] hover:text-[var(--ink)]",
       )}
     >
@@ -324,7 +324,7 @@ function GroupBlock({
       {/* Anahtar başlığın yanında durur; son yıl bandına taşmaz. */}
       <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
         <div className="flex items-center gap-1">
-          <h3 className="font-display text-[15px] font-extrabold tracking-tight text-[var(--teal)]">
+          <h3 className="font-display text-[15px] font-extrabold tracking-tight text-[var(--accent)]">
             {title}
             <span className={`ml-2 align-[1px] ${MICRO}`}>{via}</span>
           </h3>
@@ -348,7 +348,7 @@ function GroupBlock({
                     "rounded-lg px-3 py-1.5 font-display text-[13px] font-bold tracking-tight transition-colors",
                     FOCUS,
                     selected
-                      ? "bg-[var(--teal)] text-white"
+                      ? "bg-[var(--accent)] text-white"
                       : "text-[var(--ink-soft)] hover:text-[var(--ink)]",
                   )}
                 >
@@ -464,7 +464,7 @@ function QuotaBlock({ rows, years, max }: { rows: QuotaRow[]; years: number[]; m
   return (
     <div className="pt-4">
       <div className="flex items-center gap-1">
-        <h3 className="font-display text-[15px] font-extrabold tracking-tight text-[var(--teal)]">
+        <h3 className="font-display text-[15px] font-extrabold tracking-tight text-[var(--accent)]">
           Kaç öğrenci alıyor?
         </h3>
         <NoteButton />
@@ -515,7 +515,7 @@ function QuotaBlock({ rows, years, max }: { rows: QuotaRow[]; years: number[]; m
                       {/* Uzunluk tam öğrenci sayısıdır: bütün hücreler aynı ölçek. */}
                       <span aria-hidden className="mt-2 block h-1 rounded-full bg-[color-mix(in_srgb,var(--line)_55%,transparent)]">
                         <span
-                          className="ml-auto block h-full rounded-full bg-[var(--teal)]"
+                          className="ml-auto block h-full rounded-full bg-[var(--accent)]"
                           style={{ width: max > 0 ? `${(value / max) * 100}%` : 0 }}
                         />
                       </span>
@@ -544,7 +544,7 @@ function EmptyScores({ phone }: { phone: string | null }) {
             :{" "}
             <a
               href={`tel:${phone.replace(/\s+/g, "")}`}
-              className={`rounded-sm font-semibold whitespace-nowrap text-[var(--teal)] underline decoration-[var(--line)] underline-offset-4 hover:decoration-[var(--teal)] ${FOCUS}`}
+              className={`rounded-sm font-semibold whitespace-nowrap text-[var(--accent)] underline decoration-[var(--line)] underline-offset-4 hover:decoration-[var(--accent)] ${FOCUS}`}
             >
               {formatPhone(phone)}
             </a>

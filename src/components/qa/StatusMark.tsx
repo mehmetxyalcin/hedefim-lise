@@ -6,7 +6,7 @@ const LABEL: Record<SubmissionStatus, string> = {
   rejected: "Yanıtlanmadı",
 };
 
-// Ziyaretçi sorusunun durumu, mono etiket + küçük işaret: dolu teal nokta =
+// Ziyaretçi sorusunun durumu, mono etiket + küçük işaret: dolu mavi nokta =
 // yanıt hazır; içi boş halka = sırada; kısa çizgi = yanıtlanmadı.
 // null: anahtarla eşleşen kayıt yok.
 export function StatusMark({ status }: { status: SubmissionStatus | null }) {
@@ -19,11 +19,11 @@ export function StatusMark({ status }: { status: SubmissionStatus | null }) {
   return (
     <span
       className={`inline-flex items-center gap-1.5 font-display text-[13px] font-semibold tracking-[0.06em] ${
-        status === "answered" ? "text-[var(--teal)]" : "text-[var(--ink-soft)]"
+        status === "answered" ? "text-[var(--accent)]" : "text-[var(--ink-soft)]"
       }`}
     >
       {status === "answered" ? (
-        <span aria-hidden="true" className="h-2 w-2 rounded-full bg-[var(--teal)]" />
+        <span aria-hidden="true" className="h-2 w-2 rounded-full bg-[var(--accent)]" />
       ) : status === "new" ? (
         <span aria-hidden="true" className="h-2 w-2 rounded-full border-[1.5px] border-[var(--ink-faint)]" />
       ) : (

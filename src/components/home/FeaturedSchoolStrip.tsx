@@ -1,6 +1,5 @@
 import Link from "next/link";
 import { ArrowRight, MapPin } from "lucide-react";
-import { schoolTypeChip } from "@/lib/school-type-tone";
 
 export type FeaturedSchool = {
   name: string;
@@ -46,7 +45,7 @@ export function FeaturedSchoolStrip({ school }: { school: FeaturedSchool }) {
         <div className="flex flex-col gap-6 rounded-2xl border border-[var(--line)] bg-[var(--doc-panel)] p-6 sm:flex-row sm:items-center sm:justify-between sm:p-8">
           <div className="min-w-0 flex-1">
             <div className="mb-3 flex flex-wrap items-center gap-2">
-              <span className={`rounded-md px-2.5 py-1 font-display text-[13px] font-bold uppercase tracking-wider ${schoolTypeChip(school.type)}`}>
+              <span className="rounded-md border border-[var(--line)] px-2.5 py-1 font-display text-[13px] font-bold uppercase tracking-wider text-[var(--ink-faint)]">
                 {school.type}
               </span>
               <span className="inline-flex items-center gap-1 rounded-md border border-[var(--line)] px-2.5 py-1 font-display text-[13px] font-bold uppercase tracking-wider text-[var(--ink-faint)]">
@@ -55,7 +54,7 @@ export function FeaturedSchoolStrip({ school }: { school: FeaturedSchool }) {
               </span>
             </div>
             <Link href={`/okullar/${school.slug}`}>
-              <h2 className="font-display text-2xl font-extrabold tracking-tight text-[var(--ink)] transition-colors hover:text-[var(--teal)] sm:text-3xl">
+              <h2 className="font-display text-2xl font-extrabold tracking-tight text-[var(--ink)] transition-colors hover:text-[var(--accent)] sm:text-3xl">
                 {school.name}
               </h2>
             </Link>
@@ -70,7 +69,7 @@ export function FeaturedSchoolStrip({ school }: { school: FeaturedSchool }) {
                 <span className="font-display text-[13px] font-bold uppercase tracking-wider text-[var(--ink-faint)]">
                   {score.label}
                 </span>
-                <span className="tabular font-display text-4xl font-extrabold leading-none text-[var(--teal)]">
+                <span className="tabular font-display text-4xl font-extrabold leading-none text-[var(--accent)]">
                   {score.value}
                 </span>
                 <span className="mt-1 font-display text-[13px] text-[var(--ink-faint)]">
@@ -80,7 +79,7 @@ export function FeaturedSchoolStrip({ school }: { school: FeaturedSchool }) {
             )}
             <Link
               href={`/okullar/${school.slug}`}
-              className="inline-flex items-center justify-center gap-2 rounded-xl bg-[var(--teal)] px-5 py-3 font-display text-sm font-bold tracking-wide text-white transition-colors hover:bg-[var(--teal-deep)]"
+              className="inline-flex items-center justify-center gap-2 rounded-xl bg-[var(--accent)] px-5 py-3 font-display text-sm font-bold tracking-wide text-white transition-colors hover:bg-[var(--accent-deep)]"
             >
               Detaylı İncele
               <ArrowRight className="h-4 w-4" />

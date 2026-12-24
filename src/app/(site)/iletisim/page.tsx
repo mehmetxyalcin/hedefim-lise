@@ -9,17 +9,17 @@ export const metadata: Metadata = {
 };
 
 // İletişim, anasayfanın belge dünyasında (.landing) durur: aynı kâğıt, aynı
-// teal eylem rengi, aynı mono etiket grameri. Form tek panel; yan sütun bir
+// mavi eylem rengi, aynı mono etiket grameri. Form tek panel; yan sütun bir
 // künye gibi hairline'larla ayrılmış bilgi listesi, kart yığını değil.
 export default async function IletisimPage() {
   const { contact_email, address } = await getFooterSettings();
 
   return (
     <div className="landing">
-      <section className="container mx-auto max-w-6xl px-6 pt-8 pb-8 md:pt-10 md:pb-8">
+      <section className="page-band container mx-auto max-w-6xl px-6 pt-8 pb-8 md:pt-10 md:pb-8">
         <div className="grid gap-6 lg:grid-cols-12 lg:items-end lg:gap-12">
           <h1 className="font-display text-[clamp(2.5rem,6vw,4.5rem)] font-extrabold leading-[1.02] tracking-[-0.02em] text-balance text-[var(--ink)] lg:col-span-7">
-            Bize <span className="text-[var(--teal)]">yazın.</span>
+            Bize <span className="text-[var(--accent)]">yazın.</span>
           </h1>
           <p className="max-w-xl text-lg leading-relaxed text-[var(--ink-soft)] md:text-xl lg:col-span-5 lg:pb-2">
             Soru, öneri veya bilgi güncelleme talepleriniz için bize ulaşın.
@@ -73,7 +73,7 @@ export default async function IletisimPage() {
                   <dd className="mt-2">
                     <a
                       href={`mailto:${contact_email}`}
-                      className="font-display text-lg font-bold break-all text-[var(--ink)] underline decoration-[var(--line)] decoration-2 underline-offset-4 transition-colors hover:text-[var(--teal)] hover:decoration-[var(--teal)]"
+                      className="font-display text-lg font-bold break-all text-[var(--ink)] underline decoration-[var(--line)] decoration-2 underline-offset-4 transition-colors hover:text-[var(--accent)] hover:decoration-[var(--accent)]"
                     >
                       {contact_email}
                     </a>

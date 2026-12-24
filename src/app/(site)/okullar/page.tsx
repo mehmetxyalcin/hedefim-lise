@@ -351,12 +351,12 @@ export default async function OkullarPage({ searchParams }: Props) {
   return (
     <>
       <div className="min-h-screen bg-paper pb-24">
-        <header className="bg-brand">
+        <header className="bg-wash">
           <div className="container mx-auto max-w-7xl px-6 pt-8 pb-7 md:pt-12 md:pb-9">
-            <h1 className="text-3xl font-extrabold tracking-tight text-balance text-white md:text-[2.25rem] md:leading-tight">
+            <h1 className="text-3xl font-extrabold tracking-tight text-balance text-navy md:text-[2.25rem] md:leading-tight">
               Sana Uygun Liseleri Keşfet
             </h1>
-            <p className="mt-2 max-w-2xl text-base leading-relaxed text-brand-tint">
+            <p className="mt-2 max-w-2xl text-base leading-relaxed text-slate-600">
               İlçe, okul türü ve meslek alanlarına göre filtrele, en uygun eşleşmeleri hızla bul.
             </p>
           </div>

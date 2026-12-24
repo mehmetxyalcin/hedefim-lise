@@ -98,7 +98,7 @@ export default async function SoruCevapKategoriPage({ params }: PageProps) {
       />
       <HashOpener />
 
-      <section className="container mx-auto max-w-6xl px-4 pt-6 pb-8 sm:px-6 md:pt-8">
+      <section className="page-band container mx-auto max-w-6xl px-4 pt-6 pb-8 sm:px-6 md:pt-8">
         <nav aria-label="Konum">
           <Link href="/soru-cevap" className={TEXT_ACTION}>
             <ArrowLeft aria-hidden="true" className="h-4 w-4" />
@@ -173,7 +173,7 @@ export default async function SoruCevapKategoriPage({ params }: PageProps) {
                         )}
                         <span
                           className={cn(
-                            "font-display text-[15px] leading-snug font-bold transition-colors group-hover:text-[var(--teal)]",
+                            "font-display text-[15px] leading-snug font-bold transition-colors group-hover:text-[var(--accent)]",
                             current ? "text-[var(--ink)]" : "text-[var(--ink-soft)]",
                           )}
                         >

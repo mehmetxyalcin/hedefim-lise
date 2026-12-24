@@ -67,7 +67,7 @@ export async function Footer() {
   );
 
   return (
-    <footer className="relative overflow-hidden border-t border-white/5 bg-[#0a0f1c] pt-14 pb-28">
+    <footer className="relative overflow-hidden border-t border-white/5 bg-[#091a3b] pt-14 pb-28">
       <div className="absolute top-0 left-1/2 h-px w-full -translate-x-1/2 bg-gradient-to-r from-transparent via-brand/40 to-transparent" />
 
       {/* Mersin silüeti — arka plan katmanı: footer yüksekliğine katkı vermez.

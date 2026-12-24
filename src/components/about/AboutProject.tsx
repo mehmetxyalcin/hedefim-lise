@@ -37,19 +37,17 @@ const reasons = [
 export function AboutProject() {
   return (
     <div className="min-h-screen bg-slate-50 pb-24">
-      <div className="relative overflow-hidden bg-[#0a0f1c] pt-20 pb-32 text-white">
-        <div className="pointer-events-none absolute top-[-20%] left-[-10%] h-[50%] w-[50%] rounded-full bg-blue-600/10 blur-[120px]" />
-        <div className="pointer-events-none absolute right-[-10%] bottom-[-20%] h-[40%] w-[40%] rounded-full bg-emerald-500/10 blur-[100px]" />
+      <div className="relative overflow-hidden bg-navy pt-20 pb-32 text-white">
 
         <div className="relative z-10 container mx-auto max-w-4xl px-6 text-center">
           <h1 className="mb-6 text-4xl font-extrabold tracking-tight md:text-5xl lg:text-6xl">
             Hedefim Lise,
             <br />
-            <span className="bg-gradient-to-r from-blue-400 to-cyan-300 bg-clip-text text-transparent">
+            <span className="text-sun">
               Yolum Bilinçli Tercih
             </span>
           </h1>
-          <p className="mx-auto max-w-2xl text-lg leading-relaxed text-slate-400 md:text-xl">
+          <p className="mx-auto max-w-2xl text-lg leading-relaxed text-brand-tint md:text-xl">
             Mersin il genelindeki ortaokul öğrencilerinin, kendi ilgi ve
             yeteneklerine en uygun liseyi seçerek eğitim hayatlarına güçlü bir
             yön vermelerini hedefleyen rehberlik platformu.
@@ -62,8 +60,8 @@ export function AboutProject() {
           <div className="space-y-8 lg:col-span-8">
             <div className="rounded-3xl border border-slate-100 bg-white p-8 shadow-sm md:p-10">
               <h2 className="mb-6 flex items-center gap-3 text-2xl font-bold tracking-tight text-slate-900">
-                <div className="rounded-xl bg-blue-50 p-2">
-                  <Target className="h-6 w-6 text-blue-600" />
+                <div className="rounded-xl bg-brand-tint p-2">
+                  <Target className="h-6 w-6 text-brand" />
                 </div>
                 Projenin Amacı
               </h2>
@@ -86,7 +84,7 @@ export function AboutProject() {
                     className="flex items-start gap-3 rounded-2xl border border-slate-100 bg-slate-50 p-5"
                   >
                     <div className="mt-1 shrink-0">
-                      <CheckCircle2 className="h-5 w-5 text-blue-500" />
+                      <CheckCircle2 className="h-5 w-5 text-brand" />
                     </div>
                     <p className="text-sm font-medium text-slate-700">{item}</p>
                   </div>
@@ -96,8 +94,8 @@ export function AboutProject() {
 
             <div className="rounded-3xl border border-slate-100 bg-white p-8 shadow-sm md:p-10">
               <h2 className="mb-6 flex items-center gap-3 text-2xl font-bold tracking-tight text-slate-900">
-                <div className="rounded-xl bg-orange-50 p-2">
-                  <Lightbulb className="h-6 w-6 text-orange-600" />
+                <div className="rounded-xl bg-sun/25 p-2">
+                  <Lightbulb className="h-6 w-6 text-sun-ink" />
                 </div>
                 Neden Bu Projeye İhtiyaç Duyuldu?
               </h2>
@@ -115,7 +113,7 @@ export function AboutProject() {
                     key={item.title}
                     className="group flex items-start gap-4 rounded-2xl border border-transparent p-4 transition-colors hover:border-slate-100 hover:bg-slate-50"
                   >
-                    <div className="shrink-0 rounded-lg border border-slate-200 bg-white p-2 text-slate-400 transition-all group-hover:border-orange-200 group-hover:text-orange-500">
+                    <div className="shrink-0 rounded-lg border border-slate-200 bg-white p-2 text-slate-400 transition-all group-hover:border-brand/30 group-hover:text-brand">
                       <span className="flex h-5 w-5 items-center justify-center text-sm font-bold">
                         0{index + 1}
                       </span>
@@ -137,8 +135,8 @@ export function AboutProject() {
           <div className="space-y-8 lg:col-span-4">
             <div className="rounded-3xl border border-slate-100 bg-white p-8 shadow-sm">
               <h3 className="mb-6 flex items-center gap-3 text-xl font-bold tracking-tight text-slate-900">
-                <div className="rounded-xl bg-emerald-50 p-2">
-                  <Users className="h-5 w-5 text-emerald-600" />
+                <div className="rounded-xl bg-brand-tint p-2">
+                  <Users className="h-5 w-5 text-brand" />
                 </div>
                 Hedef Kitle
               </h3>
@@ -148,14 +146,14 @@ export function AboutProject() {
                   <h4 className="mb-3 text-[13px] font-bold uppercase tracking-wider text-slate-600">
                     Doğrudan Hedef Kitle
                   </h4>
-                  <div className="space-y-3 rounded-2xl border border-emerald-100 bg-emerald-50/50 p-4">
+                  <div className="space-y-3 rounded-2xl border border-brand/15 bg-brand-tint/50 p-4">
                     {["7. ve 8. Sınıf Öğrencileri", "Öğrenci Velileri"].map(
                       (item) => (
                         <div
                           key={item}
                           className="flex items-center gap-2 text-sm font-medium text-slate-700"
                         >
-                          <CheckCircle2 className="h-4 w-4 text-emerald-500" />
+                          <CheckCircle2 className="h-4 w-4 text-brand" />
                           {item}
                         </div>
                       ),
@@ -188,8 +186,8 @@ export function AboutProject() {
 
             <div className="rounded-3xl border border-slate-100 bg-white p-8 shadow-sm">
               <h3 className="mb-6 flex items-center gap-3 text-xl font-bold tracking-tight text-slate-900">
-                <div className="rounded-xl bg-blue-50 p-2">
-                  <Network className="h-5 w-5 text-blue-600" />
+                <div className="rounded-xl bg-brand-tint p-2">
+                  <Network className="h-5 w-5 text-brand" />
                 </div>
                 Yararlanılan Kaynaklar
               </h3>
@@ -201,7 +199,7 @@ export function AboutProject() {
 
               <div className="space-y-4">
                 <div className="flex items-start gap-3 rounded-xl border border-slate-100 bg-slate-50 p-3">
-                  <Landmark className="mt-0.5 h-5 w-5 shrink-0 text-blue-500" />
+                  <Landmark className="mt-0.5 h-5 w-5 shrink-0 text-brand" />
                   <div>
                     <div className="text-sm font-bold text-slate-900">
                       İl ve İlçe Millî Eğitim Müdürlükleri
@@ -213,7 +211,7 @@ export function AboutProject() {
                   </div>
                 </div>
                 <div className="flex items-start gap-3 rounded-xl border border-slate-100 bg-slate-50 p-3">
-                  <BookOpen className="mt-0.5 h-5 w-5 shrink-0 text-blue-500" />
+                  <BookOpen className="mt-0.5 h-5 w-5 shrink-0 text-brand" />
                   <div>
                     <div className="text-sm font-bold text-slate-900">
                       Rehberlik ve Araştırma Merkezleri
@@ -233,8 +231,8 @@ export function AboutProject() {
 
             <div className="rounded-3xl border border-slate-100 bg-white p-8 shadow-sm">
               <h3 className="mb-4 flex items-center gap-3 text-xl font-bold tracking-tight text-slate-900">
-                <div className="rounded-xl bg-blue-50 p-2">
-                  <Scale className="h-5 w-5 text-blue-600" />
+                <div className="rounded-xl bg-brand-tint p-2">
+                  <Scale className="h-5 w-5 text-brand" />
                 </div>
                 Gelir ve Bağımsızlık
               </h3>
@@ -244,7 +242,7 @@ export function AboutProject() {
                 &quot;Tanıtım&quot; etiketiyle{" "}
                 <Link
                   href="/ozel-okullar"
-                  className="font-semibold text-blue-600 underline-offset-4 hover:underline"
+                  className="font-semibold text-brand underline-offset-4 hover:underline"
                 >
                   Özel okullar
                 </Link>{" "}
@@ -255,8 +253,8 @@ export function AboutProject() {
 
             <div className="rounded-3xl border border-slate-100 bg-white p-8 shadow-sm">
               <h3 className="mb-6 flex items-center gap-3 text-xl font-bold tracking-tight text-slate-900">
-                <div className="rounded-xl bg-blue-50 p-2">
-                  <Users className="h-5 w-5 text-blue-600" />
+                <div className="rounded-xl bg-brand-tint p-2">
+                  <Users className="h-5 w-5 text-brand" />
                 </div>
                 Proje Ekibi
               </h3>
@@ -268,8 +266,8 @@ export function AboutProject() {
                   "Recep Bağlı",
                 ].map((name) => (
                   <div key={name} className="flex items-center gap-3">
-                    <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-blue-50 ring-1 ring-blue-100">
-                      <span className="text-[13px] font-bold text-blue-600">
+                    <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-brand-tint ring-1 ring-brand/15">
+                      <span className="text-[13px] font-bold text-brand">
                         {name.charAt(0)}
                       </span>
                     </div>

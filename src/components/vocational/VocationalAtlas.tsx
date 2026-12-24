@@ -35,11 +35,11 @@ const SORTS: { id: Sort; label: string }[] = [
 ];
 
 const INPUT_CLASS =
-  "w-full rounded-xl border border-[var(--line)] bg-[var(--doc-ground)] py-2.5 pr-10 pl-10 text-base text-[var(--ink)] outline-none transition-colors placeholder:text-[var(--ink-faint)] focus:border-[var(--teal)] focus:bg-[var(--doc-panel)] focus:ring-4 focus:ring-[var(--teal-ring)] [&::-webkit-search-cancel-button]:hidden";
+  "w-full rounded-xl border border-[var(--line)] bg-[var(--doc-ground)] py-2.5 pr-10 pl-10 text-base text-[var(--ink)] outline-none transition-colors placeholder:text-[var(--ink-faint)] focus:border-[var(--accent)] focus:bg-[var(--doc-panel)] focus:ring-4 focus:ring-[var(--accent-ring)] [&::-webkit-search-cancel-button]:hidden";
 const MICRO =
   "font-display text-[13px] font-medium uppercase tracking-[0.06em] text-[var(--ink-faint)]";
 const FOCUS =
-  "focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[var(--teal-ring)]";
+  "focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[var(--accent-ring)]";
 // Satır ızgarası: alan · sayı · ok. Başlık satırı aynı ızgarayı kullanır.
 // Telefonda sayı, birden çok satıra kırılan başlığın ilk satırına hizalanır.
 const ROW_GRID =
@@ -170,7 +170,7 @@ export function VocationalAtlas({ atlas }: { atlas: Atlas }) {
                   onClick={() => changeSort(option.id)}
                   className={`rounded-lg px-4 py-2 font-display text-sm font-bold tracking-tight transition-colors ${FOCUS} ${
                     selected
-                      ? "bg-[var(--teal)] text-white"
+                      ? "bg-[var(--accent)] text-white"
                       : "text-[var(--ink-soft)] hover:text-[var(--ink)]"
                   }`}
                 >
@@ -218,7 +218,7 @@ export function VocationalAtlas({ atlas }: { atlas: Atlas }) {
             <button
               type="button"
               onClick={() => setQuery("")}
-              className={`mt-5 inline-flex items-center gap-1.5 rounded-md font-display text-sm font-bold text-[var(--teal)] transition-colors hover:text-[var(--teal-deep)] ${FOCUS}`}
+              className={`mt-5 inline-flex items-center gap-1.5 rounded-md font-display text-sm font-bold text-[var(--accent)] transition-colors hover:text-[var(--accent-deep)] ${FOCUS}`}
             >
               Tüm alanları göster
               <ArrowRight className="h-4 w-4" />
@@ -234,7 +234,7 @@ export function VocationalAtlas({ atlas }: { atlas: Atlas }) {
             >
               <h3
                 id={`${letterId(letter)}-baslik`}
-                className="pt-3 font-display text-2xl leading-none font-extrabold text-[var(--teal)] sm:pt-3.5 sm:text-[1.75rem]"
+                className="pt-3 font-display text-2xl leading-none font-extrabold text-[var(--accent)] sm:pt-3.5 sm:text-[1.75rem]"
               >
                 {letter}
               </h3>
@@ -268,7 +268,7 @@ export function VocationalAtlas({ atlas }: { atlas: Atlas }) {
                     {index > 0 && ", "}
                     <Link
                       href={`/alanlar/${program.slug}`}
-                      className={`rounded-sm underline decoration-[var(--line)] underline-offset-4 transition-colors hover:text-[var(--teal)] hover:decoration-[var(--teal)] ${FOCUS}`}
+                      className={`rounded-sm underline decoration-[var(--line)] underline-offset-4 transition-colors hover:text-[var(--accent)] hover:decoration-[var(--accent)] ${FOCUS}`}
                     >
                       {program.title}
                     </Link>
@@ -347,7 +347,7 @@ function EntryRow({
     <Tag style={style} className="atlas-row min-w-0 py-1">
       <ProgramLink program={entry}>
         <span className="min-w-0">
-          <span className="block font-display text-[1.0625rem] leading-snug font-bold text-[var(--ink)] transition-colors group-hover:text-[var(--teal)]">
+          <span className="block font-display text-[1.0625rem] leading-snug font-bold text-[var(--ink)] transition-colors group-hover:text-[var(--accent)]">
             {entry.title}
           </span>
           {entry.branches.length > 0 && (
@@ -365,7 +365,7 @@ function EntryRow({
               aria-hidden
               className="mb-1.5 ml-1 h-2.5 w-2.5 shrink-0 border-b border-l border-[var(--ink-faint)]"
             />
-            <span className="font-display text-[13px] font-medium uppercase tracking-[0.06em] text-[var(--ink-soft)] transition-colors group-hover:text-[var(--teal)]">
+            <span className="font-display text-[13px] font-medium uppercase tracking-[0.06em] text-[var(--ink-soft)] transition-colors group-hover:text-[var(--accent)]">
               Sınavlı program
             </span>
           </span>
@@ -412,7 +412,7 @@ function ProgramLink({
       </span>
       <ArrowRight
         aria-hidden
-        className="hidden h-4 w-4 -translate-x-1 text-[var(--teal)] opacity-0 transition-[opacity,transform] duration-200 group-hover:translate-x-0 group-hover:opacity-100 group-focus-visible:translate-x-0 group-focus-visible:opacity-100 sm:block"
+        className="hidden h-4 w-4 -translate-x-1 text-[var(--accent)] opacity-0 transition-[opacity,transform] duration-200 group-hover:translate-x-0 group-hover:opacity-100 group-focus-visible:translate-x-0 group-focus-visible:opacity-100 sm:block"
       />
     </Link>
   );
@@ -439,7 +439,7 @@ function LetterIndex({
             <li key={letter} className="shrink-0">
               <a
                 href={`#${letterId(letter)}`}
-                className={`flex h-9 min-w-9 items-center justify-center rounded-lg font-display text-sm font-bold text-[var(--ink)] transition-colors hover:bg-[var(--teal-tint)] hover:text-[var(--teal)] ${FOCUS}`}
+                className={`flex h-9 min-w-9 items-center justify-center rounded-lg font-display text-sm font-bold text-[var(--ink)] transition-colors hover:bg-[var(--accent-tint)] hover:text-[var(--accent)] ${FOCUS}`}
               >
                 {letter}
               </a>

@@ -111,7 +111,7 @@ export default function TercihlerimPage() {
             </p>
             <Link
               href="/okullar"
-              className="mt-6 inline-flex items-center gap-2 rounded-xl bg-blue-600 px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-blue-700"
+              className="mt-6 inline-flex items-center gap-2 rounded-xl bg-brand px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-brand-deep"
             >
               Okullara Göz At
             </Link>
@@ -126,7 +126,7 @@ export default function TercihlerimPage() {
                 className="favorite-card flex items-start gap-3 sm:gap-4 rounded-2xl border border-slate-100 bg-white p-4 shadow-sm"
               >
                 {/* Sıra numarası */}
-                <div className="order-number mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-blue-600 text-base sm:h-10 sm:w-10 sm:text-lg font-bold text-white">
+                <div className="order-number mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-brand text-base sm:h-10 sm:w-10 sm:text-lg font-bold text-white">
                   {index + 1}
                 </div>
 
@@ -139,7 +139,7 @@ export default function TercihlerimPage() {
                   ) : (
                     <Link
                       href={`/okullar/${school.slug}`}
-                      className="block text-base leading-snug font-semibold text-balance break-words text-slate-900 transition-colors hover:text-blue-600"
+                      className="block text-base leading-snug font-semibold text-balance break-words text-slate-900 transition-colors hover:text-brand"
                     >
                       {school.name}
                     </Link>
@@ -177,7 +177,7 @@ export default function TercihlerimPage() {
 
                           {score.percentile != null &&
                             score.percentile > 0 && (
-                              <span className="score-badge rounded-full bg-blue-50 px-2 py-0.5 text-[13px] font-medium text-blue-600">
+                              <span className="score-badge rounded-full bg-brand-tint px-2 py-0.5 text-[13px] font-medium text-brand">
                                 %{score.percentile.toFixed(2)} Yüzdelik
                               </span>
                             )}

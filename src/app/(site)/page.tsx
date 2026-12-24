@@ -7,7 +7,7 @@ import {
 import { Hero } from "@/components/home/Hero";
 import { PrivateSchoolStrip } from "@/components/private-schools/PrivateSchoolStrip";
 import { createStaticClient } from "@/lib/supabase/static";
-import { countByFamily, type TypeCount } from "@/lib/school-type-tone";
+import { countByFamily, type TypeCount } from "@/lib/school-type-family";
 import { valuesBySchool } from "@/lib/school-scores";
 import { buildHomeJsonLd } from "@/lib/agent-docs";
 import { getFooterSettings, getSiteSettings } from "@/lib/site-settings";

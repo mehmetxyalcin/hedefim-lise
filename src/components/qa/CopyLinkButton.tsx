@@ -9,15 +9,15 @@ type Props = {
   /** Site içi yol (ör. /soru-cevap/tercih-islemleri#kac-okul). */
   path: string;
   label?: string;
-  /** text: teal metin eylemi; primary: dolu teal düğme (takip bağlantısı). */
+  /** text: mavi metin eylemi; primary: dolu mavi düğme (takip bağlantısı). */
   variant?: "text" | "primary";
   className?: string;
 };
 
 const VARIANT = {
-  text: "gap-1.5 rounded-md font-display text-sm font-bold text-[var(--teal)] transition-colors hover:text-[var(--teal-deep)]",
+  text: "gap-1.5 rounded-md font-display text-sm font-bold text-[var(--accent)] transition-colors hover:text-[var(--accent-deep)]",
   primary:
-    "justify-center gap-2 rounded-xl bg-[var(--teal)] px-5 py-3 font-display text-sm font-bold tracking-wide text-white transition-colors hover:bg-[var(--teal-deep)]",
+    "justify-center gap-2 rounded-xl bg-[var(--accent)] px-5 py-3 font-display text-sm font-bold tracking-wide text-white transition-colors hover:bg-[var(--accent-deep)]",
 };
 
 // Tam adresi tıklama anında kurar: sunucuda alan adı bilinmez, tarayıcıdaki

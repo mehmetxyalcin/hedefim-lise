@@ -36,7 +36,7 @@ export default async function SoruTakipPage({ params }: PageProps) {
 
   return (
     <div className="landing">
-      <section className="container mx-auto max-w-6xl px-4 pt-6 pb-8 sm:px-6 md:pt-8">
+      <section className="page-band container mx-auto max-w-6xl px-4 pt-6 pb-8 sm:px-6 md:pt-8">
         <nav aria-label="Konum">
           <Link href={QA_HOME} className={TEXT_ACTION}>
             <ArrowLeft aria-hidden="true" className="h-4 w-4" />
@@ -56,7 +56,7 @@ export default async function SoruTakipPage({ params }: PageProps) {
           </>
         ) : (
           <h1 className="mt-2 font-display text-[clamp(2rem,5vw,3.5rem)] leading-[1.04] font-extrabold tracking-[-0.02em] text-balance text-[var(--ink)]">
-            Bu bağlantıyla bir soru <span className="text-[var(--teal)]">bulamadık.</span>
+            Bu bağlantıyla bir soru <span className="text-[var(--accent)]">bulamadık.</span>
           </h1>
         )}
       </section>
@@ -153,7 +153,7 @@ function Found({ status }: { status: QuestionStatus }) {
               Sorunu farklı anlatmak istersen{" "}
               <Link
                 href={QA_ASK}
-                className={`rounded-sm font-semibold text-[var(--teal)] underline decoration-[var(--line)] underline-offset-4 hover:decoration-[var(--teal)] ${FOCUS}`}
+                className={`rounded-sm font-semibold text-[var(--accent)] underline decoration-[var(--line)] underline-offset-4 hover:decoration-[var(--accent)] ${FOCUS}`}
               >
                 yeniden sorabilirsin
               </Link>
@@ -188,7 +188,7 @@ function Found({ status }: { status: QuestionStatus }) {
 function NoteBox({ note }: { note: string }) {
   return (
     <aside aria-label="Not" className="mt-6 max-w-[68ch] rounded-xl border border-[var(--line)] bg-[var(--doc-ground)] px-4 py-3.5">
-      <p className="font-display text-[13px] font-semibold tracking-[0.06em] text-[var(--teal)] uppercase">Not</p>
+      <p className="font-display text-[13px] font-semibold tracking-[0.06em] text-[var(--accent)] uppercase">Not</p>
       <p className="mt-1.5 text-[1rem] leading-relaxed whitespace-pre-line text-[var(--ink-soft)]">{note}</p>
     </aside>
   );
@@ -202,14 +202,14 @@ function Missing() {
       </h2>
       <ul className="mt-4 space-y-3 text-[1.0625rem] leading-[1.65] text-[var(--ink-soft)]">
         <li className="flex gap-3">
-          <span aria-hidden="true" className="mt-[0.62em] h-1.5 w-1.5 shrink-0 rounded-[1px] bg-[var(--teal)]" />
+          <span aria-hidden="true" className="mt-[0.62em] h-1.5 w-1.5 shrink-0 rounded-[1px] bg-[var(--accent)]" />
           <span>
             Bağlantı eksik kopyalanmış olabilir. Adresin sonundaki uzun kodun tamamı
             gerekiyor; bir harfi bile eksikse soru bulunamaz.
           </span>
         </li>
         <li className="flex gap-3">
-          <span aria-hidden="true" className="mt-[0.62em] h-1.5 w-1.5 shrink-0 rounded-[1px] bg-[var(--teal)]" />
+          <span aria-hidden="true" className="mt-[0.62em] h-1.5 w-1.5 shrink-0 rounded-[1px] bg-[var(--accent)]" />
           <span>
             Soruyu bu cihazdan sorduysan soru-cevap sayfasındaki{" "}
             <strong className="font-semibold text-[var(--ink)]">Sorduklarım</strong>{" "}

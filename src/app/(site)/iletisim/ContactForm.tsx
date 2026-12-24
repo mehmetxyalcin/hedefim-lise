@@ -27,9 +27,9 @@ type SchoolResult = {
 };
 
 // Anasayfa belge dünyasının (.landing) kontrol dili: kâğıt zeminli kutu,
-// odakta teal çerçeve + halka. ScoreScale ve FilterSelect ile aynı ölçüler.
+// odakta mavi çerçeve + halka. ScoreScale ve FilterSelect ile aynı ölçüler.
 const INPUT_CLASS =
-  "w-full rounded-xl border border-[var(--line)] bg-[var(--doc-ground)] px-4 py-2.5 text-base text-[var(--ink)] outline-none transition-colors placeholder:text-[var(--ink-faint)] focus:border-[var(--teal)] focus:bg-[var(--doc-panel)] focus:ring-4 focus:ring-[var(--teal-ring)]";
+  "w-full rounded-xl border border-[var(--line)] bg-[var(--doc-ground)] px-4 py-2.5 text-base text-[var(--ink)] outline-none transition-colors placeholder:text-[var(--ink-faint)] focus:border-[var(--accent)] focus:bg-[var(--doc-panel)] focus:ring-4 focus:ring-[var(--accent-ring)]";
 const LABEL_CLASS =
   "mb-2 flex items-baseline gap-2 font-display text-sm font-bold text-[var(--ink)]";
 const OPTIONAL = (
@@ -38,7 +38,7 @@ const OPTIONAL = (
   </span>
 );
 const TEXT_ACTION =
-  "inline-flex items-center gap-1.5 rounded-md font-display text-sm font-bold text-[var(--teal)] transition-colors hover:text-[var(--teal-deep)] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[var(--teal-ring)]";
+  "inline-flex items-center gap-1.5 rounded-md font-display text-sm font-bold text-[var(--accent)] transition-colors hover:text-[var(--accent-deep)] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[var(--accent-ring)]";
 const MIN_MESSAGE = 20;
 // Sunucu 3 sn altını bot sayar; hızlı ama gerçek ziyaretçi için kısa bekleme.
 const MIN_FILL_MS = 3200;
@@ -186,8 +186,8 @@ export default function ContactForm() {
   if (success) {
     return (
       <div role="status" className="border-t border-[var(--line)] pt-8">
-        <span className="flex h-12 w-12 items-center justify-center rounded-full bg-[var(--teal-tint)]">
-          <Check className="h-6 w-6 text-[var(--teal)]" strokeWidth={2.5} />
+        <span className="flex h-12 w-12 items-center justify-center rounded-full bg-[var(--accent-tint)]">
+          <Check className="h-6 w-6 text-[var(--accent)]" strokeWidth={2.5} />
         </span>
         <h3 className="mt-5 font-display text-2xl font-extrabold tracking-tight text-[var(--ink)]">
           Mesajınız bize ulaştı.
@@ -198,7 +198,7 @@ export default function ContactForm() {
         <button
           type="button"
           onClick={resetForm}
-          className="mt-8 inline-flex items-center justify-center gap-2 rounded-xl border border-[var(--line)] px-5 py-3 font-display text-sm font-bold tracking-wide text-[var(--ink)] transition-colors hover:border-[var(--teal)] hover:text-[var(--teal)] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[var(--teal-ring)]"
+          className="mt-8 inline-flex items-center justify-center gap-2 rounded-xl border border-[var(--line)] px-5 py-3 font-display text-sm font-bold tracking-wide text-[var(--ink)] transition-colors hover:border-[var(--accent)] hover:text-[var(--accent)] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[var(--accent-ring)]"
         >
           Yeni mesaj gönder
         </button>
@@ -235,7 +235,7 @@ export default function ContactForm() {
                 onChange={() => chooseSubject(s)}
                 className="peer sr-only"
               />
-              <span className="inline-flex items-center rounded-lg border border-[var(--line)] bg-[var(--doc-ground)] px-3.5 py-2 font-display text-sm font-semibold text-[var(--ink-soft)] transition-colors peer-checked:border-[var(--teal)] peer-checked:bg-[var(--teal)] peer-checked:text-white peer-focus-visible:ring-4 peer-focus-visible:ring-[var(--teal-ring)] hover:border-[var(--ink-faint)] hover:text-[var(--ink)] peer-checked:hover:text-white">
+              <span className="inline-flex items-center rounded-lg border border-[var(--line)] bg-[var(--doc-ground)] px-3.5 py-2 font-display text-sm font-semibold text-[var(--ink-soft)] transition-colors peer-checked:border-[var(--accent)] peer-checked:bg-[var(--accent)] peer-checked:text-white peer-focus-visible:ring-4 peer-focus-visible:ring-[var(--accent-ring)] hover:border-[var(--ink-faint)] hover:text-[var(--ink)] peer-checked:hover:text-white">
                 {s}
               </span>
             </label>
@@ -251,7 +251,7 @@ export default function ContactForm() {
           </label>
 
           {selectedSchool ? (
-            <div className="flex items-center justify-between gap-4 rounded-xl border border-[var(--teal)] bg-[var(--teal-tint)] px-4 py-3">
+            <div className="flex items-center justify-between gap-4 rounded-xl border border-[var(--accent)] bg-[var(--accent-tint)] px-4 py-3">
               <span className="min-w-0 font-display text-base font-bold text-[var(--ink)]">
                 {selectedSchool.name}
                 <span className="ml-2 font-display text-[13px] font-medium uppercase tracking-[0.06em] text-[var(--ink-soft)]">
@@ -339,7 +339,7 @@ export default function ContactForm() {
                       setSchoolNotInList(true);
                       setSchoolDropdownOpen(false);
                     }}
-                    className={`flex w-full items-center justify-between rounded-lg px-3 py-2.5 text-left font-display text-sm font-bold text-[var(--teal)] transition-colors hover:bg-[var(--teal-tint)] focus-visible:bg-[var(--teal-tint)] focus-visible:outline-none ${
+                    className={`flex w-full items-center justify-between rounded-lg px-3 py-2.5 text-left font-display text-sm font-bold text-[var(--accent)] transition-colors hover:bg-[var(--accent-tint)] focus-visible:bg-[var(--accent-tint)] focus-visible:outline-none ${
                       visibleSchoolResults.length > 0 ? "mt-1 border-t border-[var(--line)] pt-3" : ""
                     }`}
                   >
@@ -418,7 +418,7 @@ export default function ContactForm() {
           <span
             aria-live="polite"
             className={`tabular mb-2 font-mono text-[13px] font-medium tracking-[0.08em] ${
-              messageLength < MIN_MESSAGE ? "text-[var(--ink-faint)]" : "text-[var(--teal)]"
+              messageLength < MIN_MESSAGE ? "text-[var(--ink-faint)]" : "text-[var(--accent)]"
             }`}
           >
             {messageLength < MIN_MESSAGE
@@ -450,7 +450,7 @@ export default function ContactForm() {
           yapmak için kullanır, en geç 1 yıl içinde sileriz. Ayrıntılar:{" "}
           <Link
             href="/gizlilik"
-            className="font-semibold text-[var(--teal)] underline decoration-1 underline-offset-[3px] hover:text-[var(--teal-deep)] focus-visible:rounded-sm focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[var(--teal-ring)]"
+            className="font-semibold text-[var(--accent)] underline decoration-1 underline-offset-[3px] hover:text-[var(--accent-deep)] focus-visible:rounded-sm focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[var(--accent-ring)]"
           >
             Gizlilik ve kişisel veriler
           </Link>
@@ -458,7 +458,7 @@ export default function ContactForm() {
         <button
           type="submit"
           disabled={!isFormValid() || submitting}
-          className="inline-flex shrink-0 items-center justify-center gap-2 rounded-xl bg-[var(--teal)] px-6 py-3 font-display text-sm font-bold tracking-wide text-white transition-colors hover:bg-[var(--teal-deep)] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[var(--teal-ring)] disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:bg-[var(--teal)]"
+          className="inline-flex shrink-0 items-center justify-center gap-2 rounded-xl bg-[var(--accent)] px-6 py-3 font-display text-sm font-bold tracking-wide text-white transition-colors hover:bg-[var(--accent-deep)] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[var(--accent-ring)] disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:bg-[var(--accent)]"
         >
           {submitting ? (
             <>

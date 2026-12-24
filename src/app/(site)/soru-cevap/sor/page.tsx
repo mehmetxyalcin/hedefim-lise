@@ -48,7 +48,7 @@ export default async function SoruSorPage({ searchParams }: PageProps) {
 
   return (
     <div className="landing">
-      <section className="container mx-auto max-w-6xl px-4 pt-6 pb-8 sm:px-6 md:pt-8">
+      <section className="page-band container mx-auto max-w-6xl px-4 pt-6 pb-8 sm:px-6 md:pt-8">
         <nav aria-label="Konum">
           <Link href="/soru-cevap" className={TEXT_ACTION}>
             <ArrowLeft aria-hidden="true" className="h-4 w-4" />
@@ -57,7 +57,7 @@ export default async function SoruSorPage({ searchParams }: PageProps) {
         </nav>
         <div className="mt-5 grid gap-5 lg:grid-cols-12 lg:items-end lg:gap-12">
           <h1 className="font-display text-[clamp(2.5rem,6vw,4.5rem)] leading-[1.02] font-extrabold tracking-[-0.02em] text-balance text-[var(--ink)] lg:col-span-7">
-            Sorunu <span className="text-[var(--teal)]">bize sor.</span>
+            Sorunu <span className="text-[var(--accent)]">bize sor.</span>
           </h1>
           <p className="max-w-xl text-lg leading-relaxed text-[var(--ink-soft)] md:text-xl lg:col-span-5 lg:pb-2">
             Aklına takılanı yaz; yanıtı sana özel bir bağlantıdan okursun. Üyelik,
@@ -96,7 +96,7 @@ export default async function SoruSorPage({ searchParams }: PageProps) {
                   <li key={step.title} className="grid grid-cols-[1.75rem_minmax(0,1fr)] gap-x-2">
                     <span
                       aria-hidden="true"
-                      className="tabular font-display text-2xl leading-none font-extrabold text-[var(--teal)]"
+                      className="tabular font-display text-2xl leading-none font-extrabold text-[var(--accent)]"
                     >
                       {i + 1}
                     </span>
@@ -117,16 +117,16 @@ export default async function SoruSorPage({ searchParams }: PageProps) {
               <h2 className={DT}>Bilmen gerekenler</h2>
               <ul className="mt-3 space-y-2.5 text-[15px] leading-relaxed text-[var(--ink-soft)]">
                 <li className="flex gap-2.5">
-                  <span aria-hidden="true" className="mt-[0.6em] h-1.5 w-1.5 shrink-0 rounded-[1px] bg-[var(--teal)]" />
+                  <span aria-hidden="true" className="mt-[0.6em] h-1.5 w-1.5 shrink-0 rounded-[1px] bg-[var(--accent)]" />
                   Soruları rehber öğretmen ve psikolojik danışmanlar yanıtlıyor.
                 </li>
                 <li className="flex gap-2.5">
-                  <span aria-hidden="true" className="mt-[0.6em] h-1.5 w-1.5 shrink-0 rounded-[1px] bg-[var(--teal)]" />
+                  <span aria-hidden="true" className="mt-[0.6em] h-1.5 w-1.5 shrink-0 rounded-[1px] bg-[var(--accent)]" />
                   Senin adına resmî bir karar veremeyiz. Kesin bilgi için okulundaki rehber
                   öğretmene ya da ilçe millî eğitim müdürlüğüne danış.
                 </li>
                 <li className="flex gap-2.5">
-                  <span aria-hidden="true" className="mt-[0.6em] h-1.5 w-1.5 shrink-0 rounded-[1px] bg-[var(--teal)]" />
+                  <span aria-hidden="true" className="mt-[0.6em] h-1.5 w-1.5 shrink-0 rounded-[1px] bg-[var(--accent)]" />
                   Her soruyu yanıtlayamayabiliriz; yanıtlamadığımızda da takip sayfanda
                   yazar.
                 </li>

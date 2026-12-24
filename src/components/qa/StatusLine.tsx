@@ -18,7 +18,7 @@ function stepsFor(status: SubmissionStatus, createdAt: string, answeredAt: strin
 }
 
 // Takip sayfasının durum çizgisi: Alındı → İnceleniyor → Yanıtlandı ya da
-// Yanıtlanmadı. Biten adım dolu teal nokta, sıradaki içi boş teal halka,
+// Yanıtlanmadı. Biten adım dolu mavi nokta, sıradaki içi boş mavi halka,
 // gelecek adım soluk halka; adımları ince bir çizgi bağlar.
 export function StatusLine({
   status,
@@ -41,8 +41,8 @@ export function StatusLine({
               <span
                 className={cn(
                   "h-3.5 w-3.5 shrink-0 rounded-full",
-                  step.state === "done" && "bg-[var(--teal)]",
-                  step.state === "current" && "border-[3px] border-[var(--teal)] bg-[var(--doc-panel)]",
+                  step.state === "done" && "bg-[var(--accent)]",
+                  step.state === "current" && "border-[3px] border-[var(--accent)] bg-[var(--doc-panel)]",
                   step.state === "todo" && "border-2 border-[var(--line)] bg-[var(--doc-panel)]",
                 )}
               />
@@ -50,7 +50,7 @@ export function StatusLine({
                 <span
                   className={cn(
                     "mx-1.5 h-[2px] flex-1 rounded-full",
-                    nextDone ? "bg-[var(--teal)]" : "bg-[var(--line)]",
+                    nextDone ? "bg-[var(--accent)]" : "bg-[var(--line)]",
                   )}
                 />
               )}

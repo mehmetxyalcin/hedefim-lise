@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
-import type { TypeCount } from "@/lib/school-type-tone";
+import type { TypeCount } from "@/lib/school-type-family";
 
 // Kılavuz dizini grameri: ikon karosu yerine mono bölüm kodu + Archivo başlık.
 // Birincil araç: tercih robotu (okul filtreleme). Bölümün baskın kartı.
@@ -17,8 +17,8 @@ const primary = {
 const secondary = [
   {
     href: "/alanlar",
-    surface: "bg-[var(--teal)] text-white",
-    muted: "text-[var(--teal-tint)]",
+    surface: "bg-sun text-[var(--ink)]",
+    muted: "text-sun-ink",
     code: "02 — alan rehberi",
     title: "Meslek Alanlarını Keşfet",
     description:
@@ -26,7 +26,7 @@ const secondary = [
   },
   {
     href: "/okullar",
-    surface: "bg-[var(--teal-tint)] text-[var(--ink)]",
+    surface: "bg-sky text-[var(--ink)]",
     muted: "text-[var(--ink-soft)]",
     code: "03 — proje okulları",
     title: "Proje Okullarını Tanı",
@@ -70,20 +70,20 @@ export function FeatureSection({
           {/* Baskın kart */}
           <Link
             href={primary.href}
-            className="group relative flex flex-col justify-between overflow-hidden rounded-2xl bg-sun p-8 shadow-sm transition-all duration-300 hover:-translate-y-1 md:col-span-2 md:row-span-2 md:p-10"
+            className="group relative flex flex-col justify-between overflow-hidden rounded-2xl bg-navy p-8 shadow-sm transition-all duration-300 hover:-translate-y-1 md:col-span-2 md:row-span-2 md:p-10"
           >
             <div className="absolute top-0 right-0 p-6 opacity-0 transition-opacity duration-300 group-hover:opacity-100">
-              <ArrowUpRight className="h-6 w-6 text-[var(--ink)]" />
+              <ArrowUpRight className="h-6 w-6 text-white" />
             </div>
 
             <div>
-              <p className="font-display text-[13px] font-bold uppercase tracking-[0.06em] text-sun-ink">
+              <p className="font-display text-[13px] font-bold uppercase tracking-[0.06em] text-brand-tint">
                 {primary.code} — birincil araç
               </p>
-              <h3 className="mt-4 mb-3 font-display text-2xl font-extrabold tracking-tight text-[var(--ink)] md:text-3xl">
+              <h3 className="mt-4 mb-3 font-display text-2xl font-extrabold tracking-tight text-white md:text-3xl">
                 {primary.title}
               </h3>
-              <p className="max-w-xl text-lg leading-relaxed text-sun-ink">
+              <p className="max-w-xl text-lg leading-relaxed text-brand-tint">
                 {primary.description}
               </p>
             </div>
@@ -94,7 +94,7 @@ export function FeatureSection({
                 sayılarla CTA arasında ikinci bir boşluk açılmasın. */}
             <div className="mt-10">
               {hasStats && (
-                <dl className="grid grid-cols-2 gap-x-8 gap-y-8 border-t border-[var(--ink)]/20 pt-8 sm:grid-cols-3">
+                <dl className="grid grid-cols-2 gap-x-8 gap-y-8 border-t border-white/20 pt-8 sm:grid-cols-3">
                   <Figure value={schoolCount} label="aktif lise kaydı" />
                   <Figure value={districtCount} label="ilçe kapsanıyor" />
                   {latestYear != null && (
@@ -103,7 +103,7 @@ export function FeatureSection({
                 </dl>
               )}
 
-              <div className="mt-8 flex items-center gap-1.5 font-display text-sm font-bold tracking-wide text-[var(--ink)] transition-all group-hover:gap-2.5">
+              <div className="mt-8 flex items-center gap-1.5 font-display text-sm font-bold tracking-wide text-white transition-all group-hover:gap-2.5">
                 {primary.cta}
                 <ArrowRight className="h-4 w-4" />
               </div>
@@ -150,10 +150,10 @@ export function FeatureSection({
 function Figure({ value, label }: { value: number; label: string }) {
   return (
     <div className="flex flex-col">
-      <dt className="order-2 mt-2 font-display text-[13px] uppercase tracking-[0.06em] text-sun-ink">
+      <dt className="order-2 mt-2 font-display text-[13px] uppercase tracking-[0.06em] text-brand-tint">
         {label}
       </dt>
-      <dd className="tabular order-1 font-display text-4xl font-extrabold leading-none tracking-tight text-[var(--ink)] md:text-5xl">
+      <dd className="tabular order-1 font-display text-4xl font-extrabold leading-none tracking-tight text-white md:text-5xl">
         {value}
       </dd>
     </div>
@@ -169,12 +169,12 @@ function TypeBars({ rows }: { rows: TypeCount[] }) {
       {rows.map((row) => (
         <li
           key={row.label}
-          className="grid grid-cols-[8.5rem_minmax(0,1fr)_2rem] items-center gap-x-3 font-display text-sm font-semibold text-[var(--ink)] sm:grid-cols-[11rem_minmax(0,1fr)_2rem]"
+          className="grid grid-cols-[8.5rem_minmax(0,1fr)_2rem] items-center gap-x-3 font-display text-sm font-semibold text-white sm:grid-cols-[11rem_minmax(0,1fr)_2rem]"
         >
           <span className="leading-tight">{row.label}</span>
-          <span aria-hidden="true" className="h-2.5 rounded-full bg-[var(--ink)]/10">
+          <span aria-hidden="true" className="h-2.5 rounded-full bg-white/15">
             <span
-              className="block h-full min-w-1 rounded-full bg-[var(--ink)]"
+              className="block h-full min-w-1 rounded-full bg-white"
               style={{ width: `${(row.count / max) * 100}%` }}
             />
           </span>

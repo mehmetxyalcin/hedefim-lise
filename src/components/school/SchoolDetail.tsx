@@ -80,7 +80,7 @@ export function SchoolDetail({ school }: Props) {
 
   return (
     <div className="landing">
-      <section className="container mx-auto max-w-6xl px-6 pt-5 pb-6 md:pt-8 md:pb-9">
+      <section className="page-band container mx-auto max-w-6xl px-6 pt-5 pb-6 md:pt-8 md:pb-9">
         <Link href="/okullar" className={TEXT_ACTION}>
           <ArrowLeft className="h-4 w-4" />
           Okul listesi
@@ -140,12 +140,12 @@ export function SchoolDetail({ school }: Props) {
                       <li key={field.id} className="border-b border-[var(--line)] py-3.5">
                         <Link
                           href={`/alanlar/${field.slug}`}
-                          className={`rounded-sm font-display text-base leading-snug font-bold text-[var(--ink)] transition-colors hover:text-[var(--teal)] ${FOCUS}`}
+                          className={`rounded-sm font-display text-base leading-snug font-bold text-[var(--ink)] transition-colors hover:text-[var(--accent)] ${FOCUS}`}
                         >
                           {field.title}
                         </Link>
                         {field.sinavliOnly && (
-                          <span className={`mt-1 block ${MICRO} text-[var(--teal)]`}>Sınavlı program</span>
+                          <span className={`mt-1 block ${MICRO} text-[var(--accent)]`}>Sınavlı program</span>
                         )}
                         {field.branches.length > 0 && (
                           <p className="mt-1 text-[15px] leading-snug text-[var(--ink-soft)]">
@@ -155,7 +155,7 @@ export function SchoolDetail({ school }: Props) {
                         {field.sinavli && (
                           <Link
                             href={`/alanlar/${field.sinavli.slug}`}
-                            className={`mt-2 inline-flex items-center gap-1 rounded-sm font-display text-[13px] font-medium tracking-[0.06em] text-[var(--teal)] uppercase transition-colors hover:text-[var(--teal-deep)] ${FOCUS}`}
+                            className={`mt-2 inline-flex items-center gap-1 rounded-sm font-display text-[13px] font-medium tracking-[0.06em] text-[var(--accent)] uppercase transition-colors hover:text-[var(--accent-deep)] ${FOCUS}`}
                           >
                             Sınavlı programı da var
                             <ArrowUpRight className="h-3 w-3" strokeWidth={2.25} />
@@ -216,7 +216,7 @@ export function SchoolDetail({ school }: Props) {
                         href={directions.google}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className={`inline-flex h-12 w-full items-center justify-center gap-2 rounded-xl border border-[var(--teal)] bg-[var(--doc-panel)] px-5 font-display text-[15px] font-bold tracking-tight text-[var(--teal)] transition-colors duration-200 hover:bg-[var(--teal-tint)] hover:text-[var(--teal-deep)] ${FOCUS}`}
+                        className={`inline-flex h-12 w-full items-center justify-center gap-2 rounded-xl border border-[var(--accent)] bg-[var(--doc-panel)] px-5 font-display text-[15px] font-bold tracking-tight text-[var(--accent)] transition-colors duration-200 hover:bg-[var(--accent-tint)] hover:text-[var(--accent-deep)] ${FOCUS}`}
                       >
                         <Navigation className="h-[17px] w-[17px] shrink-0" strokeWidth={2.25} />
                         Yol tarifi al
@@ -250,7 +250,7 @@ export function SchoolDetail({ school }: Props) {
                         <p className="font-display text-base font-bold text-[var(--ink)]">{s.title}</p>
                         {s.description && <p className={PROSE}>{s.description}</p>}
                         {s.amountInfo && (
-                          <p className="mt-1.5 font-display text-[15px] font-bold text-[var(--teal)]">
+                          <p className="mt-1.5 font-display text-[15px] font-bold text-[var(--accent)]">
                             {s.amountInfo}
                           </p>
                         )}
@@ -300,12 +300,12 @@ export function SchoolDetail({ school }: Props) {
                     className={`group/sum flex cursor-pointer items-center gap-3 rounded-md pt-5 pb-4 ${FOCUS}`}
                   >
                     <h2
-                      className={`${SECTION_TITLE} transition-colors group-hover/sum:text-[var(--teal)]`}
+                      className={`${SECTION_TITLE} transition-colors group-hover/sum:text-[var(--accent)]`}
                     >
                       Tesisler ve imkânlar
                     </h2>
                     <span className={`tabular ${MICRO}`}>{school.facilities.length}</span>
-                    <span className="ml-auto inline-flex shrink-0 items-center gap-1.5 font-display text-sm font-bold text-[var(--teal)]">
+                    <span className="ml-auto inline-flex shrink-0 items-center gap-1.5 font-display text-sm font-bold text-[var(--accent)]">
                       <span className="group-open/fac:hidden">Göster</span>
                       <span className="hidden group-open/fac:inline">Gizle</span>
                       <ChevronDown className="h-4 w-4 transition-transform duration-300 group-open/fac:rotate-180" />
@@ -317,7 +317,7 @@ export function SchoolDetail({ school }: Props) {
                         key={facility.id}
                         className="flex break-inside-avoid items-baseline gap-2.5 border-b border-[color-mix(in_srgb,var(--line)_60%,transparent)] py-2 text-[15px] leading-snug text-[var(--ink)]"
                       >
-                        <span aria-hidden className="h-1.5 w-1.5 shrink-0 -translate-y-px rounded-[1px] bg-[var(--teal)]" />
+                        <span aria-hidden className="h-1.5 w-1.5 shrink-0 -translate-y-px rounded-[1px] bg-[var(--accent)]" />
                         {facility.name}
                       </li>
                     ))}
@@ -421,7 +421,7 @@ export function SchoolDetail({ school }: Props) {
               <div className="border-t border-[var(--line)] pt-5">
                 <p className="text-[15px] leading-relaxed text-[var(--ink-soft)]">
                   Eksik ya da hatalı bir bilgi mi gördünüz?{" "}
-                  <Link href="/iletisim" className={`font-semibold text-[var(--teal)] ${INLINE_LINK}`}>
+                  <Link href="/iletisim" className={`font-semibold text-[var(--accent)] ${INLINE_LINK}`}>
                     Bize bildirin
                   </Link>
                   .

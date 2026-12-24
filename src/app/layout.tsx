@@ -34,9 +34,9 @@ const sourceSerif = Source_Serif_4({
 const DIRECTION_CONTRACT = `
 IMPECCABLE DIRECTION CONTRACT — landing (seed 87596005; roll degraded, no challengers)
 THESIS: Landing = Mersin yerleştirme kılavuzu, kendinden emin bir veri belgesi olarak; sayılar afiş ölçeğinde, yüzdelik ekseni kahraman. Reddeder: edu-SaaS hero-arama-+-3-kart şablonu ve soğuk steril form.
-OWN-WORLD: Soğuk belge nötrü (ground #F3F5F4, ink #16211C) + petrol-teal #0C4A45 (otorite/eylem) + vermilyon #DC5A34 (tek sıcak sinyal: sen/act-here). Archivo (başlık+sayı) + Source Serif 4 (gövde). Tabular rakam.
+OWN-WORLD: Soğuk belge nötrü (ground #F7F9FD, ink #0C2350) + canlı mavi #1D5FE0 (otorite/eylem) + vermilyon #DC5A34 (tek sıcak sinyal: sen/act-here). Archivo (başlık+sayı) + Source Serif 4 (gövde). Tabular rakam.
 STORY: Ziyaretçi Mersin liselerinin gerçek ölçeğini ve kendi konumunu tek hamlede görür; verinin güncel/yerel olduğuna inanır; yüzdeliğini girip listeye gider.
-FIRST VIEWPORT: Küçük künye → dev başlık (184 afiş ölçeğinde) → tam-genişlik yüzdelik ekseni + satır-içi yüzdelik girişi (vermilyon işaret) → taban çizgisinde dev kanıt figürleri. Birincil eylem = yüzdelik girişi (teal).
+FIRST VIEWPORT: Küçük künye → dev başlık (184 afiş ölçeğinde) → tam-genişlik yüzdelik ekseni + satır-içi yüzdelik girişi (vermilyon işaret) → taban çizgisinde dev kanıt figürleri. Birincil eylem = yüzdelik girişi (mavi).
 FORM: Direction #3/7, grounded list (istatistik bülteni > yüzdelik ekseni > yerleştirme kılavuzu ...); seed 87596005.
 FINISH: unreviewed and undocumented is unfinished; this build ends with the finish review, the verdict, and DESIGN.md
 `.trim();

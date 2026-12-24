@@ -6,9 +6,9 @@ import { FOCUS } from "@/components/school/doc-styles";
 // Soru-cevap yanıtlarının belge dünyasındaki (.landing) okuma metni. Yanıt
 // Markdown'ı ağaca çevrilir ve eleman eleman basılır; hiçbir yanıt HTML olarak
 // yorumlanmaz. Blogun gövdesiyle aynı alt küme, ama kılavuzun dilinde:
-// Source Serif metin, teal madde imleri, mono not etiketleri, hairline tablo.
+// Source Serif metin, mavi madde imleri, mono not etiketleri, hairline tablo.
 
-const LINK = `rounded-sm font-semibold text-[var(--teal)] underline decoration-[color-mix(in_srgb,var(--teal)_35%,transparent)] decoration-1 underline-offset-4 transition-colors hover:text-[var(--teal-deep)] hover:decoration-[var(--teal)] ${FOCUS}`;
+const LINK = `rounded-sm font-semibold text-[var(--accent)] underline decoration-[color-mix(in_srgb,var(--accent)_35%,transparent)] decoration-1 underline-offset-4 transition-colors hover:text-[var(--accent-deep)] hover:decoration-[var(--accent)] ${FOCUS}`;
 
 function InlineNodes({ nodes }: { nodes: Inline[] }) {
   return nodes.map((node, index) => {
@@ -29,7 +29,7 @@ function InlineNodes({ nodes }: { nodes: Inline[] }) {
         );
       case "mark":
         return (
-          <mark key={index} className="rounded-[3px] bg-[var(--teal-tint)] px-0.5 text-[var(--ink)]">
+          <mark key={index} className="rounded-[3px] bg-[var(--accent-tint)] px-0.5 text-[var(--ink)]">
             <InlineNodes nodes={node.children} />
           </mark>
         );
@@ -125,14 +125,14 @@ export function AnswerBody({ answer = "", blocks, headingLevel = 3, className }:
                     {block.ordered ? (
                       <span
                         aria-hidden="true"
-                        className="tabular absolute top-[0.32em] left-0 font-mono text-[13px] font-semibold text-[var(--teal)]"
+                        className="tabular absolute top-[0.32em] left-0 font-mono text-[13px] font-semibold text-[var(--accent)]"
                       >
                         {itemIndex + 1}.
                       </span>
                     ) : (
                       <span
                         aria-hidden="true"
-                        className="absolute top-[0.68em] left-1 h-1.5 w-1.5 rounded-[1px] bg-[var(--teal)]"
+                        className="absolute top-[0.68em] left-1 h-1.5 w-1.5 rounded-[1px] bg-[var(--accent)]"
                       />
                     )}
                     <InlineNodes nodes={item} />
@@ -145,7 +145,7 @@ export function AnswerBody({ answer = "", blocks, headingLevel = 3, className }:
             return (
               <blockquote
                 key={index}
-                className={cn(spacing, "max-w-[68ch] border-l-2 border-[var(--teal)] pl-4 text-[var(--ink)] italic")}
+                className={cn(spacing, "max-w-[68ch] border-l-2 border-[var(--accent)] pl-4 text-[var(--ink)] italic")}
               >
                 {block.paragraphs.map((paragraph, paragraphIndex) => (
                   <p key={paragraphIndex} className={paragraphIndex ? "mt-2" : ""}>
@@ -163,10 +163,10 @@ export function AnswerBody({ answer = "", blocks, headingLevel = 3, className }:
                 className={cn(
                   index === 0 ? "" : "mt-5",
                   "max-w-[68ch] rounded-xl border border-[var(--line)] bg-[var(--doc-ground)] px-4 py-3.5 text-[1rem] leading-relaxed",
-                  strong && "border-l-[3px] border-l-[var(--teal)]",
+                  strong && "border-l-[3px] border-l-[var(--accent)]",
                 )}
               >
-                <p className="mb-1.5 font-display text-[13px] font-semibold tracking-[0.06em] text-[var(--teal)] uppercase">
+                <p className="mb-1.5 font-display text-[13px] font-semibold tracking-[0.06em] text-[var(--accent)] uppercase">
                   {CALLOUT_LABEL[block.kind]}
                 </p>
                 {block.paragraphs.map((paragraph, paragraphIndex) => (
