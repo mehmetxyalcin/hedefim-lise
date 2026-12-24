@@ -8,7 +8,7 @@ const require = createRequire(import.meta.url);
 function load(file, mocks = {}) {
   const exports = {};
   const code = ts.transpileModule(readFileSync(file, 'utf8'), { compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022 } }).outputText;
-  vm.runInNewContext(code, { exports, URL, Request, Response, Intl, Date, console, require: (name) => {
+  vm.runInNewContext(code, { exports, URL, Request, Response, Intl, Date, console, process: { env: { NEXT_PUBLIC_SITE_URL: 'https://hedefimlise.com' } }, require: (name) => {
     if (name in mocks) return mocks[name];
     if (name.startsWith('@/')) return load(`src/${name.slice(2)}.ts`, mocks);
     return require(name);
@@ -42,6 +42,26 @@ test('a valid event reaches the database with the server secret', async () => {
   assert.equal(calls[0][1].p_secret, 'a'.repeat(64));
   assert.equal(calls[0][1].p_kind, 'click_phone');
   assert.equal(calls[0][1].p_school_id, SCHOOL);
+});
+
+test('visitors are counted when the server sits behind a proxy and sees its own address', async () => {
+  const proxied = (headers) => new Request('http://localhost:3000/api/ozel-okullar/olay', {
+    method: 'POST',
+    headers: { 'user-agent': BROWSER, ...headers },
+    body: JSON.stringify({ school: SCHOOL, kind: 'page_view' }),
+  });
+  const cases = [
+    [{ origin: 'https://hedefimlise.com' }, 'counted'],
+    [{ origin: 'https://www.hedefimlise.com', host: 'www.hedefimlise.com' }, 'counted'],
+    [{ origin: 'http://localhost:3100', host: 'localhost:3100' }, 'counted'],
+    [{ origin: 'https://baska-site.test', host: 'hedefimlise.com' }, 'skipped'],
+    [{ origin: 'null', host: 'hedefimlise.com' }, 'skipped'],
+  ];
+  for (const [headers, expected] of cases) {
+    const { calls, api } = setup();
+    assert.equal(await api.recordPrivateSchoolEvent(proxied(headers)), expected, JSON.stringify(headers));
+    assert.equal(calls.length, expected === 'counted' ? 1 : 0);
+  }
 });
 
 test('bots, other sites, bad bodies and unknown kinds never reach the database', async () => {

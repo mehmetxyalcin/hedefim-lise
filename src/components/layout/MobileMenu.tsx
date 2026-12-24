@@ -36,7 +36,7 @@ export function MobileMenu({ links }: { links: HeaderLink[] }) {
         aria-expanded={isOpen}
         aria-controls="site-mobile-menu"
         onClick={() => setOpenedAt(isOpen ? null : pathname)}
-        className="inline-flex h-10 w-10 items-center justify-center rounded-full text-slate-700 transition-colors duration-150 hover:bg-slate-100 hover:text-slate-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand lg:hidden"
+        className="inline-flex h-10 w-10 items-center justify-center rounded-full text-slate-700 transition-colors duration-150 hover:bg-slate-100 hover:text-slate-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand min-[1160px]:hidden"
       >
         {isOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
       </button>
@@ -46,7 +46,7 @@ export function MobileMenu({ links }: { links: HeaderLink[] }) {
       {isOpen && (
         <div
           id="site-mobile-menu"
-          className="site-menu-panel absolute inset-x-0 top-full z-40 overflow-y-auto overscroll-contain bg-white lg:hidden"
+          className="site-menu-panel absolute inset-x-0 top-full z-40 overflow-y-auto overscroll-contain bg-white min-[1160px]:hidden"
           style={{
             height: "calc(100dvh - 4rem - 1px - env(safe-area-inset-top))",
             paddingBottom: "max(1.5rem, env(safe-area-inset-bottom))",

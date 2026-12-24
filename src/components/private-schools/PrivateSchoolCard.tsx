@@ -53,7 +53,8 @@ export function PrivateSchoolCard({ school, source, compact = false }: Props) {
             alt=""
             loading="lazy"
             className={cn(
-              "mb-3 rounded-xl border border-[var(--ilan-line)] bg-[var(--ilan-panel)] object-contain p-1 shadow-sm",
+              // relative: kapak kutusu konumlu; logo onun üstünde çizilsin.
+              "relative mb-3 rounded-xl border border-[var(--ilan-line)] bg-[var(--ilan-panel)] object-contain p-1 shadow-sm",
               compact ? "-mt-10 h-12 w-12" : "-mt-12 h-14 w-14",
             )}
           />

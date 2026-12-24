@@ -2,10 +2,24 @@
 import { createStaticClient } from "@/lib/supabase/static";
 import { formRpcSecret, visitorClientHash } from "@/lib/visitor-forms";
 import { isEventKind } from "@/lib/private-schools";
+import { getSiteUrl } from "@/lib/site";
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 // Arama motorları, bağlantı önizleyicileri ve otomasyon sayılmaz.
 const BOT = /bot|crawl|spider|slurp|preview|headless|lighthouse|facebookexternalhit|whatsapp|telegram|curl|wget|python|axios|node-fetch/i;
+
+/**
+ * İstek kendi sitemizden mi? request.url kullanılmaz: vekil sunucunun
+ * (Hostinger) arkasında alan adını değil sunucunun iç adresini taşır.
+ */
+function isOwnOrigin(origin: string, request: Request): boolean {
+  try {
+    const { host } = new URL(origin);
+    return host === new URL(getSiteUrl()).host || host === request.headers.get("host");
+  } catch {
+    return false;
+  }
+}
 
 export type EventResult = "counted" | "skipped";
 
@@ -19,13 +33,7 @@ export async function recordPrivateSchoolEvent(request: Request): Promise<EventR
   if (!userAgent || BOT.test(userAgent)) return "skipped";
 
   const origin = request.headers.get("origin");
-  if (origin) {
-    try {
-      if (new URL(origin).host !== new URL(request.url).host) return "skipped";
-    } catch {
-      return "skipped";
-    }
-  }
+  if (origin && !isOwnOrigin(origin, request)) return "skipped";
 
   let body: unknown;
   try {

@@ -7,8 +7,10 @@ import { isActiveLink, linkRel, type HeaderLink } from "./nav-links";
 export function DesktopNav({ links }: { links: HeaderLink[] }) {
   const pathname = usePathname();
 
+  // 1160px: sekiz bağlantı ve sayılı "Tercihlerim" bundan dar ekrana sığmaz.
+  // MobileMenu aynı eşikte gizlenir; ikisi birlikte değişmeli.
   return (
-    <nav aria-label="Ana menü" className="hidden self-stretch lg:flex">
+    <nav aria-label="Ana menü" className="hidden self-stretch min-[1160px]:flex">
       <ul className="flex items-stretch gap-0.5 xl:gap-1">
         {links.map((link) => {
           const active = isActiveLink(link.href, pathname);
