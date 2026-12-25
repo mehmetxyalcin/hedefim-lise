@@ -21,22 +21,23 @@ if (supabaseUrl) {
 const isDev = process.env.NODE_ENV !== "production";
 const supabaseOrigin = supabaseUrl ? new URL(supabaseUrl).origin : "";
 
-// İlk aşamada yalnız raporlanır (Report-Only): tarayıcı konsolunda ihlal
-// görünür, hiçbir şey engellenmez. Konsol temiz kalınca Content-Security-Policy
-// adıyla zorunlu kılınabilir.
+// Zorunlu: listede olmayan kaynağı tarayıcı engeller. Yeni bir dış kaynak
+// (betik, bağlantı, çerçeve) eklenirse alan adı buraya da yazılmalı.
 const contentSecurityPolicy = [
   "default-src 'self'",
   `script-src 'self' 'unsafe-inline' https://www.googletagmanager.com${isDev ? " 'unsafe-eval'" : ""}`,
   "style-src 'self' 'unsafe-inline'",
   "img-src 'self' data: blob: https:",
   "font-src 'self' data:",
-  `connect-src 'self' ${supabaseOrigin} https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com${isDev ? " ws:" : ""}`.replace(/\s+/g, " "),
+  `connect-src 'self' ${supabaseOrigin} https://*.google-analytics.com https://*.google.com https://www.googletagmanager.com${isDev ? " ws:" : ""}`.replace(/\s+/g, " "),
   // Özel okul tanıtım videosu (yalnız tıklanınca yüklenir).
   "frame-src https://www.youtube-nocookie.com",
   "frame-ancestors 'none'",
   "base-uri 'self'",
   "form-action 'self'",
   "object-src 'none'",
+  // Hostinger bunu yalnız site kendi CSP'sini göndermediğinde ekliyor.
+  ...(isDev ? [] : ["upgrade-insecure-requests"]),
 ].join("; ");
 
 const securityHeaders = [
@@ -45,7 +46,7 @@ const securityHeaders = [
   { key: "X-Frame-Options", value: "DENY" },
   { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
   { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=(), payment=(), usb=()" },
-  { key: "Content-Security-Policy-Report-Only", value: contentSecurityPolicy },
+  { key: "Content-Security-Policy", value: contentSecurityPolicy },
 ];
 
 const nextConfig: NextConfig = {
