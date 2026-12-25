@@ -82,7 +82,7 @@ export function LogoUploadField({
         <div className="rounded-xl border border-dashed border-admin-line-strong bg-admin-ground px-4 py-6 text-center">
           <p className="text-sm font-semibold text-admin-body">Henüz logo yok</p>
           <p className="mt-1 text-xs text-admin-muted">
-            Logo yoksa navbar&apos;da varsayılan ikon gösterilir.
+            Logo yoksa sitede varsayılan Hedefim Lise logosu gösterilir.
           </p>
         </div>
       )}

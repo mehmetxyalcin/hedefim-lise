@@ -103,7 +103,7 @@ export function buildHomeJsonLd(site: Pick<SiteSettings, "site_title" | "logo_ur
     description: SITE_SUMMARY,
     areaServed: { "@type": "City", name: "Mersin" },
   };
-  if (site.logo_url) organization.logo = site.logo_url;
+  organization.logo = site.logo_url ?? abs("/apple-icon.png");
   if (footer.contact_email) organization.email = footer.contact_email;
   if (footer.contact_phone) organization.telephone = footer.contact_phone;
   if (footer.address) organization.address = footer.address;

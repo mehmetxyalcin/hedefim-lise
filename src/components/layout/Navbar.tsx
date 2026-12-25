@@ -1,10 +1,10 @@
 import { Suspense } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { BookOpen } from "lucide-react";
 import { getSiteSettings, getNavigationItems } from "@/lib/site-settings";
 import { navItemsForLiveState } from "@/lib/private-schools";
 import { hasLivePrivateSchools } from "@/lib/private-schools-data";
+import { BrandMark } from "./BrandMark";
 import { DesktopNav } from "./DesktopNav";
 import { FavoritesNavIcon } from "./FavoritesNavIcon";
 import { MobileMenu } from "./MobileMenu";
@@ -59,9 +59,7 @@ export async function Navbar() {
               />
             </span>
           ) : (
-            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-brand text-white">
-              <BookOpen aria-hidden className="h-[18px] w-[18px]" />
-            </span>
+            <BrandMark size={36} eager />
           )}
           <span className="text-[17px] leading-none font-bold tracking-[-0.02em] text-slate-900">
             {settings.site_title}

@@ -1,6 +1,6 @@
 import Link from "next/link";
 import Image from "next/image";
-import { BookOpen, ExternalLink, Mail, MapPin, Phone } from "lucide-react";
+import { ExternalLink, Mail, MapPin, Phone } from "lucide-react";
 import {
   getSiteSettings,
   getFooterSettings,
@@ -8,6 +8,7 @@ import {
   getSocialLinks,
 } from "@/lib/site-settings";
 import type { FooterSocialLink } from "@/lib/site-settings";
+import { BrandMark } from "./BrandMark";
 
 function SocialIcon({ platform }: { platform: string }) {
   const p = platform.toLowerCase();
@@ -101,9 +102,7 @@ export async function Footer() {
                   />
                 </div>
               ) : (
-                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-brand">
-                  <BookOpen className="h-5 w-5 text-white" />
-                </div>
+                <BrandMark size={40} />
               )}
               <span className="text-xl font-bold tracking-tight text-white">
                 {siteSettings.site_title}
